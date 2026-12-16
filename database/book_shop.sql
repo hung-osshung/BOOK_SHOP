@@ -1,498 +1,1494 @@
--- CSDL SÀN MUA BÁN SÁCH, GIÁO TRÌNH, TÀI LIỆU (XAMPP: MariaDB/MySQL)
--- Cách chạy: phpMyAdmin > Import > chọn file này > Go
--- Khách (chưa đăng nhập) không lưu trong CSDL, chỉ đọc sản phẩm trạng thái 'dang_ban'.
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Máy chủ: 127.0.0.1
+-- Thời gian đã tạo: Th12 16, 2026 lúc 09:30 AM
+-- Phiên bản máy phục vụ: 10.4.32-MariaDB
+-- Phiên bản PHP: 8.2.12
 
-SET NAMES utf8mb4;
-CREATE DATABASE IF NOT EXISTS book_shop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE book_shop;
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
 
--- ========== 1. TÀI KHOẢN ==========
-CREATE TABLE IF NOT EXISTS nguoi_dung (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  ho_ten VARCHAR(100) NOT NULL,
-  email VARCHAR(150) NOT NULL UNIQUE,
-  so_dien_thoai VARCHAR(15) NULL UNIQUE,
-  mat_khau VARCHAR(255) NULL COMMENT 'password_hash(); NULL nếu chỉ dùng Google',
-  google_id VARCHAR(100) NULL UNIQUE,
-  ngay_sinh DATE NULL,
-  gioi_tinh ENUM('nam','nu','khac') NULL,
-  anh_dai_dien VARCHAR(255) NULL,
-  vai_tro ENUM('nguoi_mua','nguoi_ban','admin') NOT NULL DEFAULT 'nguoi_mua' COMMENT 'nguoi_ban vẫn mua hàng được',
-  trang_thai ENUM('hoat_dong','bi_khoa') NOT NULL DEFAULT 'hoat_dong',
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
 
-CREATE TABLE IF NOT EXISTS ma_xac_thuc (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  email VARCHAR(150) NOT NULL,
-  ma VARCHAR(100) NOT NULL,
-  loai ENUM('dang_ky','quen_mat_khau','rut_tien') NOT NULL,
-  het_han DATETIME NOT NULL,
-  da_dung TINYINT(1) NOT NULL DEFAULT 0,
-  KEY (email, loai)
-) ENGINE=InnoDB;
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
 
-CREATE TABLE IF NOT EXISTS phien_dang_nhap (
-  token CHAR(64) PRIMARY KEY,
-  nguoi_dung_id INT UNSIGNED NOT NULL,
-  het_han DATETIME NOT NULL,
-  FOREIGN KEY (nguoi_dung_id) REFERENCES nguoi_dung(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+--
+-- Cơ sở dữ liệu: `book_shop`
+--
 
-CREATE TABLE IF NOT EXISTS thong_bao (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nguoi_dung_id INT UNSIGNED NOT NULL,
-  tieu_de VARCHAR(200) NOT NULL,
-  noi_dung TEXT NULL,
-  lien_ket VARCHAR(255) NULL,
-  da_doc TINYINT(1) NOT NULL DEFAULT 0,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (nguoi_dung_id) REFERENCES nguoi_dung(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
-CREATE TABLE IF NOT EXISTS dia_chi (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nguoi_dung_id INT UNSIGNED NOT NULL,
-  nguoi_nhan VARCHAR(100) NOT NULL,
-  so_dien_thoai VARCHAR(15) NOT NULL,
-  tinh_thanh VARCHAR(100) NOT NULL,
-  phuong_xa VARCHAR(100) NOT NULL,
-  chi_tiet VARCHAR(255) NOT NULL,
-  mac_dinh TINYINT(1) NOT NULL DEFAULT 0,
-  FOREIGN KEY (nguoi_dung_id) REFERENCES nguoi_dung(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+--
+-- Cấu trúc bảng cho bảng `banner`
+--
 
--- ========== 2. SHOP ==========
-CREATE TABLE IF NOT EXISTS shop (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  chu_shop_id INT UNSIGNED NOT NULL UNIQUE,
-  ten_shop VARCHAR(150) NOT NULL UNIQUE,
-  logo VARCHAR(255) NULL,
-  mo_ta TEXT NULL,
-  dia_chi_lay_hang VARCHAR(255) NOT NULL,
-  trang_thai ENUM('cho_duyet','hoat_dong','tu_choi','tam_khoa') NOT NULL DEFAULT 'cho_duyet',
-  tam_nghi TINYINT(1) NOT NULL DEFAULT 0,
-  ly_do VARCHAR(255) NULL,
-  diem_tb DECIMAL(2,1) NOT NULL DEFAULT 0,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (chu_shop_id) REFERENCES nguoi_dung(id)
-) ENGINE=InnoDB;
+CREATE TABLE `banner` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `tieu_de` varchar(200) NOT NULL,
+  `hinh_anh` varchar(255) NOT NULL,
+  `lien_ket` varchar(255) DEFAULT NULL,
+  `bat_dau` datetime NOT NULL,
+  `ket_thuc` datetime NOT NULL,
+  `hien_thi` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS don_vi_van_chuyen (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  ten VARCHAR(100) NOT NULL UNIQUE,
-  phi_co_ban DECIMAL(12,0) NOT NULL DEFAULT 0
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
-CREATE TABLE IF NOT EXISTS shop_van_chuyen (
-  shop_id INT UNSIGNED NOT NULL,
-  don_vi_id INT UNSIGNED NOT NULL,
-  PRIMARY KEY (shop_id, don_vi_id),
-  FOREIGN KEY (shop_id) REFERENCES shop(id) ON DELETE CASCADE,
-  FOREIGN KEY (don_vi_id) REFERENCES don_vi_van_chuyen(id)
-) ENGINE=InnoDB;
+--
+-- Cấu trúc bảng cho bảng `bao_cao`
+--
 
-CREATE TABLE IF NOT EXISTS theo_doi_shop (
-  nguoi_dung_id INT UNSIGNED NOT NULL,
-  shop_id INT UNSIGNED NOT NULL,
-  PRIMARY KEY (nguoi_dung_id, shop_id),
-  FOREIGN KEY (nguoi_dung_id) REFERENCES nguoi_dung(id) ON DELETE CASCADE,
-  FOREIGN KEY (shop_id) REFERENCES shop(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+CREATE TABLE `bao_cao` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `nguoi_bao_cao_id` int(10) UNSIGNED NOT NULL,
+  `loai` enum('san_pham','shop','danh_gia') NOT NULL,
+  `doi_tuong_id` int(10) UNSIGNED NOT NULL,
+  `ly_do` varchar(255) NOT NULL,
+  `bang_chung` text DEFAULT NULL,
+  `trang_thai` enum('cho_xu_ly','da_xu_ly','bo_qua') NOT NULL DEFAULT 'cho_xu_ly',
+  `ghi_chu_xu_ly` text DEFAULT NULL,
+  `admin_id` int(10) UNSIGNED DEFAULT NULL,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ========== 3. DANH MỤC, SẢN PHẨM ==========
-CREATE TABLE IF NOT EXISTS danh_muc (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  ten VARCHAR(100) NOT NULL UNIQUE,
-  cha_id INT UNSIGNED NULL,
-  hien_thi TINYINT(1) NOT NULL DEFAULT 1,
-  FOREIGN KEY (cha_id) REFERENCES danh_muc(id)
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
-CREATE TABLE IF NOT EXISTS truong (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  ten VARCHAR(150) NOT NULL UNIQUE
-) ENGINE=InnoDB;
+--
+-- Cấu trúc bảng cho bảng `cau_hinh`
+--
 
-CREATE TABLE IF NOT EXISTS nganh (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  truong_id INT UNSIGNED NOT NULL,
-  ten VARCHAR(150) NOT NULL,
-  UNIQUE (truong_id, ten),
-  FOREIGN KEY (truong_id) REFERENCES truong(id)
-) ENGINE=InnoDB;
+CREATE TABLE `cau_hinh` (
+  `khoa` varchar(50) NOT NULL,
+  `gia_tri` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS mon_hoc (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nganh_id INT UNSIGNED NOT NULL,
-  ma_mon VARCHAR(20) NOT NULL,
-  ten VARCHAR(150) NOT NULL,
-  UNIQUE (nganh_id, ma_mon),
-  FOREIGN KEY (nganh_id) REFERENCES nganh(id)
-) ENGINE=InnoDB;
+--
+-- Đang đổ dữ liệu cho bảng `cau_hinh`
+--
 
-CREATE TABLE IF NOT EXISTS san_pham (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  shop_id INT UNSIGNED NOT NULL,
-  danh_muc_id INT UNSIGNED NOT NULL,
-  mon_hoc_id INT UNSIGNED NULL,
-  ten VARCHAR(255) NOT NULL,
-  tac_gia VARCHAR(150) NULL,
-  nha_xuat_ban VARCHAR(150) NULL,
-  nam_xuat_ban SMALLINT NULL,
-  isbn VARCHAR(20) NULL,
-  mo_ta TEXT NULL,
-  trang_thai ENUM('cho_duyet','dang_ban','tu_choi','an','da_xoa') NOT NULL DEFAULT 'cho_duyet',
-  ly_do_tu_choi VARCHAR(255) NULL,
-  nguoi_duyet_id INT UNSIGNED NULL,
-  diem_tb DECIMAL(2,1) NOT NULL DEFAULT 0,
-  luot_ban INT UNSIGNED NOT NULL DEFAULT 0,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  KEY (ten), KEY (isbn), KEY (trang_thai),
-  FOREIGN KEY (shop_id) REFERENCES shop(id),
-  FOREIGN KEY (danh_muc_id) REFERENCES danh_muc(id),
-  FOREIGN KEY (mon_hoc_id) REFERENCES mon_hoc(id),
-  FOREIGN KEY (nguoi_duyet_id) REFERENCES nguoi_dung(id)
-) ENGINE=InnoDB;
+INSERT INTO `cau_hinh` (`khoa`, `gia_tri`) VALUES
+('ngay_cho_tra_hang', '7'),
+('ngay_tu_hoan_thanh', '7'),
+('phi_san_phan_tram', '5'),
+('rut_tien_toi_thieu', '50000');
 
-CREATE TABLE IF NOT EXISTS san_pham_anh (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  san_pham_id INT UNSIGNED NOT NULL,
-  duong_dan VARCHAR(255) NOT NULL,
-  FOREIGN KEY (san_pham_id) REFERENCES san_pham(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
--- Mỗi sản phẩm có ít nhất 1 phiên bản (mới / cũ / điện tử); giá và tồn kho nằm ở đây
-CREATE TABLE IF NOT EXISTS phien_ban (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  san_pham_id INT UNSIGNED NOT NULL,
-  dinh_dang ENUM('ban_in','dien_tu') NOT NULL DEFAULT 'ban_in',
-  tinh_trang ENUM('moi','cu') NOT NULL DEFAULT 'moi',
-  gia DECIMAL(12,0) UNSIGNED NOT NULL,
-  gia_khuyen_mai DECIMAL(12,0) UNSIGNED NULL,
-  km_tu DATETIME NULL,
-  km_den DATETIME NULL,
-  ton_kho INT UNSIGNED NULL COMMENT 'NULL = tài liệu điện tử',
-  nguong_canh_bao INT UNSIGNED NOT NULL DEFAULT 5,
-  can_nang_gram INT UNSIGNED NULL,
-  hien_thi TINYINT(1) NOT NULL DEFAULT 1,
-  UNIQUE (san_pham_id, dinh_dang, tinh_trang),
-  FOREIGN KEY (san_pham_id) REFERENCES san_pham(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+--
+-- Cấu trúc bảng cho bảng `danh_gia`
+--
 
-CREATE TABLE IF NOT EXISTS tai_lieu_file (
-  phien_ban_id INT UNSIGNED PRIMARY KEY,
-  file_goc VARCHAR(255) NOT NULL,
-  file_doc_thu VARCHAR(255) NULL,
-  so_trang_doc_thu INT UNSIGNED NOT NULL DEFAULT 0,
-  cho_tai_xuong TINYINT(1) NOT NULL DEFAULT 0,
-  minh_chung_ban_quyen VARCHAR(255) NOT NULL,
-  FOREIGN KEY (phien_ban_id) REFERENCES phien_ban(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+CREATE TABLE `danh_gia` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `don_hang_ct_id` int(10) UNSIGNED NOT NULL,
+  `nguoi_dung_id` int(10) UNSIGNED NOT NULL,
+  `san_pham_id` int(10) UNSIGNED NOT NULL,
+  `so_sao` tinyint(3) UNSIGNED NOT NULL CHECK (`so_sao` between 1 and 5),
+  `noi_dung` text DEFAULT NULL,
+  `hinh_anh` text DEFAULT NULL,
+  `phan_hoi_shop` text DEFAULT NULL,
+  `hien_thi` tinyint(1) NOT NULL DEFAULT 1,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS lich_su_ton_kho (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  phien_ban_id INT UNSIGNED NOT NULL,
-  so_luong_thay_doi INT NOT NULL,
-  ly_do VARCHAR(255) NOT NULL,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (phien_ban_id) REFERENCES phien_ban(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
--- ========== 4. GIỎ HÀNG, YÊU THÍCH, MÃ GIẢM GIÁ ==========
-CREATE TABLE IF NOT EXISTS gio_hang (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nguoi_dung_id INT UNSIGNED NOT NULL,
-  phien_ban_id INT UNSIGNED NOT NULL,
-  so_luong INT UNSIGNED NOT NULL DEFAULT 1,
-  duoc_chon TINYINT(1) NOT NULL DEFAULT 1,
-  UNIQUE (nguoi_dung_id, phien_ban_id),
-  FOREIGN KEY (nguoi_dung_id) REFERENCES nguoi_dung(id) ON DELETE CASCADE,
-  FOREIGN KEY (phien_ban_id) REFERENCES phien_ban(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+--
+-- Cấu trúc bảng cho bảng `danh_muc`
+--
 
-CREATE TABLE IF NOT EXISTS yeu_thich (
-  nguoi_dung_id INT UNSIGNED NOT NULL,
-  san_pham_id INT UNSIGNED NOT NULL,
-  PRIMARY KEY (nguoi_dung_id, san_pham_id),
-  FOREIGN KEY (nguoi_dung_id) REFERENCES nguoi_dung(id) ON DELETE CASCADE,
-  FOREIGN KEY (san_pham_id) REFERENCES san_pham(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+CREATE TABLE `danh_muc` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `ten` varchar(100) NOT NULL,
+  `cha_id` int(10) UNSIGNED DEFAULT NULL,
+  `hien_thi` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS ma_giam_gia (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  shop_id INT UNSIGNED NULL COMMENT 'NULL = mã toàn sàn',
-  ma VARCHAR(30) NOT NULL UNIQUE,
-  loai ENUM('phan_tram','so_tien') NOT NULL,
-  gia_tri DECIMAL(12,0) UNSIGNED NOT NULL,
-  giam_toi_da DECIMAL(12,0) UNSIGNED NULL,
-  don_toi_thieu DECIMAL(12,0) UNSIGNED NOT NULL DEFAULT 0,
-  so_luot INT UNSIGNED NOT NULL,
-  da_dung INT UNSIGNED NOT NULL DEFAULT 0,
-  bat_dau DATETIME NOT NULL,
-  ket_thuc DATETIME NOT NULL,
-  hoat_dong TINYINT(1) NOT NULL DEFAULT 1,
-  FOREIGN KEY (shop_id) REFERENCES shop(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+--
+-- Đang đổ dữ liệu cho bảng `danh_muc`
+--
 
--- ========== 5. ĐẶT HÀNG, THANH TOÁN ==========
--- 1 lần đặt hàng tách thành nhiều đơn, mỗi Shop 1 đơn
-CREATE TABLE IF NOT EXISTS dat_hang (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nguoi_mua_id INT UNSIGNED NOT NULL,
-  phuong_thuc ENUM('cod','truc_tuyen') NOT NULL,
-  ma_giam_gia_id INT UNSIGNED NULL COMMENT 'mã toàn sàn',
-  tong_thanh_toan DECIMAL(12,0) UNSIGNED NOT NULL,
-  trang_thai_tt ENUM('chua_thanh_toan','da_thanh_toan','that_bai','da_huy') NOT NULL DEFAULT 'chua_thanh_toan',
-  han_thanh_toan DATETIME NULL,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (nguoi_mua_id) REFERENCES nguoi_dung(id),
-  FOREIGN KEY (ma_giam_gia_id) REFERENCES ma_giam_gia(id)
-) ENGINE=InnoDB;
+INSERT INTO `danh_muc` (`id`, `ten`, `cha_id`, `hien_thi`) VALUES
+(1, 'Sách', NULL, 1),
+(2, 'Giáo trình', NULL, 1),
+(3, 'Tài liệu', NULL, 1);
 
-CREATE TABLE IF NOT EXISTS giao_dich_thanh_toan (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  dat_hang_id INT UNSIGNED NOT NULL,
-  cong_thanh_toan VARCHAR(50) NOT NULL,
-  ma_giao_dich VARCHAR(100) NOT NULL UNIQUE,
-  so_tien DECIMAL(12,0) UNSIGNED NOT NULL,
-  trang_thai ENUM('cho_xu_ly','thanh_cong','that_bai') NOT NULL DEFAULT 'cho_xu_ly',
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (dat_hang_id) REFERENCES dat_hang(id)
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
-CREATE TABLE IF NOT EXISTS don_hang (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  dat_hang_id INT UNSIGNED NOT NULL,
-  shop_id INT UNSIGNED NOT NULL,
-  nguoi_nhan VARCHAR(100) NULL,
-  so_dien_thoai VARCHAR(15) NULL,
-  dia_chi_giao VARCHAR(500) NULL COMMENT 'chép lại địa chỉ lúc đặt; NULL nếu chỉ có tài liệu điện tử',
-  ma_giam_gia_id INT UNSIGNED NULL COMMENT 'mã của Shop',
-  tien_hang DECIMAL(12,0) UNSIGNED NOT NULL,
-  phi_van_chuyen DECIMAL(12,0) UNSIGNED NOT NULL DEFAULT 0,
-  giam_gia DECIMAL(12,0) UNSIGNED NOT NULL DEFAULT 0,
-  tong_tien DECIMAL(12,0) UNSIGNED NOT NULL,
-  phi_san DECIMAL(12,0) UNSIGNED NOT NULL DEFAULT 0,
-  trang_thai ENUM('cho_xac_nhan','dang_dong_goi','dang_giao','da_giao','hoan_thanh','da_huy','tra_hang') NOT NULL DEFAULT 'cho_xac_nhan',
-  ghi_chu VARCHAR(255) NULL,
-  ly_do_huy VARCHAR(255) NULL,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  ngay_hoan_thanh DATETIME NULL,
-  FOREIGN KEY (dat_hang_id) REFERENCES dat_hang(id),
-  FOREIGN KEY (shop_id) REFERENCES shop(id),
-  FOREIGN KEY (ma_giam_gia_id) REFERENCES ma_giam_gia(id)
-) ENGINE=InnoDB;
+--
+-- Cấu trúc bảng cho bảng `dat_hang`
+--
 
-CREATE TABLE IF NOT EXISTS don_hang_ct (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  don_hang_id INT UNSIGNED NOT NULL,
-  phien_ban_id INT UNSIGNED NOT NULL,
-  ten_san_pham VARCHAR(255) NOT NULL,
-  don_gia DECIMAL(12,0) UNSIGNED NOT NULL,
-  so_luong INT UNSIGNED NOT NULL,
-  UNIQUE (don_hang_id, phien_ban_id),
-  FOREIGN KEY (don_hang_id) REFERENCES don_hang(id) ON DELETE CASCADE,
-  FOREIGN KEY (phien_ban_id) REFERENCES phien_ban(id)
-) ENGINE=InnoDB;
+CREATE TABLE `dat_hang` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `nguoi_mua_id` int(10) UNSIGNED NOT NULL,
+  `phuong_thuc` enum('cod','truc_tuyen') NOT NULL,
+  `ma_giam_gia_id` int(10) UNSIGNED DEFAULT NULL COMMENT 'mã toàn sàn',
+  `tong_thanh_toan` decimal(12,0) UNSIGNED NOT NULL,
+  `trang_thai_tt` enum('chua_thanh_toan','da_thanh_toan','that_bai','da_huy') NOT NULL DEFAULT 'chua_thanh_toan',
+  `han_thanh_toan` datetime DEFAULT NULL,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS lich_su_don_hang (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  don_hang_id INT UNSIGNED NOT NULL,
-  trang_thai VARCHAR(30) NOT NULL,
-  ghi_chu VARCHAR(255) NULL,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (don_hang_id) REFERENCES don_hang(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
-CREATE TABLE IF NOT EXISTS van_don (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  don_hang_id INT UNSIGNED NOT NULL UNIQUE,
-  don_vi_id INT UNSIGNED NOT NULL,
-  ma_van_don VARCHAR(50) NOT NULL UNIQUE,
-  trang_thai VARCHAR(100) NOT NULL DEFAULT 'da_tao',
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (don_hang_id) REFERENCES don_hang(id),
-  FOREIGN KEY (don_vi_id) REFERENCES don_vi_van_chuyen(id)
-) ENGINE=InnoDB;
+--
+-- Cấu trúc bảng cho bảng `dia_chi`
+--
 
-CREATE TABLE IF NOT EXISTS thu_vien (
-  nguoi_dung_id INT UNSIGNED NOT NULL,
-  phien_ban_id INT UNSIGNED NOT NULL,
-  don_hang_ct_id INT UNSIGNED NOT NULL,
-  ngay_mua DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (nguoi_dung_id, phien_ban_id),
-  FOREIGN KEY (nguoi_dung_id) REFERENCES nguoi_dung(id),
-  FOREIGN KEY (phien_ban_id) REFERENCES phien_ban(id),
-  FOREIGN KEY (don_hang_ct_id) REFERENCES don_hang_ct(id)
-) ENGINE=InnoDB;
+CREATE TABLE `dia_chi` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `nguoi_dung_id` int(10) UNSIGNED NOT NULL,
+  `nguoi_nhan` varchar(100) NOT NULL,
+  `so_dien_thoai` varchar(15) NOT NULL,
+  `tinh_thanh` varchar(100) NOT NULL,
+  `phuong_xa` varchar(100) NOT NULL,
+  `chi_tiet` varchar(255) NOT NULL,
+  `mac_dinh` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Trả hàng và khiếu nại lên Admin dùng chung 1 bảng
-CREATE TABLE IF NOT EXISTS tra_hang (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  don_hang_ct_id INT UNSIGNED NOT NULL,
-  ly_do VARCHAR(255) NOT NULL,
-  minh_chung TEXT NULL COMMENT 'các đường dẫn ảnh/video',
-  so_tien_hoan DECIMAL(12,0) UNSIGNED NOT NULL,
-  trang_thai ENUM('cho_shop','shop_tu_choi','khieu_nai','chap_nhan','tu_choi','da_hoan_tien') NOT NULL DEFAULT 'cho_shop',
-  phan_hoi_shop TEXT NULL,
-  admin_id INT UNSIGNED NULL,
-  ket_luan_admin TEXT NULL,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (don_hang_ct_id) REFERENCES don_hang_ct(id),
-  FOREIGN KEY (admin_id) REFERENCES nguoi_dung(id)
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
--- ========== 6. TƯƠNG TÁC ==========
-CREATE TABLE IF NOT EXISTS danh_gia (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  don_hang_ct_id INT UNSIGNED NOT NULL UNIQUE,
-  nguoi_dung_id INT UNSIGNED NOT NULL,
-  san_pham_id INT UNSIGNED NOT NULL,
-  so_sao TINYINT UNSIGNED NOT NULL CHECK (so_sao BETWEEN 1 AND 5),
-  noi_dung TEXT NULL,
-  hinh_anh TEXT NULL,
-  phan_hoi_shop TEXT NULL,
-  hien_thi TINYINT(1) NOT NULL DEFAULT 1,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (don_hang_ct_id) REFERENCES don_hang_ct(id),
-  FOREIGN KEY (nguoi_dung_id) REFERENCES nguoi_dung(id),
-  FOREIGN KEY (san_pham_id) REFERENCES san_pham(id)
-) ENGINE=InnoDB;
+--
+-- Cấu trúc bảng cho bảng `don_hang`
+--
 
-CREATE TABLE IF NOT EXISTS hoi_thoai (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nguoi_mua_id INT UNSIGNED NOT NULL,
-  shop_id INT UNSIGNED NOT NULL,
-  UNIQUE (nguoi_mua_id, shop_id),
-  FOREIGN KEY (nguoi_mua_id) REFERENCES nguoi_dung(id),
-  FOREIGN KEY (shop_id) REFERENCES shop(id)
-) ENGINE=InnoDB;
+CREATE TABLE `don_hang` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `dat_hang_id` int(10) UNSIGNED NOT NULL,
+  `shop_id` int(10) UNSIGNED NOT NULL,
+  `nguoi_nhan` varchar(100) DEFAULT NULL,
+  `so_dien_thoai` varchar(15) DEFAULT NULL,
+  `dia_chi_giao` varchar(500) DEFAULT NULL COMMENT 'chép lại địa chỉ lúc đặt; NULL nếu chỉ có tài liệu điện tử',
+  `ma_giam_gia_id` int(10) UNSIGNED DEFAULT NULL COMMENT 'mã của Shop',
+  `tien_hang` decimal(12,0) UNSIGNED NOT NULL,
+  `phi_van_chuyen` decimal(12,0) UNSIGNED NOT NULL DEFAULT 0,
+  `giam_gia` decimal(12,0) UNSIGNED NOT NULL DEFAULT 0,
+  `tong_tien` decimal(12,0) UNSIGNED NOT NULL,
+  `phi_san` decimal(12,0) UNSIGNED NOT NULL DEFAULT 0,
+  `trang_thai` enum('cho_xac_nhan','dang_dong_goi','dang_giao','da_giao','hoan_thanh','da_huy','tra_hang') NOT NULL DEFAULT 'cho_xac_nhan',
+  `ghi_chu` varchar(255) DEFAULT NULL,
+  `ly_do_huy` varchar(255) DEFAULT NULL,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp(),
+  `ngay_hoan_thanh` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS tin_nhan (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  hoi_thoai_id INT UNSIGNED NOT NULL,
-  nguoi_gui_id INT UNSIGNED NOT NULL,
-  noi_dung TEXT NULL,
-  tep_dinh_kem VARCHAR(255) NULL,
-  san_pham_id INT UNSIGNED NULL,
-  don_hang_id INT UNSIGNED NULL,
-  da_doc TINYINT(1) NOT NULL DEFAULT 0,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (hoi_thoai_id) REFERENCES hoi_thoai(id) ON DELETE CASCADE,
-  FOREIGN KEY (nguoi_gui_id) REFERENCES nguoi_dung(id),
-  FOREIGN KEY (san_pham_id) REFERENCES san_pham(id),
-  FOREIGN KEY (don_hang_id) REFERENCES don_hang(id)
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
-CREATE TABLE IF NOT EXISTS bao_cao (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nguoi_bao_cao_id INT UNSIGNED NOT NULL,
-  loai ENUM('san_pham','shop','danh_gia') NOT NULL,
-  doi_tuong_id INT UNSIGNED NOT NULL,
-  ly_do VARCHAR(255) NOT NULL,
-  bang_chung TEXT NULL,
-  trang_thai ENUM('cho_xu_ly','da_xu_ly','bo_qua') NOT NULL DEFAULT 'cho_xu_ly',
-  ghi_chu_xu_ly TEXT NULL,
-  admin_id INT UNSIGNED NULL,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE (nguoi_bao_cao_id, loai, doi_tuong_id),
-  FOREIGN KEY (nguoi_bao_cao_id) REFERENCES nguoi_dung(id),
-  FOREIGN KEY (admin_id) REFERENCES nguoi_dung(id)
-) ENGINE=InnoDB;
+--
+-- Cấu trúc bảng cho bảng `don_hang_ct`
+--
 
--- ========== 7. TÀI CHÍNH ==========
-CREATE TABLE IF NOT EXISTS vi_shop (
-  shop_id INT UNSIGNED PRIMARY KEY,
-  so_du_cho DECIMAL(14,0) NOT NULL DEFAULT 0,
-  so_du_kha_dung DECIMAL(14,0) NOT NULL DEFAULT 0,
-  FOREIGN KEY (shop_id) REFERENCES shop(id)
-) ENGINE=InnoDB;
+CREATE TABLE `don_hang_ct` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `don_hang_id` int(10) UNSIGNED NOT NULL,
+  `phien_ban_id` int(10) UNSIGNED NOT NULL,
+  `ten_san_pham` varchar(255) NOT NULL,
+  `don_gia` decimal(12,0) UNSIGNED NOT NULL,
+  `so_luong` int(10) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS tai_khoan_ngan_hang (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  shop_id INT UNSIGNED NOT NULL,
-  ngan_hang VARCHAR(100) NOT NULL,
-  so_tai_khoan VARCHAR(30) NOT NULL,
-  chu_tai_khoan VARCHAR(100) NOT NULL,
-  FOREIGN KEY (shop_id) REFERENCES shop(id)
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
-CREATE TABLE IF NOT EXISTS yeu_cau_rut_tien (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  shop_id INT UNSIGNED NOT NULL,
-  tai_khoan_id INT UNSIGNED NOT NULL,
-  so_tien DECIMAL(14,0) UNSIGNED NOT NULL,
-  trang_thai ENUM('cho_duyet','da_chuyen','tu_choi') NOT NULL DEFAULT 'cho_duyet',
-  admin_id INT UNSIGNED NULL,
-  ly_do VARCHAR(255) NULL,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (shop_id) REFERENCES shop(id),
-  FOREIGN KEY (tai_khoan_id) REFERENCES tai_khoan_ngan_hang(id),
-  FOREIGN KEY (admin_id) REFERENCES nguoi_dung(id)
-) ENGINE=InnoDB;
+--
+-- Cấu trúc bảng cho bảng `don_vi_van_chuyen`
+--
 
-CREATE TABLE IF NOT EXISTS giao_dich_vi (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  shop_id INT UNSIGNED NOT NULL,
-  don_hang_id INT UNSIGNED NULL,
-  rut_tien_id INT UNSIGNED NULL,
-  loai ENUM('tien_don','phi_san','hoan_tien','rut_tien') NOT NULL,
-  so_tien DECIMAL(14,0) NOT NULL COMMENT 'âm = trừ tiền',
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (shop_id) REFERENCES shop(id),
-  FOREIGN KEY (don_hang_id) REFERENCES don_hang(id),
-  FOREIGN KEY (rut_tien_id) REFERENCES yeu_cau_rut_tien(id)
-) ENGINE=InnoDB;
+CREATE TABLE `don_vi_van_chuyen` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `ten` varchar(100) NOT NULL,
+  `phi_co_ban` decimal(12,0) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ========== 8. QUẢN TRỊ ==========
-CREATE TABLE IF NOT EXISTS cau_hinh (
-  khoa VARCHAR(50) PRIMARY KEY,
-  gia_tri VARCHAR(255) NOT NULL
-) ENGINE=InnoDB;
+--
+-- Đang đổ dữ liệu cho bảng `don_vi_van_chuyen`
+--
 
-CREATE TABLE IF NOT EXISTS banner (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  tieu_de VARCHAR(200) NOT NULL,
-  hinh_anh VARCHAR(255) NOT NULL,
-  lien_ket VARCHAR(255) NULL,
-  bat_dau DATETIME NOT NULL,
-  ket_thuc DATETIME NOT NULL,
-  hien_thi TINYINT(1) NOT NULL DEFAULT 1
-) ENGINE=InnoDB;
+INSERT INTO `don_vi_van_chuyen` (`id`, `ten`, `phi_co_ban`) VALUES
+(1, 'Giao hàng nhanh', 30000),
+(2, 'Giao hàng tiết kiệm', 22000);
 
-CREATE TABLE IF NOT EXISTS lich_su_xu_ly (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  admin_id INT UNSIGNED NOT NULL,
-  loai_doi_tuong VARCHAR(30) NOT NULL,
-  doi_tuong_id INT UNSIGNED NOT NULL,
-  hanh_dong VARCHAR(50) NOT NULL,
-  ly_do VARCHAR(255) NULL,
-  ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (admin_id) REFERENCES nguoi_dung(id)
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
--- ========== DỮ LIỆU MẪU (mật khẩu chung: 123456) ==========
-INSERT IGNORE INTO nguoi_dung (id,ho_ten,email,so_dien_thoai,mat_khau,vai_tro) VALUES
-(1,'Quản trị viên','admin@sansach.vn','0900000001','$2y$10$abcdefghijklmnopqrstuuxD0vCwu/f2ahNVJLL35ZYA2xuiRyPH6','admin'),
-(2,'Người bán mẫu','shop@sansach.vn','0900000002','$2y$10$abcdefghijklmnopqrstuuxD0vCwu/f2ahNVJLL35ZYA2xuiRyPH6','nguoi_ban'),
-(3,'Người mua mẫu','mua@sansach.vn','0900000003','$2y$10$abcdefghijklmnopqrstuuxD0vCwu/f2ahNVJLL35ZYA2xuiRyPH6','nguoi_mua');
-INSERT IGNORE INTO shop (id,chu_shop_id,ten_shop,dia_chi_lay_hang,trang_thai) VALUES
-(1,2,'Nhà sách Sinh Viên','TP. Hồ Chí Minh','hoat_dong');
-INSERT IGNORE INTO vi_shop (shop_id) VALUES (1);
-INSERT IGNORE INTO don_vi_van_chuyen (id,ten,phi_co_ban) VALUES (1,'Giao hàng nhanh',30000),(2,'Giao hàng tiết kiệm',22000);
-INSERT IGNORE INTO shop_van_chuyen VALUES (1,1),(1,2);
-INSERT IGNORE INTO danh_muc (id,ten) VALUES (1,'Sách'),(2,'Giáo trình'),(3,'Tài liệu');
-INSERT IGNORE INTO truong (id,ten) VALUES (1,'Đại học mẫu');
-INSERT IGNORE INTO nganh (id,truong_id,ten) VALUES (1,1,'Công nghệ thông tin');
-INSERT IGNORE INTO mon_hoc (id,nganh_id,ma_mon,ten) VALUES (1,1,'IT001','Cơ sở dữ liệu');
-INSERT IGNORE INTO san_pham (id,shop_id,danh_muc_id,mon_hoc_id,ten,tac_gia,trang_thai) VALUES
-(1,1,2,1,'Giáo trình Cơ sở dữ liệu','Nhiều tác giả','dang_ban'),
-(2,1,3,1,'Đề cương ôn tập Cơ sở dữ liệu (PDF)','Nhà sách Sinh Viên','dang_ban');
-INSERT IGNORE INTO phien_ban (id,san_pham_id,dinh_dang,tinh_trang,gia,ton_kho,can_nang_gram) VALUES
-(1,1,'ban_in','moi',85000,50,400),
-(2,1,'ban_in','cu',45000,5,400),
-(3,2,'dien_tu','moi',20000,NULL,NULL);
-INSERT IGNORE INTO tai_lieu_file (phien_ban_id,file_goc,so_trang_doc_thu,minh_chung_ban_quyen) VALUES
-(3,'tai_lieu/de_cuong.pdf',3,'ban_quyen/cam_ket.pdf');
-INSERT IGNORE INTO cau_hinh VALUES ('phi_san_phan_tram','5'),('rut_tien_toi_thieu','50000'),('ngay_tu_hoan_thanh','7'),('ngay_cho_tra_hang','7');
+--
+-- Cấu trúc bảng cho bảng `giao_dich_thanh_toan`
+--
+
+CREATE TABLE `giao_dich_thanh_toan` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `dat_hang_id` int(10) UNSIGNED NOT NULL,
+  `cong_thanh_toan` varchar(50) NOT NULL,
+  `ma_giao_dich` varchar(100) NOT NULL,
+  `so_tien` decimal(12,0) UNSIGNED NOT NULL,
+  `trang_thai` enum('cho_xu_ly','thanh_cong','that_bai') NOT NULL DEFAULT 'cho_xu_ly',
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `giao_dich_vi`
+--
+
+CREATE TABLE `giao_dich_vi` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `shop_id` int(10) UNSIGNED NOT NULL,
+  `don_hang_id` int(10) UNSIGNED DEFAULT NULL,
+  `rut_tien_id` int(10) UNSIGNED DEFAULT NULL,
+  `loai` enum('tien_don','phi_san','hoan_tien','rut_tien') NOT NULL,
+  `so_tien` decimal(14,0) NOT NULL COMMENT 'âm = trừ tiền',
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `gio_hang`
+--
+
+CREATE TABLE `gio_hang` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `nguoi_dung_id` int(10) UNSIGNED NOT NULL,
+  `phien_ban_id` int(10) UNSIGNED NOT NULL,
+  `so_luong` int(10) UNSIGNED NOT NULL DEFAULT 1,
+  `duoc_chon` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `hoi_thoai`
+--
+
+CREATE TABLE `hoi_thoai` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `nguoi_mua_id` int(10) UNSIGNED NOT NULL,
+  `shop_id` int(10) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `lich_su_don_hang`
+--
+
+CREATE TABLE `lich_su_don_hang` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `don_hang_id` int(10) UNSIGNED NOT NULL,
+  `trang_thai` varchar(30) NOT NULL,
+  `ghi_chu` varchar(255) DEFAULT NULL,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `lich_su_ton_kho`
+--
+
+CREATE TABLE `lich_su_ton_kho` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `phien_ban_id` int(10) UNSIGNED NOT NULL,
+  `so_luong_thay_doi` int(11) NOT NULL,
+  `ly_do` varchar(255) NOT NULL,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `lich_su_xu_ly`
+--
+
+CREATE TABLE `lich_su_xu_ly` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `admin_id` int(10) UNSIGNED NOT NULL,
+  `loai_doi_tuong` varchar(30) NOT NULL,
+  `doi_tuong_id` int(10) UNSIGNED NOT NULL,
+  `hanh_dong` varchar(50) NOT NULL,
+  `ly_do` varchar(255) DEFAULT NULL,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `ma_giam_gia`
+--
+
+CREATE TABLE `ma_giam_gia` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `shop_id` int(10) UNSIGNED DEFAULT NULL COMMENT 'NULL = mã toàn sàn',
+  `ma` varchar(30) NOT NULL,
+  `loai` enum('phan_tram','so_tien') NOT NULL,
+  `gia_tri` decimal(12,0) UNSIGNED NOT NULL,
+  `giam_toi_da` decimal(12,0) UNSIGNED DEFAULT NULL,
+  `don_toi_thieu` decimal(12,0) UNSIGNED NOT NULL DEFAULT 0,
+  `so_luot` int(10) UNSIGNED NOT NULL,
+  `da_dung` int(10) UNSIGNED NOT NULL DEFAULT 0,
+  `bat_dau` datetime NOT NULL,
+  `ket_thuc` datetime NOT NULL,
+  `hoat_dong` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `ma_xac_thuc`
+--
+
+CREATE TABLE `ma_xac_thuc` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `ma` varchar(100) NOT NULL,
+  `loai` enum('dang_ky','quen_mat_khau','rut_tien') NOT NULL,
+  `het_han` datetime NOT NULL,
+  `da_dung` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `mon_hoc`
+--
+
+CREATE TABLE `mon_hoc` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `nganh_id` int(10) UNSIGNED NOT NULL,
+  `ma_mon` varchar(20) NOT NULL,
+  `ten` varchar(150) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `mon_hoc`
+--
+
+INSERT INTO `mon_hoc` (`id`, `nganh_id`, `ma_mon`, `ten`) VALUES
+(1, 1, 'IT001', 'Cơ sở dữ liệu');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `nganh`
+--
+
+CREATE TABLE `nganh` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `truong_id` int(10) UNSIGNED NOT NULL,
+  `ten` varchar(150) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `nganh`
+--
+
+INSERT INTO `nganh` (`id`, `truong_id`, `ten`) VALUES
+(1, 1, 'Công nghệ thông tin');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `nguoi_dung`
+--
+
+CREATE TABLE `nguoi_dung` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `ho_ten` varchar(100) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `so_dien_thoai` varchar(15) DEFAULT NULL,
+  `mat_khau` varchar(255) DEFAULT NULL COMMENT 'password_hash(); NULL nếu chỉ dùng Google',
+  `google_id` varchar(100) DEFAULT NULL,
+  `ngay_sinh` date DEFAULT NULL,
+  `gioi_tinh` enum('nam','nu','khac') DEFAULT NULL,
+  `anh_dai_dien` varchar(255) DEFAULT NULL,
+  `vai_tro` enum('nguoi_mua','nguoi_ban','admin') NOT NULL DEFAULT 'nguoi_mua' COMMENT 'nguoi_ban vẫn mua hàng được',
+  `trang_thai` enum('hoat_dong','bi_khoa') NOT NULL DEFAULT 'hoat_dong',
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `nguoi_dung`
+--
+
+INSERT INTO `nguoi_dung` (`id`, `ho_ten`, `email`, `so_dien_thoai`, `mat_khau`, `google_id`, `ngay_sinh`, `gioi_tinh`, `anh_dai_dien`, `vai_tro`, `trang_thai`, `ngay_tao`) VALUES
+(1, 'Quản trị viên', 'admin@sansach.vn', '0900000001', '$2y$10$abcdefghijklmnopqrstuuxD0vCwu/f2ahNVJLL35ZYA2xuiRyPH6', NULL, NULL, NULL, NULL, 'admin', 'hoat_dong', '2026-12-16 14:56:43'),
+(2, 'Người bán mẫu', 'shop@sansach.vn', '0900000002', '$2y$10$abcdefghijklmnopqrstuuxD0vCwu/f2ahNVJLL35ZYA2xuiRyPH6', NULL, NULL, NULL, NULL, 'nguoi_ban', 'hoat_dong', '2026-12-16 14:56:43'),
+(3, 'Người mua mẫu', 'mua@sansach.vn', '0900000003', '$2y$10$abcdefghijklmnopqrstuuxD0vCwu/f2ahNVJLL35ZYA2xuiRyPH6', NULL, NULL, NULL, NULL, 'nguoi_mua', 'hoat_dong', '2026-12-16 14:56:43');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `phien_ban`
+--
+
+CREATE TABLE `phien_ban` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `san_pham_id` int(10) UNSIGNED NOT NULL,
+  `dinh_dang` enum('ban_in','dien_tu') NOT NULL DEFAULT 'ban_in',
+  `tinh_trang` enum('moi','cu') NOT NULL DEFAULT 'moi',
+  `gia` decimal(12,0) UNSIGNED NOT NULL,
+  `gia_khuyen_mai` decimal(12,0) UNSIGNED DEFAULT NULL,
+  `km_tu` datetime DEFAULT NULL,
+  `km_den` datetime DEFAULT NULL,
+  `ton_kho` int(10) UNSIGNED DEFAULT NULL COMMENT 'NULL = tài liệu điện tử',
+  `nguong_canh_bao` int(10) UNSIGNED NOT NULL DEFAULT 5,
+  `can_nang_gram` int(10) UNSIGNED DEFAULT NULL,
+  `hien_thi` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `phien_ban`
+--
+
+INSERT INTO `phien_ban` (`id`, `san_pham_id`, `dinh_dang`, `tinh_trang`, `gia`, `gia_khuyen_mai`, `km_tu`, `km_den`, `ton_kho`, `nguong_canh_bao`, `can_nang_gram`, `hien_thi`) VALUES
+(1, 1, 'ban_in', 'moi', 85000, NULL, NULL, NULL, 50, 5, 400, 1),
+(2, 1, 'ban_in', 'cu', 45000, NULL, NULL, NULL, 5, 5, 400, 1),
+(3, 2, 'dien_tu', 'moi', 20000, NULL, NULL, NULL, NULL, 5, NULL, 1);
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `phien_dang_nhap`
+--
+
+CREATE TABLE `phien_dang_nhap` (
+  `token` char(64) NOT NULL,
+  `nguoi_dung_id` int(10) UNSIGNED NOT NULL,
+  `het_han` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `san_pham`
+--
+
+CREATE TABLE `san_pham` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `shop_id` int(10) UNSIGNED NOT NULL,
+  `danh_muc_id` int(10) UNSIGNED NOT NULL,
+  `mon_hoc_id` int(10) UNSIGNED DEFAULT NULL,
+  `ten` varchar(255) NOT NULL,
+  `tac_gia` varchar(150) DEFAULT NULL,
+  `nha_xuat_ban` varchar(150) DEFAULT NULL,
+  `nam_xuat_ban` smallint(6) DEFAULT NULL,
+  `isbn` varchar(20) DEFAULT NULL,
+  `mo_ta` text DEFAULT NULL,
+  `trang_thai` enum('cho_duyet','dang_ban','tu_choi','an','da_xoa') NOT NULL DEFAULT 'cho_duyet',
+  `ly_do_tu_choi` varchar(255) DEFAULT NULL,
+  `nguoi_duyet_id` int(10) UNSIGNED DEFAULT NULL,
+  `diem_tb` decimal(2,1) NOT NULL DEFAULT 0.0,
+  `luot_ban` int(10) UNSIGNED NOT NULL DEFAULT 0,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `san_pham`
+--
+
+INSERT INTO `san_pham` (`id`, `shop_id`, `danh_muc_id`, `mon_hoc_id`, `ten`, `tac_gia`, `nha_xuat_ban`, `nam_xuat_ban`, `isbn`, `mo_ta`, `trang_thai`, `ly_do_tu_choi`, `nguoi_duyet_id`, `diem_tb`, `luot_ban`, `ngay_tao`) VALUES
+(1, 1, 2, 1, 'Giáo trình Cơ sở dữ liệu', 'Nhiều tác giả', NULL, NULL, NULL, NULL, 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-16 14:56:43'),
+(2, 1, 3, 1, 'Đề cương ôn tập Cơ sở dữ liệu (PDF)', 'Nhà sách Sinh Viên', NULL, NULL, NULL, NULL, 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-16 14:56:43');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `san_pham_anh`
+--
+
+CREATE TABLE `san_pham_anh` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `san_pham_id` int(10) UNSIGNED NOT NULL,
+  `duong_dan` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `shop`
+--
+
+CREATE TABLE `shop` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `chu_shop_id` int(10) UNSIGNED NOT NULL,
+  `ten_shop` varchar(150) NOT NULL,
+  `logo` varchar(255) DEFAULT NULL,
+  `mo_ta` text DEFAULT NULL,
+  `dia_chi_lay_hang` varchar(255) NOT NULL,
+  `trang_thai` enum('cho_duyet','hoat_dong','tu_choi','tam_khoa') NOT NULL DEFAULT 'cho_duyet',
+  `tam_nghi` tinyint(1) NOT NULL DEFAULT 0,
+  `ly_do` varchar(255) DEFAULT NULL,
+  `diem_tb` decimal(2,1) NOT NULL DEFAULT 0.0,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `shop`
+--
+
+INSERT INTO `shop` (`id`, `chu_shop_id`, `ten_shop`, `logo`, `mo_ta`, `dia_chi_lay_hang`, `trang_thai`, `tam_nghi`, `ly_do`, `diem_tb`, `ngay_tao`) VALUES
+(1, 2, 'Nhà sách Sinh Viên', NULL, NULL, 'TP. Hồ Chí Minh', 'hoat_dong', 0, NULL, 0.0, '2026-12-16 14:56:43');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `shop_van_chuyen`
+--
+
+CREATE TABLE `shop_van_chuyen` (
+  `shop_id` int(10) UNSIGNED NOT NULL,
+  `don_vi_id` int(10) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `shop_van_chuyen`
+--
+
+INSERT INTO `shop_van_chuyen` (`shop_id`, `don_vi_id`) VALUES
+(1, 1),
+(1, 2);
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `tai_khoan_ngan_hang`
+--
+
+CREATE TABLE `tai_khoan_ngan_hang` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `shop_id` int(10) UNSIGNED NOT NULL,
+  `ngan_hang` varchar(100) NOT NULL,
+  `so_tai_khoan` varchar(30) NOT NULL,
+  `chu_tai_khoan` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `tai_lieu_file`
+--
+
+CREATE TABLE `tai_lieu_file` (
+  `phien_ban_id` int(10) UNSIGNED NOT NULL,
+  `file_goc` varchar(255) NOT NULL,
+  `file_doc_thu` varchar(255) DEFAULT NULL,
+  `so_trang_doc_thu` int(10) UNSIGNED NOT NULL DEFAULT 0,
+  `cho_tai_xuong` tinyint(1) NOT NULL DEFAULT 0,
+  `minh_chung_ban_quyen` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `tai_lieu_file`
+--
+
+INSERT INTO `tai_lieu_file` (`phien_ban_id`, `file_goc`, `file_doc_thu`, `so_trang_doc_thu`, `cho_tai_xuong`, `minh_chung_ban_quyen`) VALUES
+(3, 'tai_lieu/de_cuong.pdf', NULL, 3, 0, 'ban_quyen/cam_ket.pdf');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `theo_doi_shop`
+--
+
+CREATE TABLE `theo_doi_shop` (
+  `nguoi_dung_id` int(10) UNSIGNED NOT NULL,
+  `shop_id` int(10) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `thong_bao`
+--
+
+CREATE TABLE `thong_bao` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `nguoi_dung_id` int(10) UNSIGNED NOT NULL,
+  `tieu_de` varchar(200) NOT NULL,
+  `noi_dung` text DEFAULT NULL,
+  `lien_ket` varchar(255) DEFAULT NULL,
+  `da_doc` tinyint(1) NOT NULL DEFAULT 0,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `thu_vien`
+--
+
+CREATE TABLE `thu_vien` (
+  `nguoi_dung_id` int(10) UNSIGNED NOT NULL,
+  `phien_ban_id` int(10) UNSIGNED NOT NULL,
+  `don_hang_ct_id` int(10) UNSIGNED NOT NULL,
+  `ngay_mua` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `tin_nhan`
+--
+
+CREATE TABLE `tin_nhan` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `hoi_thoai_id` int(10) UNSIGNED NOT NULL,
+  `nguoi_gui_id` int(10) UNSIGNED NOT NULL,
+  `noi_dung` text DEFAULT NULL,
+  `tep_dinh_kem` varchar(255) DEFAULT NULL,
+  `san_pham_id` int(10) UNSIGNED DEFAULT NULL,
+  `don_hang_id` int(10) UNSIGNED DEFAULT NULL,
+  `da_doc` tinyint(1) NOT NULL DEFAULT 0,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `tra_hang`
+--
+
+CREATE TABLE `tra_hang` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `don_hang_ct_id` int(10) UNSIGNED NOT NULL,
+  `ly_do` varchar(255) NOT NULL,
+  `minh_chung` text DEFAULT NULL COMMENT 'các đường dẫn ảnh/video',
+  `so_tien_hoan` decimal(12,0) UNSIGNED NOT NULL,
+  `trang_thai` enum('cho_shop','shop_tu_choi','khieu_nai','chap_nhan','tu_choi','da_hoan_tien') NOT NULL DEFAULT 'cho_shop',
+  `phan_hoi_shop` text DEFAULT NULL,
+  `admin_id` int(10) UNSIGNED DEFAULT NULL,
+  `ket_luan_admin` text DEFAULT NULL,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `truong`
+--
+
+CREATE TABLE `truong` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `ten` varchar(150) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `truong`
+--
+
+INSERT INTO `truong` (`id`, `ten`) VALUES
+(1, 'Đại học mẫu');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `van_don`
+--
+
+CREATE TABLE `van_don` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `don_hang_id` int(10) UNSIGNED NOT NULL,
+  `don_vi_id` int(10) UNSIGNED NOT NULL,
+  `ma_van_don` varchar(50) NOT NULL,
+  `trang_thai` varchar(100) NOT NULL DEFAULT 'da_tao',
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `vi_shop`
+--
+
+CREATE TABLE `vi_shop` (
+  `shop_id` int(10) UNSIGNED NOT NULL,
+  `so_du_cho` decimal(14,0) NOT NULL DEFAULT 0,
+  `so_du_kha_dung` decimal(14,0) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `vi_shop`
+--
+
+INSERT INTO `vi_shop` (`shop_id`, `so_du_cho`, `so_du_kha_dung`) VALUES
+(1, 0, 0);
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `yeu_cau_rut_tien`
+--
+
+CREATE TABLE `yeu_cau_rut_tien` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `shop_id` int(10) UNSIGNED NOT NULL,
+  `tai_khoan_id` int(10) UNSIGNED NOT NULL,
+  `so_tien` decimal(14,0) UNSIGNED NOT NULL,
+  `trang_thai` enum('cho_duyet','da_chuyen','tu_choi') NOT NULL DEFAULT 'cho_duyet',
+  `admin_id` int(10) UNSIGNED DEFAULT NULL,
+  `ly_do` varchar(255) DEFAULT NULL,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `yeu_thich`
+--
+
+CREATE TABLE `yeu_thich` (
+  `nguoi_dung_id` int(10) UNSIGNED NOT NULL,
+  `san_pham_id` int(10) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Chỉ mục cho các bảng đã đổ
+--
+
+--
+-- Chỉ mục cho bảng `banner`
+--
+ALTER TABLE `banner`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Chỉ mục cho bảng `bao_cao`
+--
+ALTER TABLE `bao_cao`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `nguoi_bao_cao_id` (`nguoi_bao_cao_id`,`loai`,`doi_tuong_id`),
+  ADD KEY `admin_id` (`admin_id`);
+
+--
+-- Chỉ mục cho bảng `cau_hinh`
+--
+ALTER TABLE `cau_hinh`
+  ADD PRIMARY KEY (`khoa`);
+
+--
+-- Chỉ mục cho bảng `danh_gia`
+--
+ALTER TABLE `danh_gia`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `don_hang_ct_id` (`don_hang_ct_id`),
+  ADD KEY `nguoi_dung_id` (`nguoi_dung_id`),
+  ADD KEY `san_pham_id` (`san_pham_id`);
+
+--
+-- Chỉ mục cho bảng `danh_muc`
+--
+ALTER TABLE `danh_muc`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `ten` (`ten`),
+  ADD KEY `cha_id` (`cha_id`);
+
+--
+-- Chỉ mục cho bảng `dat_hang`
+--
+ALTER TABLE `dat_hang`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `nguoi_mua_id` (`nguoi_mua_id`),
+  ADD KEY `ma_giam_gia_id` (`ma_giam_gia_id`);
+
+--
+-- Chỉ mục cho bảng `dia_chi`
+--
+ALTER TABLE `dia_chi`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `nguoi_dung_id` (`nguoi_dung_id`);
+
+--
+-- Chỉ mục cho bảng `don_hang`
+--
+ALTER TABLE `don_hang`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `dat_hang_id` (`dat_hang_id`),
+  ADD KEY `shop_id` (`shop_id`),
+  ADD KEY `ma_giam_gia_id` (`ma_giam_gia_id`);
+
+--
+-- Chỉ mục cho bảng `don_hang_ct`
+--
+ALTER TABLE `don_hang_ct`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `don_hang_id` (`don_hang_id`,`phien_ban_id`),
+  ADD KEY `phien_ban_id` (`phien_ban_id`);
+
+--
+-- Chỉ mục cho bảng `don_vi_van_chuyen`
+--
+ALTER TABLE `don_vi_van_chuyen`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `ten` (`ten`);
+
+--
+-- Chỉ mục cho bảng `giao_dich_thanh_toan`
+--
+ALTER TABLE `giao_dich_thanh_toan`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `ma_giao_dich` (`ma_giao_dich`),
+  ADD KEY `dat_hang_id` (`dat_hang_id`);
+
+--
+-- Chỉ mục cho bảng `giao_dich_vi`
+--
+ALTER TABLE `giao_dich_vi`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `shop_id` (`shop_id`),
+  ADD KEY `don_hang_id` (`don_hang_id`),
+  ADD KEY `rut_tien_id` (`rut_tien_id`);
+
+--
+-- Chỉ mục cho bảng `gio_hang`
+--
+ALTER TABLE `gio_hang`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `nguoi_dung_id` (`nguoi_dung_id`,`phien_ban_id`),
+  ADD KEY `phien_ban_id` (`phien_ban_id`);
+
+--
+-- Chỉ mục cho bảng `hoi_thoai`
+--
+ALTER TABLE `hoi_thoai`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `nguoi_mua_id` (`nguoi_mua_id`,`shop_id`),
+  ADD KEY `shop_id` (`shop_id`);
+
+--
+-- Chỉ mục cho bảng `lich_su_don_hang`
+--
+ALTER TABLE `lich_su_don_hang`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `don_hang_id` (`don_hang_id`);
+
+--
+-- Chỉ mục cho bảng `lich_su_ton_kho`
+--
+ALTER TABLE `lich_su_ton_kho`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `phien_ban_id` (`phien_ban_id`);
+
+--
+-- Chỉ mục cho bảng `lich_su_xu_ly`
+--
+ALTER TABLE `lich_su_xu_ly`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `admin_id` (`admin_id`);
+
+--
+-- Chỉ mục cho bảng `ma_giam_gia`
+--
+ALTER TABLE `ma_giam_gia`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `ma` (`ma`),
+  ADD KEY `shop_id` (`shop_id`);
+
+--
+-- Chỉ mục cho bảng `ma_xac_thuc`
+--
+ALTER TABLE `ma_xac_thuc`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `email` (`email`,`loai`);
+
+--
+-- Chỉ mục cho bảng `mon_hoc`
+--
+ALTER TABLE `mon_hoc`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `nganh_id` (`nganh_id`,`ma_mon`);
+
+--
+-- Chỉ mục cho bảng `nganh`
+--
+ALTER TABLE `nganh`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `truong_id` (`truong_id`,`ten`);
+
+--
+-- Chỉ mục cho bảng `nguoi_dung`
+--
+ALTER TABLE `nguoi_dung`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `so_dien_thoai` (`so_dien_thoai`),
+  ADD UNIQUE KEY `google_id` (`google_id`);
+
+--
+-- Chỉ mục cho bảng `phien_ban`
+--
+ALTER TABLE `phien_ban`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `san_pham_id` (`san_pham_id`,`dinh_dang`,`tinh_trang`);
+
+--
+-- Chỉ mục cho bảng `phien_dang_nhap`
+--
+ALTER TABLE `phien_dang_nhap`
+  ADD PRIMARY KEY (`token`),
+  ADD KEY `nguoi_dung_id` (`nguoi_dung_id`);
+
+--
+-- Chỉ mục cho bảng `san_pham`
+--
+ALTER TABLE `san_pham`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `ten` (`ten`),
+  ADD KEY `isbn` (`isbn`),
+  ADD KEY `trang_thai` (`trang_thai`),
+  ADD KEY `shop_id` (`shop_id`),
+  ADD KEY `danh_muc_id` (`danh_muc_id`),
+  ADD KEY `mon_hoc_id` (`mon_hoc_id`),
+  ADD KEY `nguoi_duyet_id` (`nguoi_duyet_id`);
+
+--
+-- Chỉ mục cho bảng `san_pham_anh`
+--
+ALTER TABLE `san_pham_anh`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `san_pham_id` (`san_pham_id`);
+
+--
+-- Chỉ mục cho bảng `shop`
+--
+ALTER TABLE `shop`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `chu_shop_id` (`chu_shop_id`),
+  ADD UNIQUE KEY `ten_shop` (`ten_shop`);
+
+--
+-- Chỉ mục cho bảng `shop_van_chuyen`
+--
+ALTER TABLE `shop_van_chuyen`
+  ADD PRIMARY KEY (`shop_id`,`don_vi_id`),
+  ADD KEY `don_vi_id` (`don_vi_id`);
+
+--
+-- Chỉ mục cho bảng `tai_khoan_ngan_hang`
+--
+ALTER TABLE `tai_khoan_ngan_hang`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `shop_id` (`shop_id`);
+
+--
+-- Chỉ mục cho bảng `tai_lieu_file`
+--
+ALTER TABLE `tai_lieu_file`
+  ADD PRIMARY KEY (`phien_ban_id`);
+
+--
+-- Chỉ mục cho bảng `theo_doi_shop`
+--
+ALTER TABLE `theo_doi_shop`
+  ADD PRIMARY KEY (`nguoi_dung_id`,`shop_id`),
+  ADD KEY `shop_id` (`shop_id`);
+
+--
+-- Chỉ mục cho bảng `thong_bao`
+--
+ALTER TABLE `thong_bao`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `nguoi_dung_id` (`nguoi_dung_id`);
+
+--
+-- Chỉ mục cho bảng `thu_vien`
+--
+ALTER TABLE `thu_vien`
+  ADD PRIMARY KEY (`nguoi_dung_id`,`phien_ban_id`),
+  ADD KEY `phien_ban_id` (`phien_ban_id`),
+  ADD KEY `don_hang_ct_id` (`don_hang_ct_id`);
+
+--
+-- Chỉ mục cho bảng `tin_nhan`
+--
+ALTER TABLE `tin_nhan`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `hoi_thoai_id` (`hoi_thoai_id`),
+  ADD KEY `nguoi_gui_id` (`nguoi_gui_id`),
+  ADD KEY `san_pham_id` (`san_pham_id`),
+  ADD KEY `don_hang_id` (`don_hang_id`);
+
+--
+-- Chỉ mục cho bảng `tra_hang`
+--
+ALTER TABLE `tra_hang`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `don_hang_ct_id` (`don_hang_ct_id`),
+  ADD KEY `admin_id` (`admin_id`);
+
+--
+-- Chỉ mục cho bảng `truong`
+--
+ALTER TABLE `truong`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `ten` (`ten`);
+
+--
+-- Chỉ mục cho bảng `van_don`
+--
+ALTER TABLE `van_don`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `don_hang_id` (`don_hang_id`),
+  ADD UNIQUE KEY `ma_van_don` (`ma_van_don`),
+  ADD KEY `don_vi_id` (`don_vi_id`);
+
+--
+-- Chỉ mục cho bảng `vi_shop`
+--
+ALTER TABLE `vi_shop`
+  ADD PRIMARY KEY (`shop_id`);
+
+--
+-- Chỉ mục cho bảng `yeu_cau_rut_tien`
+--
+ALTER TABLE `yeu_cau_rut_tien`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `shop_id` (`shop_id`),
+  ADD KEY `tai_khoan_id` (`tai_khoan_id`),
+  ADD KEY `admin_id` (`admin_id`);
+
+--
+-- Chỉ mục cho bảng `yeu_thich`
+--
+ALTER TABLE `yeu_thich`
+  ADD PRIMARY KEY (`nguoi_dung_id`,`san_pham_id`),
+  ADD KEY `san_pham_id` (`san_pham_id`);
+
+--
+-- AUTO_INCREMENT cho các bảng đã đổ
+--
+
+--
+-- AUTO_INCREMENT cho bảng `banner`
+--
+ALTER TABLE `banner`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `bao_cao`
+--
+ALTER TABLE `bao_cao`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `danh_gia`
+--
+ALTER TABLE `danh_gia`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `danh_muc`
+--
+ALTER TABLE `danh_muc`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT cho bảng `dat_hang`
+--
+ALTER TABLE `dat_hang`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `dia_chi`
+--
+ALTER TABLE `dia_chi`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `don_hang`
+--
+ALTER TABLE `don_hang`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `don_hang_ct`
+--
+ALTER TABLE `don_hang_ct`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `don_vi_van_chuyen`
+--
+ALTER TABLE `don_vi_van_chuyen`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT cho bảng `giao_dich_thanh_toan`
+--
+ALTER TABLE `giao_dich_thanh_toan`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `giao_dich_vi`
+--
+ALTER TABLE `giao_dich_vi`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `gio_hang`
+--
+ALTER TABLE `gio_hang`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `hoi_thoai`
+--
+ALTER TABLE `hoi_thoai`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `lich_su_don_hang`
+--
+ALTER TABLE `lich_su_don_hang`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `lich_su_ton_kho`
+--
+ALTER TABLE `lich_su_ton_kho`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `lich_su_xu_ly`
+--
+ALTER TABLE `lich_su_xu_ly`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `ma_giam_gia`
+--
+ALTER TABLE `ma_giam_gia`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `ma_xac_thuc`
+--
+ALTER TABLE `ma_xac_thuc`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `mon_hoc`
+--
+ALTER TABLE `mon_hoc`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT cho bảng `nganh`
+--
+ALTER TABLE `nganh`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT cho bảng `nguoi_dung`
+--
+ALTER TABLE `nguoi_dung`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT cho bảng `phien_ban`
+--
+ALTER TABLE `phien_ban`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT cho bảng `san_pham`
+--
+ALTER TABLE `san_pham`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT cho bảng `san_pham_anh`
+--
+ALTER TABLE `san_pham_anh`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `shop`
+--
+ALTER TABLE `shop`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT cho bảng `tai_khoan_ngan_hang`
+--
+ALTER TABLE `tai_khoan_ngan_hang`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `thong_bao`
+--
+ALTER TABLE `thong_bao`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `tin_nhan`
+--
+ALTER TABLE `tin_nhan`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `tra_hang`
+--
+ALTER TABLE `tra_hang`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `truong`
+--
+ALTER TABLE `truong`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT cho bảng `van_don`
+--
+ALTER TABLE `van_don`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `yeu_cau_rut_tien`
+--
+ALTER TABLE `yeu_cau_rut_tien`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- Các ràng buộc cho các bảng đã đổ
+--
+
+--
+-- Các ràng buộc cho bảng `bao_cao`
+--
+ALTER TABLE `bao_cao`
+  ADD CONSTRAINT `bao_cao_ibfk_1` FOREIGN KEY (`nguoi_bao_cao_id`) REFERENCES `nguoi_dung` (`id`),
+  ADD CONSTRAINT `bao_cao_ibfk_2` FOREIGN KEY (`admin_id`) REFERENCES `nguoi_dung` (`id`);
+
+--
+-- Các ràng buộc cho bảng `danh_gia`
+--
+ALTER TABLE `danh_gia`
+  ADD CONSTRAINT `danh_gia_ibfk_1` FOREIGN KEY (`don_hang_ct_id`) REFERENCES `don_hang_ct` (`id`),
+  ADD CONSTRAINT `danh_gia_ibfk_2` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`),
+  ADD CONSTRAINT `danh_gia_ibfk_3` FOREIGN KEY (`san_pham_id`) REFERENCES `san_pham` (`id`);
+
+--
+-- Các ràng buộc cho bảng `danh_muc`
+--
+ALTER TABLE `danh_muc`
+  ADD CONSTRAINT `danh_muc_ibfk_1` FOREIGN KEY (`cha_id`) REFERENCES `danh_muc` (`id`);
+
+--
+-- Các ràng buộc cho bảng `dat_hang`
+--
+ALTER TABLE `dat_hang`
+  ADD CONSTRAINT `dat_hang_ibfk_1` FOREIGN KEY (`nguoi_mua_id`) REFERENCES `nguoi_dung` (`id`),
+  ADD CONSTRAINT `dat_hang_ibfk_2` FOREIGN KEY (`ma_giam_gia_id`) REFERENCES `ma_giam_gia` (`id`);
+
+--
+-- Các ràng buộc cho bảng `dia_chi`
+--
+ALTER TABLE `dia_chi`
+  ADD CONSTRAINT `dia_chi_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `don_hang`
+--
+ALTER TABLE `don_hang`
+  ADD CONSTRAINT `don_hang_ibfk_1` FOREIGN KEY (`dat_hang_id`) REFERENCES `dat_hang` (`id`),
+  ADD CONSTRAINT `don_hang_ibfk_2` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`),
+  ADD CONSTRAINT `don_hang_ibfk_3` FOREIGN KEY (`ma_giam_gia_id`) REFERENCES `ma_giam_gia` (`id`);
+
+--
+-- Các ràng buộc cho bảng `don_hang_ct`
+--
+ALTER TABLE `don_hang_ct`
+  ADD CONSTRAINT `don_hang_ct_ibfk_1` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `don_hang_ct_ibfk_2` FOREIGN KEY (`phien_ban_id`) REFERENCES `phien_ban` (`id`);
+
+--
+-- Các ràng buộc cho bảng `giao_dich_thanh_toan`
+--
+ALTER TABLE `giao_dich_thanh_toan`
+  ADD CONSTRAINT `giao_dich_thanh_toan_ibfk_1` FOREIGN KEY (`dat_hang_id`) REFERENCES `dat_hang` (`id`);
+
+--
+-- Các ràng buộc cho bảng `giao_dich_vi`
+--
+ALTER TABLE `giao_dich_vi`
+  ADD CONSTRAINT `giao_dich_vi_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`),
+  ADD CONSTRAINT `giao_dich_vi_ibfk_2` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`),
+  ADD CONSTRAINT `giao_dich_vi_ibfk_3` FOREIGN KEY (`rut_tien_id`) REFERENCES `yeu_cau_rut_tien` (`id`);
+
+--
+-- Các ràng buộc cho bảng `gio_hang`
+--
+ALTER TABLE `gio_hang`
+  ADD CONSTRAINT `gio_hang_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `gio_hang_ibfk_2` FOREIGN KEY (`phien_ban_id`) REFERENCES `phien_ban` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `hoi_thoai`
+--
+ALTER TABLE `hoi_thoai`
+  ADD CONSTRAINT `hoi_thoai_ibfk_1` FOREIGN KEY (`nguoi_mua_id`) REFERENCES `nguoi_dung` (`id`),
+  ADD CONSTRAINT `hoi_thoai_ibfk_2` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`);
+
+--
+-- Các ràng buộc cho bảng `lich_su_don_hang`
+--
+ALTER TABLE `lich_su_don_hang`
+  ADD CONSTRAINT `lich_su_don_hang_ibfk_1` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `lich_su_ton_kho`
+--
+ALTER TABLE `lich_su_ton_kho`
+  ADD CONSTRAINT `lich_su_ton_kho_ibfk_1` FOREIGN KEY (`phien_ban_id`) REFERENCES `phien_ban` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `lich_su_xu_ly`
+--
+ALTER TABLE `lich_su_xu_ly`
+  ADD CONSTRAINT `lich_su_xu_ly_ibfk_1` FOREIGN KEY (`admin_id`) REFERENCES `nguoi_dung` (`id`);
+
+--
+-- Các ràng buộc cho bảng `ma_giam_gia`
+--
+ALTER TABLE `ma_giam_gia`
+  ADD CONSTRAINT `ma_giam_gia_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `mon_hoc`
+--
+ALTER TABLE `mon_hoc`
+  ADD CONSTRAINT `mon_hoc_ibfk_1` FOREIGN KEY (`nganh_id`) REFERENCES `nganh` (`id`);
+
+--
+-- Các ràng buộc cho bảng `nganh`
+--
+ALTER TABLE `nganh`
+  ADD CONSTRAINT `nganh_ibfk_1` FOREIGN KEY (`truong_id`) REFERENCES `truong` (`id`);
+
+--
+-- Các ràng buộc cho bảng `phien_ban`
+--
+ALTER TABLE `phien_ban`
+  ADD CONSTRAINT `phien_ban_ibfk_1` FOREIGN KEY (`san_pham_id`) REFERENCES `san_pham` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `phien_dang_nhap`
+--
+ALTER TABLE `phien_dang_nhap`
+  ADD CONSTRAINT `phien_dang_nhap_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `san_pham`
+--
+ALTER TABLE `san_pham`
+  ADD CONSTRAINT `san_pham_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`),
+  ADD CONSTRAINT `san_pham_ibfk_2` FOREIGN KEY (`danh_muc_id`) REFERENCES `danh_muc` (`id`),
+  ADD CONSTRAINT `san_pham_ibfk_3` FOREIGN KEY (`mon_hoc_id`) REFERENCES `mon_hoc` (`id`),
+  ADD CONSTRAINT `san_pham_ibfk_4` FOREIGN KEY (`nguoi_duyet_id`) REFERENCES `nguoi_dung` (`id`);
+
+--
+-- Các ràng buộc cho bảng `san_pham_anh`
+--
+ALTER TABLE `san_pham_anh`
+  ADD CONSTRAINT `san_pham_anh_ibfk_1` FOREIGN KEY (`san_pham_id`) REFERENCES `san_pham` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `shop`
+--
+ALTER TABLE `shop`
+  ADD CONSTRAINT `shop_ibfk_1` FOREIGN KEY (`chu_shop_id`) REFERENCES `nguoi_dung` (`id`);
+
+--
+-- Các ràng buộc cho bảng `shop_van_chuyen`
+--
+ALTER TABLE `shop_van_chuyen`
+  ADD CONSTRAINT `shop_van_chuyen_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `shop_van_chuyen_ibfk_2` FOREIGN KEY (`don_vi_id`) REFERENCES `don_vi_van_chuyen` (`id`);
+
+--
+-- Các ràng buộc cho bảng `tai_khoan_ngan_hang`
+--
+ALTER TABLE `tai_khoan_ngan_hang`
+  ADD CONSTRAINT `tai_khoan_ngan_hang_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`);
+
+--
+-- Các ràng buộc cho bảng `tai_lieu_file`
+--
+ALTER TABLE `tai_lieu_file`
+  ADD CONSTRAINT `tai_lieu_file_ibfk_1` FOREIGN KEY (`phien_ban_id`) REFERENCES `phien_ban` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `theo_doi_shop`
+--
+ALTER TABLE `theo_doi_shop`
+  ADD CONSTRAINT `theo_doi_shop_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `theo_doi_shop_ibfk_2` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `thong_bao`
+--
+ALTER TABLE `thong_bao`
+  ADD CONSTRAINT `thong_bao_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `thu_vien`
+--
+ALTER TABLE `thu_vien`
+  ADD CONSTRAINT `thu_vien_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`),
+  ADD CONSTRAINT `thu_vien_ibfk_2` FOREIGN KEY (`phien_ban_id`) REFERENCES `phien_ban` (`id`),
+  ADD CONSTRAINT `thu_vien_ibfk_3` FOREIGN KEY (`don_hang_ct_id`) REFERENCES `don_hang_ct` (`id`);
+
+--
+-- Các ràng buộc cho bảng `tin_nhan`
+--
+ALTER TABLE `tin_nhan`
+  ADD CONSTRAINT `tin_nhan_ibfk_1` FOREIGN KEY (`hoi_thoai_id`) REFERENCES `hoi_thoai` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `tin_nhan_ibfk_2` FOREIGN KEY (`nguoi_gui_id`) REFERENCES `nguoi_dung` (`id`),
+  ADD CONSTRAINT `tin_nhan_ibfk_3` FOREIGN KEY (`san_pham_id`) REFERENCES `san_pham` (`id`),
+  ADD CONSTRAINT `tin_nhan_ibfk_4` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`);
+
+--
+-- Các ràng buộc cho bảng `tra_hang`
+--
+ALTER TABLE `tra_hang`
+  ADD CONSTRAINT `tra_hang_ibfk_1` FOREIGN KEY (`don_hang_ct_id`) REFERENCES `don_hang_ct` (`id`),
+  ADD CONSTRAINT `tra_hang_ibfk_2` FOREIGN KEY (`admin_id`) REFERENCES `nguoi_dung` (`id`);
+
+--
+-- Các ràng buộc cho bảng `van_don`
+--
+ALTER TABLE `van_don`
+  ADD CONSTRAINT `van_don_ibfk_1` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`),
+  ADD CONSTRAINT `van_don_ibfk_2` FOREIGN KEY (`don_vi_id`) REFERENCES `don_vi_van_chuyen` (`id`);
+
+--
+-- Các ràng buộc cho bảng `vi_shop`
+--
+ALTER TABLE `vi_shop`
+  ADD CONSTRAINT `vi_shop_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`);
+
+--
+-- Các ràng buộc cho bảng `yeu_cau_rut_tien`
+--
+ALTER TABLE `yeu_cau_rut_tien`
+  ADD CONSTRAINT `yeu_cau_rut_tien_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`),
+  ADD CONSTRAINT `yeu_cau_rut_tien_ibfk_2` FOREIGN KEY (`tai_khoan_id`) REFERENCES `tai_khoan_ngan_hang` (`id`),
+  ADD CONSTRAINT `yeu_cau_rut_tien_ibfk_3` FOREIGN KEY (`admin_id`) REFERENCES `nguoi_dung` (`id`);
+
+--
+-- Các ràng buộc cho bảng `yeu_thich`
+--
+ALTER TABLE `yeu_thich`
+  ADD CONSTRAINT `yeu_thich_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `yeu_thich_ibfk_2` FOREIGN KEY (`san_pham_id`) REFERENCES `san_pham` (`id`) ON DELETE CASCADE;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
