@@ -238,3 +238,10 @@ const SQL_SP = "SELECT s.id, s.ten, s.tac_gia, s.nha_xuat_ban, s.nam_xuat_ban, s
     WHERE s.trang_thai = 'dang_ban'
     AND EXISTS (SELECT 1 FROM phien_ban b WHERE b.san_pham_id = s.id AND b.hien_thi = 1
         AND (b.dinh_dang = 'dien_tu' OR b.ton_kho > 0))";
+
+/* ==================== THÔNG BÁO ==================== */
+
+function tao_thong_bao($nguoi_dung_id, $tieu_de, $noi_dung = '', $lien_ket = null) {
+    q('INSERT INTO thong_bao (nguoi_dung_id, tieu_de, noi_dung, lien_ket) VALUES (?, ?, ?, ?)',
+        [$nguoi_dung_id, $tieu_de, $noi_dung, $lien_ket]);
+}

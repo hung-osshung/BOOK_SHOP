@@ -11,6 +11,7 @@ $danh_gia = (int)q("SELECT COUNT(*) FROM danh_gia")->fetchColumn();
 
 $cho_duyet_shop = (int)q("SELECT COUNT(*) FROM shop WHERE trang_thai = 'cho_duyet'")->fetchColumn();
 $cho_duyet_sach = (int)q("SELECT COUNT(*) FROM san_pham WHERE trang_thai = 'cho_duyet'")->fetchColumn();
+$phi_san_thang = (float)q("SELECT COALESCE(SUM(phi_san),0) FROM don_hang WHERE trang_thai = 'hoan_thanh' AND ngay_hoan_thanh >= DATE_FORMAT(CURDATE(), '%Y-%m-01')")->fetchColumn();
 $bao_cao = (int)q("SELECT COUNT(*) FROM bao_cao WHERE trang_thai = 'cho_xu_ly'")->fetchColumn();
 
 require __DIR__ . '/../layout/header_admin.php';
@@ -98,6 +99,15 @@ require __DIR__ . '/../layout/header_admin.php';
     </div>
 </div>
 
+<h3>Doanh thu ph&#237; s&#224;n</h3>
+<div class="dashboard-grid">
+    <div class="dashboard-card">
+        <h3>Ph&#237; s&#224;n th&#225;ng n&#224;y</h3>
+        <div class="dashboard-number"><?= tien($phi_san_thang) ?></div>
+        <a href="<?= BASE ?>/admin/thong_ke.php">Xem chi ti&#7871;t</a>
+    </div>
+</div>
+
 <h3>&#272;ang ch&#7901; x&#7917; l&#253;</h3>
 
 <div class="dashboard-grid">
@@ -120,67 +130,13 @@ require __DIR__ . '/../layout/header_admin.php';
 
 <div class="dashboard-section">
     <h3>Qu&#7843;n l&#253; h&#7879; th&#7889;ng</h3>
-
     <div class="dashboard-links">
-        <a class="dashboard-link" href="<?= BASE ?>/admin/nguoi_dung.php">
-            <strong>Qu&#7843;n l&#253; ng&#432;&#7901;i d&#249;ng</strong>
-            <span>Xem v&#224; qu&#7843;n l&#253; t&#224;i kho&#7843;n.</span>
-        </a>
-
-        <a class="dashboard-link" href="<?= BASE ?>/admin/shop.php">
-            <strong>Qu&#7843;n l&#253; Shop</strong>
-            <span>Qu&#7843;n l&#253; v&#224; ki&#7875;m tra ho&#7841;t &#273;&#7897;ng Shop.</span>
-        </a>
-
-        <a class="dashboard-link" href="<?= BASE ?>/admin/duyet_san_pham.php">
-            <strong>Duy&#7879;t s&#7843;n ph&#7849;m</strong>
-            <span>Ki&#7875;m tra v&#224; ph&#234; duy&#7879;t s&#7843;n ph&#7849;m.</span>
-        </a>
-
-        <a class="dashboard-link" href="<?= BASE ?>/admin/san_pham.php">
-            <strong>Qu&#7843;n l&#253; s&#7843;n ph&#7849;m</strong>
-            <span>Tra c&#7913;u v&#224; qu&#7843;n l&#253; s&#225;ch tr&#234;n h&#7879; th&#7889;ng.</span>
-        </a>
-
-        <a class="dashboard-link" href="<?= BASE ?>/admin/danh_muc.php">
-            <strong>Qu&#7843;n l&#253; danh m&#7909;c</strong>
-            <span>Qu&#7843;n l&#253; danh m&#7909;c s&#225;ch.</span>
-        </a>
-
-        <a class="dashboard-link" href="<?= BASE ?>/admin/banner.php">
-            <strong>Qu&#7843;n l&#253; banner</strong>
-            <span>Qu&#7843;n l&#253; banner trang ch&#7911;.</span>
-        </a>
-
-        <a class="dashboard-link" href="<?= BASE ?>/admin/bao_cao.php">
-            <strong>Qu&#7843;n l&#253; b&#225;o c&#225;o</strong>
-            <span>Ti&#7871;p nh&#7853;n v&#224; x&#7917; l&#253; b&#225;o c&#225;o.</span>
-        </a>
-
-        <a class="dashboard-link" href="<?= BASE ?>/admin/khieu_nai.php">
-            <strong>Qu&#7843;n l&#253; khi&#7871;u n&#7841;i</strong>
-            <span>Xem v&#224; x&#7917; l&#253; khi&#7871;u n&#7841;i, tr&#7843; h&#224;ng.</span>
-        </a>
-
-        <a class="dashboard-link" href="<?= BASE ?>/admin/danh_gia.php">
-            <strong>Qu&#7843;n l&#253; &#273;&#225;nh gi&#225;</strong>
-            <span>Ki&#7875;m so&#225;t &#273;&#225;nh gi&#225; s&#7843;n ph&#7849;m.</span>
-        </a>
-
-        <a class="dashboard-link" href="<?= BASE ?>/admin/tai_chinh.php">
-            <strong>Qu&#7843;n l&#253; t&#224;i ch&#237;nh</strong>
-            <span>Qu&#7843;n l&#253; v&#237; v&#224; y&#234;u c&#7847;u r&#250;t ti&#7873;n.</span>
-        </a>
-
-        <a class="dashboard-link" href="<?= BASE ?>/admin/thong_ke.php">
-            <strong>Th&#7889;ng k&#234;</strong>
-            <span>Xem s&#7889; li&#7879;u ho&#7841;t &#273;&#7897;ng h&#7879; th&#7889;ng.</span>
-        </a>
-
-        <a class="dashboard-link" href="<?= BASE ?>/admin/cau_hinh.php">
-            <strong>C&#7845;u h&#236;nh h&#7879; th&#7889;ng</strong>
-            <span>&#272;i&#7873;u ch&#7881;nh c&#225;c th&#244;ng s&#7889; v&#7853;n h&#224;nh.</span>
-        </a>
+        <?php foreach ($admin_groups as $g_): ?>
+            <a class="dashboard-link" href="<?= BASE ?>/admin/<?= array_key_first($g_[2]) ?>">
+                <strong><?= e($g_[0]) ?></strong>
+                <span><?= e(implode(', ', $g_[2])) ?></span>
+            </a>
+        <?php endforeach; ?>
     </div>
 </div>
 

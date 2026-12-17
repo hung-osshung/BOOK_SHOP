@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../core/app.php';
 
@@ -73,6 +72,11 @@ if (la_post()) {
                  VALUES (?, 'san_pham', ?, ?, ?)",
                 [$u['id'], $id, $ten_hanh_dong, $ly_do_luu]
             );
+
+            $sp = q('SELECT s.ten, h.chu_shop_id FROM san_pham s JOIN shop h ON h.id = s.shop_id WHERE s.id = ?', [$id])->fetch();
+            if ($sp) tao_thong_bao($sp['chu_shop_id'],
+                $ten_hanh_dong === 'duyet_san_pham' ? 'Sản phẩm đã được duyệt' : 'Sản phẩm bị từ chối',
+                $sp['ten'] . ($ten_hanh_dong === 'duyet_san_pham' ? '' : ' — Lý do: ' . $ly_do_luu), '/nguoi_ban/san_pham.php');
 
             $pdo->commit();
 

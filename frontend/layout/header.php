@@ -76,7 +76,7 @@ $firstChar = $me ? strtoupper(mb_substr($me['ho_ten'] ?? 'U', 0, 1)) : '';
             <div class="header-actions">
                 <?php if ($me): ?>
 
-                    <a class="action-icon" href="<?= BASE ?>/nguoi_mua/thong_bao.php" title="Thông báo" aria-label="Thông báo">
+                    <a class="action-icon" href="<?= BASE ?>/tai_khoan/thong_bao.php" title="Thông báo" aria-label="Thông báo">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
                             <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
@@ -116,7 +116,7 @@ $firstChar = $me ? strtoupper(mb_substr($me['ho_ten'] ?? 'U', 0, 1)) : '';
                             </div>
                             <div class="menu-divider"></div>
 
-                            <a class="menu-item" href="<?= BASE ?>/nguoi_mua/ho_so.php">
+                            <a class="menu-item" href="<?= BASE ?>/tai_khoan/ho_so.php">
                                 <span class="mi-icon">👤</span> Hồ sơ cá nhân
                             </a>
                             <a class="menu-item" href="<?= BASE ?>/nguoi_mua/don_hang.php">
@@ -146,15 +146,8 @@ $firstChar = $me ? strtoupper(mb_substr($me['ho_ten'] ?? 'U', 0, 1)) : '';
 
                             <?php if ($me['vai_tro'] === 'admin'): ?>
                                 <div class="menu-divider"></div>
-                                <div class="menu-label">Quản trị</div>
-                                <a class="menu-item" href="<?= BASE ?>/admin/duyet_san_pham.php">
-                                    <span class="mi-icon">✅</span> Duyệt sách
-                                </a>
-                                <a class="menu-item" href="<?= BASE ?>/admin/shop.php">
-                                    <span class="mi-icon">🏪</span> Duyệt Shop
-                                </a>
-                                <a class="menu-item" href="<?= BASE ?>/admin/nguoi_dung.php">
-                                    <span class="mi-icon">👥</span> Người dùng
+                                <a class="menu-item" href="<?= BASE ?>/admin/index.php">
+                                    <span class="mi-icon">⚙️</span> Trang quản trị
                                 </a>
                             <?php endif; ?>
 
@@ -276,7 +269,7 @@ $firstChar = $me ? strtoupper(mb_substr($me['ho_ten'] ?? 'U', 0, 1)) : '';
         <?php if ($me): ?>
             <div class="drawer-divider"></div>
             <div class="drawer-label">Tài khoản</div>
-            <a href="<?= BASE ?>/nguoi_mua/ho_so.php">👤 Hồ sơ</a>
+            <a href="<?= BASE ?>/tai_khoan/ho_so.php">👤 Hồ sơ</a>
             <a href="<?= BASE ?>/nguoi_mua/don_hang.php">📦 Đơn hàng</a>
             <a href="<?= BASE ?>/nguoi_mua/gio_hang.php">🛒 Giỏ hàng<?php if ($cartCount > 0): ?> (<?= $cartCount ?>)<?php endif; ?></a>
             <?php if ($me['vai_tro'] === 'nguoi_ban'): ?>
@@ -284,9 +277,7 @@ $firstChar = $me ? strtoupper(mb_substr($me['ho_ten'] ?? 'U', 0, 1)) : '';
                 <a href="<?= BASE ?>/nguoi_ban/don_hang.php">📋 Đơn bán</a>
             <?php endif; ?>
             <?php if ($me['vai_tro'] === 'admin'): ?>
-                <a href="<?= BASE ?>/admin/duyet_san_pham.php">✅ Duyệt sách</a>
-                <a href="<?= BASE ?>/admin/shop.php">🏪 Duyệt Shop</a>
-                <a href="<?= BASE ?>/admin/nguoi_dung.php">👥 Người dùng</a>
+                <a href="<?= BASE ?>/admin/index.php">⚙️ Trang quản trị</a>
             <?php endif; ?>
             <a href="<?= BASE ?>/auth/dang_xuat.php" class="menu-item-danger">↪ Đăng xuất</a>
         <?php endif; ?>

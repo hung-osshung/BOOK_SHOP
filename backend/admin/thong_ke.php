@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../core/app.php';
 
@@ -44,3 +43,19 @@ $sanPhamTheoThang = q("
     GROUP BY DATE_FORMAT(ngay_tao, '%Y-%m')
     ORDER BY MIN(ngay_tao)
 ")->fetchAll();
+
+// Doanh thu phí sàn theo tháng (đơn đã hoàn thành, 6 tháng gần đây)
+$phiSanTheoThang = q("
+    SELECT DATE_FORMAT(ngay_hoan_thanh, '%m/%Y') AS thang,
+           COUNT(*) AS so_don,
+           COALESCE(SUM(tien_hang), 0) AS tien_hang,
+           COALESCE(SUM(phi_san), 0) AS phi_san
+    FROM don_hang
+    WHERE trang_thai = 'hoan_thanh'
+      AND ngay_hoan_thanh >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
+    GROUP BY DATE_FORMAT(ngay_hoan_thanh, '%Y-%m')
+    ORDER BY MIN(ngay_hoan_thanh) DESC
+")->fetchAll();
+
+$tongPhiSan = (float) q("SELECT COALESCE(SUM(phi_san), 0) FROM don_hang WHERE trang_thai = 'hoan_thanh'")->fetchColumn();
+$phiSanHienTai = (string) (q("SELECT gia_tri FROM cau_hinh WHERE khoa = 'phi_san_phan_tram'")->fetchColumn() ?: '0');

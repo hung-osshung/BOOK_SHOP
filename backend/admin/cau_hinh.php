@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../core/app.php';
 
@@ -31,14 +30,6 @@ $cau_hinh_mac_dinh = [
         'min' => 0,
         'max' => 100,
         'step' => 0.1
-    ],
-    'rut_tien_toi_thieu' => [
-        'ten' => 'Số tiền rút tối thiểu',
-        'mo_ta' => 'Số dư tối thiểu để người bán gửi yêu cầu rút tiền.',
-        'don_vi' => 'VNĐ',
-        'min' => 1000,
-        'max' => 1000000000,
-        'step' => 1000
     ]
 ];
 
@@ -64,10 +55,6 @@ if (la_post()) {
 
             if ($thong_tin['step'] == 1 && floor($gia_tri) != $gia_tri) {
                 throw new Exception($thong_tin['ten'] . ' phải là số nguyên.');
-            }
-
-            if ($khoa === 'rut_tien_toi_thieu' && $gia_tri % 1000 != 0) {
-                throw new Exception('Số tiền rút tối thiểu phải chia hết cho 1.000.');
             }
 
             $gia_tri_luu = (string)$gia_tri;

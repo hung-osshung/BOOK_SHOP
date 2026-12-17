@@ -3,21 +3,20 @@ $me = nguoi_dung();
 $is_admin = $me && ($me['vai_tro'] ?? '') === 'admin';
 $bs_page = basename($_SERVER['PHP_SELF'] ?? '');
 
-$admin_pages = [
-    'index.php' => 'Dashboard',
-    'nguoi_dung.php' => 'Ng&#432;&#7901;i d&#249;ng',
-    'shop.php' => 'Qu&#7843;n l&#253; Shop',
-    'san_pham.php' => 'S&#7843;n ph&#7849;m',
-    'danh_muc.php' => 'Danh m&#7909;c',
-    'banner.php' => 'Banner',
-    'duyet_san_pham.php' => 'Duy&#7879;t s&#7843;n ph&#7849;m',
-    'bao_cao.php' => 'B&#225;o c&#225;o',
-    'khieu_nai.php' => 'Khi&#7871;u n&#7841;i',
-    'danh_gia.php' => '&#272;&#225;nh gi&#225;',
-    'tai_chinh.php' => 'T&#224;i ch&#237;nh',
-    'thong_ke.php' => 'Th&#7889;ng k&#234;',
-    'cau_hinh.php' => 'C&#7845;u h&#236;nh'
+// Nhóm menu admin (đã rút gọn). Mỗi nhóm có thể gồm nhiều tab.
+$admin_groups = [
+    ['Dashboard',              '■', ['index.php' => 'Tổng quan']],
+    ['Người dùng',             '☻', ['nguoi_dung.php' => 'Người dùng']],
+    ['Shop',                   '□', ['shop.php' => 'Duyệt & quản lý Shop']],
+    ['Sản phẩm',               '▦', ['duyet_san_pham.php' => 'Chờ duyệt', 'san_pham.php' => 'Tất cả sản phẩm']],
+    ['Danh mục & Banner',      '☰', ['danh_muc.php' => 'Danh mục', 'banner.php' => 'Banner']],
+    ['Kiểm duyệt',            '⚠', ['bao_cao.php' => 'Báo cáo vi phạm', 'danh_gia.php' => 'Đánh giá bị tố cáo', 'khieu_nai.php' => 'Khiếu nại']],
+    ['Thống kê & cấu hình',   '▤', ['thong_ke.php' => 'Thống kê & phí sàn', 'cau_hinh.php' => 'Cấu hình']],
 ];
+$admin_group_hien_tai = null;
+foreach ($admin_groups as $g_) {
+    if (isset($g_[2][$bs_page])) { $admin_group_hien_tai = $g_; break; }
+}
 ?>
 <!doctype html>
 <html lang="vi">
@@ -202,6 +201,11 @@ $admin_pages = [
             background: #fef2f2;
         }
 
+        .bs-admin-tabs { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 20px; border-bottom:1px solid #e5e7eb; }
+        .bs-admin-tabs a { padding:10px 16px; text-decoration:none; color:#64748b; font-weight:600; border-bottom:3px solid transparent; margin-bottom:-1px; }
+        .bs-admin-tabs a:hover { color:#0f766e; }
+        .bs-admin-tabs a.active { color:#0f766e; border-bottom-color:#0f766e; }
+
         main.bs-admin-content {
             display: block;
             width: 100%;
@@ -320,95 +324,15 @@ $admin_pages = [
         <div class="bs-admin-divider"></div>
 
         <nav class="bs-admin-menu">
-
-            <div class="bs-admin-label">T&#7892;NG QUAN</div>
-
-            <a class="bs-admin-link <?= $bs_page === 'index.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/index.php">
-                <span class="bs-admin-icon">&#9632;</span>
-                Dashboard
-            </a>
-
-            <div class="bs-admin-label">QU&#7842;N L&#221; H&#7878; TH&#7888;NG</div>
-
-            <a class="bs-admin-link <?= $bs_page === 'nguoi_dung.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/nguoi_dung.php">
-                <span class="bs-admin-icon">&#9787;</span>
-                Ng&#432;&#7901;i d&#249;ng
-            </a>
-
-            <a class="bs-admin-link <?= $bs_page === 'shop.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/shop.php">
-                <span class="bs-admin-icon">&#9633;</span>
-                Qu&#7843;n l&#253; Shop
-            </a>
-
-            <a class="bs-admin-link <?= $bs_page === 'san_pham.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/san_pham.php">
-                <span class="bs-admin-icon">&#9638;</span>
-                S&#7843;n ph&#7849;m
-            </a>
-
-            <a class="bs-admin-link <?= $bs_page === 'danh_muc.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/danh_muc.php">
-                <span class="bs-admin-icon">&#9776;</span>
-                Danh m&#7909;c
-            </a>
-
-            <a class="bs-admin-link <?= $bs_page === 'banner.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/banner.php">
-                <span class="bs-admin-icon">&#9635;</span>
-                Banner
-            </a>
-
-            <div class="bs-admin-label">KI&#7874;M DUY&#7878;T</div>
-
-            <a class="bs-admin-link <?= $bs_page === 'duyet_san_pham.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/duyet_san_pham.php">
-                <span class="bs-admin-icon">&#10003;</span>
-                Duy&#7879;t s&#7843;n ph&#7849;m
-            </a>
-
-            <a class="bs-admin-link <?= $bs_page === 'bao_cao.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/bao_cao.php">
-                <span class="bs-admin-icon">&#9888;</span>
-                B&#225;o c&#225;o
-            </a>
-
-            <a class="bs-admin-link <?= $bs_page === 'khieu_nai.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/khieu_nai.php">
-                <span class="bs-admin-icon">&#9993;</span>
-                Khi&#7871;u n&#7841;i
-            </a>
-
-            <a class="bs-admin-link <?= $bs_page === 'danh_gia.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/danh_gia.php">
-                <span class="bs-admin-icon">&#9733;</span>
-                &#272;&#225;nh gi&#225;
-            </a>
-
-            <div class="bs-admin-label">T&#192;I CH&#205;NH &amp; B&#193;O C&#193;O</div>
-
-            <a class="bs-admin-link <?= $bs_page === 'tai_chinh.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/tai_chinh.php">
-                <span class="bs-admin-icon">&#8363;</span>
-                T&#224;i ch&#237;nh
-            </a>
-
-            <a class="bs-admin-link <?= $bs_page === 'thong_ke.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/thong_ke.php">
-                <span class="bs-admin-icon">&#9636;</span>
-                Th&#7889;ng k&#234;
-            </a>
-
-            <div class="bs-admin-label">H&#7878; TH&#7888;NG</div>
-
-            <a class="bs-admin-link <?= $bs_page === 'cau_hinh.php' ? 'active' : '' ?>"
-               href="<?= BASE ?>/admin/cau_hinh.php">
-                <span class="bs-admin-icon">&#9881;</span>
-                C&#7845;u h&#236;nh
-            </a>
-
+            <?php foreach ($admin_groups as $g_):
+                $first_ = array_key_first($g_[2]);
+                $active_ = $admin_group_hien_tai === $g_; ?>
+                <a class="bs-admin-link <?= $active_ ? 'active' : '' ?>"
+                   href="<?= BASE ?>/admin/<?= $first_ ?>">
+                    <span class="bs-admin-icon"><?= $g_[1] ?></span>
+                    <?= e($g_[0]) ?>
+                </a>
+            <?php endforeach; ?>
         </nav>
     </aside>
 
@@ -430,6 +354,14 @@ $admin_pages = [
         </header>
 
         <main class="bs-admin-content">
+
+<?php if ($admin_group_hien_tai && count($admin_group_hien_tai[2]) > 1): ?>
+<div class="bs-admin-tabs">
+    <?php foreach ($admin_group_hien_tai[2] as $file_ => $nhan_): ?>
+        <a class="<?= $bs_page === $file_ ? 'active' : '' ?>" href="<?= BASE ?>/admin/<?= $file_ ?>"><?= e($nhan_) ?></a>
+    <?php endforeach; ?>
+</div>
+<?php endif; ?>
 
 <?php else: ?>
 

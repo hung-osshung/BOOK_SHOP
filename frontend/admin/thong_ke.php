@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../../backend/admin/thong_ke.php';
 require __DIR__ . '/../layout/header_admin.php';
@@ -440,6 +439,40 @@ $cards = [
     </div>
 
     <!-- CHI TIẾT THỐNG KÊ -->
+    <h3 class="bs-statistics-section-heading">Doanh thu ph&#237; s&#224;n</h3>
+
+    <section class="bs-statistics-panel" style="margin-bottom:24px">
+        <p style="margin:0 0 12px">
+            T&#7927; l&#7879; ph&#237; hi&#7879;n t&#7841;i: <strong><?= e($phiSanHienTai) ?>%</strong>
+            &nbsp;|&nbsp; T&#7893;ng ph&#237; s&#224;n &#273;&#227; thu: <strong><?= tien($tongPhiSan) ?></strong>
+            &nbsp;|&nbsp; <a href="<?= BASE ?>/admin/cau_hinh.php">Ch&#7881;nh t&#7927; l&#7879; ph&#237;</a>
+        </p>
+        <?php if (!$phiSanTheoThang): ?>
+            <p>Ch&#432;a c&#243; &#273;&#417;n ho&#224;n th&#224;nh.</p>
+        <?php else: ?>
+            <table style="width:100%;border-collapse:collapse">
+                <thead>
+                    <tr style="text-align:left;border-bottom:1px solid #e5e7eb">
+                        <th style="padding:8px">Th&#225;ng</th>
+                        <th style="padding:8px">S&#7889; &#273;&#417;n</th>
+                        <th style="padding:8px">Ti&#7873;n h&#224;ng</th>
+                        <th style="padding:8px">Ph&#237; s&#224;n</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($phiSanTheoThang as $r): ?>
+                        <tr style="border-bottom:1px solid #f1f5f9">
+                            <td style="padding:8px"><?= e($r['thang']) ?></td>
+                            <td style="padding:8px"><?= (int)$r['so_don'] ?></td>
+                            <td style="padding:8px"><?= tien($r['tien_hang']) ?></td>
+                            <td style="padding:8px"><strong><?= tien($r['phi_san']) ?></strong></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+    </section>
+
     <h3 class="bs-statistics-section-heading">Phân tích dữ liệu</h3>
 
     <div class="bs-statistics-grid">
