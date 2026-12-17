@@ -423,7 +423,7 @@ $admin_pages = [
                 </span>
 
                 <a class="bs-admin-logout"
-                   href="<?= ROOT ?>/backend/auth/dang_xuat.php">
+                   href="<?= BASE ?>/auth/dang_xuat.php">
                     &#272;&#259;ng xu&#7845;t
                 </a>
             </div>
@@ -458,7 +458,7 @@ $admin_pages = [
                 <a href="<?= BASE ?>/nguoi_ban/don_hang.php">&#272;&#417;n b&#225;n</a>
             <?php endif; ?>
 
-            <a href="<?= ROOT ?>/backend/auth/dang_xuat.php">&#272;&#259;ng xu&#7845;t</a>
+            <a href="<?= BASE ?>/auth/dang_xuat.php">&#272;&#259;ng xu&#7845;t</a>
         <?php endif; ?>
     </div>
 </nav>
