@@ -13,7 +13,7 @@ $cho_duyet_shop = (int)q("SELECT COUNT(*) FROM shop WHERE trang_thai = 'cho_duye
 $cho_duyet_sach = (int)q("SELECT COUNT(*) FROM san_pham WHERE trang_thai = 'cho_duyet'")->fetchColumn();
 $bao_cao = (int)q("SELECT COUNT(*) FROM bao_cao WHERE trang_thai = 'cho_xu_ly'")->fetchColumn();
 
-require __DIR__ . '/../layout/header.php';
+require __DIR__ . '/../layout/header_admin.php';
 ?>
 
 <style>
@@ -184,4 +184,4 @@ require __DIR__ . '/../layout/header.php';
     </div>
 </div>
 
-<?php require __DIR__ . '/../layout/footer.php'; ?>
+<?php require __DIR__ . '/../layout/footer_admin.php'; ?>

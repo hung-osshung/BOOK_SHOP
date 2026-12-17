@@ -1,7 +1,7 @@
 
 <?php
 require_once __DIR__ . '/../../backend/admin/thong_ke.php';
-require __DIR__ . '/../layout/header.php';
+require __DIR__ . '/../layout/header_admin.php';
 
 $tenVaiTro = [
     'admin' => 'Quản trị viên',

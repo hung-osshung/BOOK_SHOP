@@ -5,7 +5,7 @@ yeu_cau_vai_tro(['admin']);
 
 require_once __DIR__ . '/../../backend/admin/cau_hinh.php';
 
-require __DIR__ . '/../layout/header.php';
+require __DIR__ . '/../layout/header_admin.php';
 ?>
 
 <style>

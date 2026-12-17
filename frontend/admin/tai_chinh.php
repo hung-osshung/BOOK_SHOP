@@ -4,7 +4,7 @@ require_once __DIR__ . '/../../backend/core/app.php';
 yeu_cau_vai_tro(['admin']);
 
 require_once __DIR__ . '/../../backend/admin/tai_chinh.php';
-require __DIR__ . '/../layout/header.php';
+require __DIR__ . '/../layout/header_admin.php';
 
 function hien_thi_trang_thai_tai_chinh($trang_thai) {
     return match ($trang_thai) {

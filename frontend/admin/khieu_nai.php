@@ -1,7 +1,7 @@
 
 <?php
 require_once __DIR__ . '/../../backend/admin/khieu_nai.php';
-require __DIR__ . '/../layout/header.php';
+require __DIR__ . '/../layout/header_admin.php';
 
 $nhan_trang_thai = [
     'khieu_nai' => 'Chờ Admin xử lý',

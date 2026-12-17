@@ -1,7 +1,7 @@
 
 <?php
 require __DIR__ . '/../../backend/admin/bao_cao.php';
-require __DIR__ . '/../layout/header.php';
+require __DIR__ . '/../layout/header_admin.php';
 
 $ten_loai = [
     'san_pham' => 'Sản phẩm',

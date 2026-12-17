@@ -1,7 +1,7 @@
 
 <?php
 require __DIR__ . '/../../backend/admin/danh_gia.php';
-require __DIR__ . '/../layout/header.php';
+require __DIR__ . '/../layout/header_admin.php';
 ?>
 
 <style>

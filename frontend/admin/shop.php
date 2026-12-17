@@ -1,7 +1,7 @@
 
 <?php
 require __DIR__ . '/../../backend/admin/shop.php';
-require __DIR__ . '/../layout/header.php';
+require __DIR__ . '/../layout/header_admin.php';
 
 $ten_trang_thai = [
     'cho_duyet' => 'Chờ duyệt',
