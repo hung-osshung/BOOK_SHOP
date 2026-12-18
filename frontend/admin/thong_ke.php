@@ -111,7 +111,7 @@ $cards = [
     padding: 18px;
     border: 1px solid #e7e5e4;
     border-radius: 12px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
     transition: .2s;
 }
@@ -160,8 +160,8 @@ $cards = [
 }
 
 .bs-statistics-card:nth-child(2) .bs-statistics-card-icon {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #e3f1ee;
+    color: #0f766e;
 }
 
 .bs-statistics-card:nth-child(3) .bs-statistics-card-icon {
@@ -197,7 +197,7 @@ $cards = [
     padding: 20px;
     border: 1px solid #e7e5e4;
     border-radius: 12px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
 }
 
@@ -232,7 +232,7 @@ $cards = [
 .bs-statistics-table-wrap {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid #eeeae6;
+    border: 1px solid #ece6d9ae6;
     border-radius: 8px;
 }
 
@@ -310,13 +310,13 @@ $cards = [
 }
 
 .bs-statistics-status-hidden {
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #57534e;
 }
 
 .bs-statistics-status-deleted {
-    background: #f1f5f9;
-    color: #475569;
+    background: #efe9dc;
+    color: #57534e;
 }
 
 .bs-statistics-stars {
@@ -452,7 +452,7 @@ $cards = [
         <?php else: ?>
             <table style="width:100%;border-collapse:collapse">
                 <thead>
-                    <tr style="text-align:left;border-bottom:1px solid #e5e7eb">
+                    <tr style="text-align:left;border-bottom:1px solid #e2dacb">
                         <th style="padding:8px">Th&#225;ng</th>
                         <th style="padding:8px">S&#7889; &#273;&#417;n</th>
                         <th style="padding:8px">Ti&#7873;n h&#224;ng</th>
@@ -461,7 +461,7 @@ $cards = [
                 </thead>
                 <tbody>
                     <?php foreach ($phiSanTheoThang as $r): ?>
-                        <tr style="border-bottom:1px solid #f1f5f9">
+                        <tr style="border-bottom:1px solid #efe9dc">
                             <td style="padding:8px"><?= e($r['thang']) ?></td>
                             <td style="padding:8px"><?= (int)$r['so_don'] ?></td>
                             <td style="padding:8px"><?= tien($r['tien_hang']) ?></td>

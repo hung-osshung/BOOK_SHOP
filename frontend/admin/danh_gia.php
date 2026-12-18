@@ -64,7 +64,7 @@ require __DIR__ . '/../layout/header_admin.php';
     padding: 19px;
     border: 1px solid #e7e5e4;
     border-radius: 12px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
 }
 
@@ -104,7 +104,7 @@ require __DIR__ . '/../layout/header_admin.php';
 }
 
 .bs-reviews-stat:nth-child(3) .bs-reviews-stat-icon {
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #78716c;
 }
 
@@ -118,7 +118,7 @@ require __DIR__ . '/../layout/header_admin.php';
     padding: 21px;
     border: 1px solid #e7e5e4;
     border-radius: 12px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
 }
 
@@ -156,7 +156,7 @@ require __DIR__ . '/../layout/header_admin.php';
     border: 1px solid #e7e5e4;
     border-radius: 8px;
     outline: none;
-    background: #fff;
+    background: #fffdf9;
     color: #44403c;
     font-size: 13px;
 }
@@ -191,12 +191,12 @@ require __DIR__ . '/../layout/header_admin.php';
 
 .bs-reviews-btn-primary {
     background: #0f766e;
-    color: #fff;
+    color: #fffdf9;
 }
 
 .bs-reviews-btn-secondary {
     border-color: #e7e5e4;
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #57534e;
 }
 
@@ -215,7 +215,7 @@ require __DIR__ . '/../layout/header_admin.php';
 .bs-reviews-table-wrap {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid #eeeae6;
+    border: 1px solid #ece6d9ae6;
     border-radius: 9px;
 }
 
@@ -224,7 +224,7 @@ require __DIR__ . '/../layout/header_admin.php';
     min-width: 1120px;
     margin: 0;
     border-collapse: collapse;
-    background: #fff;
+    background: #fffdf9;
 }
 
 .bs-reviews-table thead th {
@@ -316,8 +316,8 @@ require __DIR__ . '/../layout/header_admin.php';
     margin-top: 7px;
     padding: 3px 7px;
     border-radius: 5px;
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #e3f1ee;
+    color: #0f766e;
     font-size: 10px;
     font-weight: 650;
 }
@@ -337,7 +337,7 @@ require __DIR__ . '/../layout/header_admin.php';
 }
 
 .bs-reviews-status-hidden {
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #78716c;
 }
 

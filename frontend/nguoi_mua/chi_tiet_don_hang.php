@@ -176,12 +176,12 @@ $tenPhuongThuc = [
                         <?= csrf() ?>
                         <input type="hidden" name="id" value="<?= (int) $donHang['id'] ?>">
                         <button name="hanh_dong" value="huy"
-                                style="padding:10px 18px;border:0;border-radius:7px;background:#dc2626;color:#fff;cursor:pointer"
+                                style="padding:10px 18px;border:0;border-radius:7px;background:#c2410c;color:#fff;cursor:pointer"
                                 onclick="return confirm('Hủy đơn hàng này?')">Hủy đơn</button>
                     </form>
                 <?php endif; ?>
                 <a href="<?= e(BASE) ?>/nguoi_mua/chat.php?shop=<?= (int) $donHang['shop_id'] ?>"
-                   style="padding:10px 18px;border-radius:7px;background:#eff6ff;color:#1d4ed8;text-decoration:none">💬 Nhắn tin cho shop</a>
+                   style="padding:10px 18px;border-radius:7px;background:#e3f1ee;color:#0f766e;text-decoration:none">💬 Nhắn tin cho shop</a>
             </div>
 
             <div class="detail-info">
@@ -329,7 +329,7 @@ $tenPhuongThuc = [
             <?php foreach ($lichSu as $ls): ?>
                 <p style="margin:6px 0">
                     <strong><?= e($tenTrangThai[$ls['trang_thai']] ?? $ls['trang_thai']) ?></strong>
-                    <span style="color:#64748b"> — <?= e(date('d/m/Y H:i', strtotime($ls['ngay_tao']))) ?></span>
+                    <span style="color:#57534e"> — <?= e(date('d/m/Y H:i', strtotime($ls['ngay_tao']))) ?></span>
                     <?php if (!empty($ls['ghi_chu'])): ?><br><small><?= e($ls['ghi_chu']) ?></small><?php endif; ?>
                 </p>
             <?php endforeach; ?>

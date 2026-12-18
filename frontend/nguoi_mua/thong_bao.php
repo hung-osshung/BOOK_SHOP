@@ -147,7 +147,7 @@ require __DIR__ . '/../layout/header.php';
     display: inline-block;
     padding: 11px 20px;
     border-radius: 8px;
-    background: #2563eb;
+    background: #0f766e;
     color: white;
     text-decoration: none;
     font-weight: 600;
@@ -171,7 +171,7 @@ require __DIR__ . '/../layout/header.php';
 
 .notification-item.unread {
     background: #f5f8ff;
-    border-color: #dbeafe;
+    border-color: #e3f1ee;
 }
 
 .notification-icon {
@@ -198,8 +198,8 @@ require __DIR__ . '/../layout/header.php';
 
 .notification-badge {
     font-size: 12px;
-    color: #2563eb;
-    background: #dbeafe;
+    color: #0f766e;
+    background: #e3f1ee;
     padding: 5px 9px;
     border-radius: 20px;
 }

@@ -289,7 +289,7 @@ $tenPhuongThuc = [
                                             <?= csrf() ?>
                                             <input type="hidden" name="id" value="<?= $id ?>">
                                             <button class="btn-order-detail" name="hanh_dong" value="huy"
-                                                    style="background:#dc2626;color:#fff;border:0;cursor:pointer"
+                                                    style="background:#c2410c;color:#fff;border:0;cursor:pointer"
                                                     onclick="return confirm('Hủy đơn hàng này?')">Hủy đơn</button>
                                         </form>
                                     <?php elseif ($trangThaiDon === 'hoan_thanh' && (int) ($d['chua_danh_gia'] ?? 0) > 0): ?>

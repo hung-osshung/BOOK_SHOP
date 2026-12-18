@@ -20,13 +20,13 @@ require __DIR__ . '/../layout/header.php';
 }
 
 .tai-file-page h2 {
-    color: #243b53;
+    color: #0b3f3c;
     margin-bottom: 10px;
 }
 
 /* NOTE: CSS FRONTEND - mô tả chức năng trang. */
 .tai-file-desc {
-    color: #64748b;
+    color: #57534e;
     margin-bottom: 24px;
 }
 
@@ -34,16 +34,16 @@ require __DIR__ . '/../layout/header.php';
 .tai-file-empty {
     padding: 40px 20px;
     text-align: center;
-    background: #f8fafc;
+    background: #faf8f4;
     border-radius: 10px;
-    color: #64748b;
+    color: #57534e;
 }
 
 /* NOTE: CSS FRONTEND - khung lưu ý về quyền tải tài liệu. */
 .tai-file-note {
     padding: 14px;
-    background: #eff6ff;
-    color: #1e40af;
+    background: #e3f1ee;
+    color: #115e59;
     border-radius: 8px;
 }
 </style>
@@ -63,7 +63,7 @@ require __DIR__ . '/../layout/header.php';
             <div class="tai-file-note" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
                 <span><strong><?= e($s['ten']) ?></strong><?php if (!empty($s['tac_gia'])): ?> — <?= e($s['tac_gia']) ?><?php endif; ?></span>
                 <a href="<?= e(BASE) ?>/nguoi_mua/tai_file.php?id=<?= (int) $s['phien_ban_id'] ?>"
-                   style="padding:8px 16px;border-radius:7px;background:#2563eb;color:#fff;text-decoration:none">⬇ Tải xuống</a>
+                   style="padding:8px 16px;border-radius:7px;background:#0f766e;color:#fff;text-decoration:none">⬇ Tải xuống</a>
             </div>
         <?php endforeach; ?>
     <?php else: ?>

@@ -104,15 +104,15 @@ csrf(); // đảm bảo đã có token trong session
 }
 
 .btn-xem {
-    background: #2563eb;
+    background: #0f766e;
     color: white;
     border: none;
 }
 
 .btn-xoa {
     background: #fff;
-    color: #dc2626;
-    border: 1px solid #dc2626;
+    color: #c2410c;
+    border: 1px solid #c2410c;
 }
 
 .yeuthich-empty {
@@ -131,7 +131,7 @@ csrf(); // đảm bảo đã có token trong session
 .btn-muahang {
     display: inline-block;
     padding: 11px 22px;
-    background: #2563eb;
+    background: #0f766e;
     color: #fff;
     text-decoration: none;
     border-radius: 7px;

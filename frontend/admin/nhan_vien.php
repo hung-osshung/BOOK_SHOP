@@ -35,7 +35,7 @@ require __DIR__ . '/../layout/header_admin.php';
     <div class="ad-table-wrap">
         <table class="ad-table" style="min-width:1000px">
             <thead>
-                <tr><th>Nhân viên</th><th>Trạng thái</th><th>Sản phẩm</th><th>Shop</th><th>Báo cáo/ĐG</th><th>Ticket đóng</th><th>Ticket đang giữ</th><th>Thao tác</th></tr>
+                <tr><th>Nhân viên</th><th>Trạng thái</th><th>Sản phẩm</th><th>Shop</th><th>Báo cáo/ĐG</th><th>Yêu cầu đã đóng</th><th>Đang xử lý</th><th>Thao tác</th></tr>
             </thead>
             <tbody>
             <?php if (!$ds): ?><tr><td colspan="8" class="ad-empty">Chưa có nhân viên.</td></tr><?php endif; ?>
@@ -63,7 +63,7 @@ require __DIR__ . '/../layout/header_admin.php';
                             <form method="post"><?= csrf() ?><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
                                 <?php if ($r['trang_thai'] === 'hoat_dong'): ?>
                                     <input type="hidden" name="v" value="bi_khoa">
-                                    <button class="ad-btn ad-btn-sm ad-btn-danger" type="submit" onclick="return confirm('Khóa nhân viên này? Ticket đang giữ sẽ trả về hàng chờ.')">Khóa</button>
+                                    <button class="ad-btn ad-btn-sm ad-btn-danger" type="submit" onclick="return confirm('Khóa nhân viên này? Các yêu cầu đang xử lý sẽ trả về hàng chờ.')">Khóa</button>
                                 <?php else: ?>
                                     <input type="hidden" name="v" value="hoat_dong">
                                     <button class="ad-btn ad-btn-sm ad-btn-primary" type="submit">Mở khóa</button>

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once __DIR__ . '/../../backend/core/app.php';
 yeu_cau_vai_tro(['admin']);
 
@@ -17,127 +17,132 @@ $bao_cao = (int)q("SELECT COUNT(*) FROM bao_cao WHERE trang_thai = 'cho_xu_ly'")
 require __DIR__ . '/../layout/header_admin.php';
 ?>
 
-<style>
-.dashboard-title { margin-bottom: 8px; }
-.dashboard-subtitle { color: #64748b; margin-bottom: 25px; }
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 16px;
-    margin: 20px 0 30px;
-}
-.dashboard-card {
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 20px;
-}
-.dashboard-card h3 {
-    font-size: 15px;
-    color: #64748b;
-    margin: 0 0 12px;
-}
-.dashboard-number {
-    font-size: 28px;
-    font-weight: 700;
-    color: #1e293b;
-}
-.dashboard-section { margin: 30px 0; }
-.dashboard-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-}
-.dashboard-link {
-    display: block;
-    padding: 16px;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    background: #fff;
-    text-decoration: none;
-    color: #1e293b;
-}
-.dashboard-link:hover {
-    border-color: #64748b;
-    background: #f8fafc;
-}
-.dashboard-link strong { display: block; margin-bottom: 5px; }
-.dashboard-link span { color: #64748b; font-size: 13px; }
-</style>
+<div class="ad-page">
+    <!-- ========== HERO CHÀO MỪNG ========== -->
+    <section class="ops-hero">
+        <div class="ops-hero-text">
+            <span class="ops-kicker">Trung tâm điều hành &middot; <?= date('d/m/Y') ?></span>
+            <h2>Xin chào, <?= e($me['ho_ten'] ?? 'Quản trị viên') ?></h2>
+            <p>Hiện có <strong><?= $cho_duyet_sach ?></strong> sách, <strong><?= $cho_duyet_shop ?></strong> cửa hàng và <strong><?= $bao_cao ?></strong> báo cáo đang chờ kiểm duyệt.</p>
+        </div>
+        <div class="ops-hero-actions">
+            <a class="btn btn-parchment btn-sm" href="<?= BASE ?>/admin/duyet_san_pham.php">Duyệt sản phẩm</a>
+            <a class="btn btn-outline-light btn-sm" href="<?= BASE ?>/admin/shop.php?trang_thai=cho_duyet">Duyệt Shop</a>
+            <a class="btn btn-outline-light btn-sm" href="<?= BASE ?>/admin/thong_ke.php">Thống kê</a>
+        </div>
+    </section>
 
-<h2 class="dashboard-title">Dashboard qu&#7843;n tr&#7883; BOOK SHOP</h2>
-<p class="dashboard-subtitle">
-    Xin ch&#224;o qu&#7843;n tr&#7883; vi&#234;n! &#272;&#226;y l&#224; t&#7893;ng quan ho&#7841;t &#273;&#7897;ng c&#7911;a h&#7879; th&#7889;ng.
-</p>
+    <!-- ========== KPI TOÀN HỆ THỐNG (MỌI Ô ĐỀU NHẤN ĐƯỢC) ========== -->
+    <div class="ops-kpi-grid">
+        <a class="ops-kpi" href="<?= BASE ?>/admin/nguoi_dung.php">
+            <div class="ops-kpi-top">
+                <span class="ops-kpi-label">Người dùng</span>
+                <span class="ops-kpi-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+            </div>
+            <div class="ops-kpi-num"><?= $nguoi_dung ?></div>
+            <span class="ops-kpi-cta">Quản lý →</span>
+        </a>
 
-<h3>T&#7893;ng quan h&#7879; th&#7889;ng</h3>
+        <a class="ops-kpi" href="<?= BASE ?>/admin/shop.php">
+            <div class="ops-kpi-top">
+                <span class="ops-kpi-label">Cửa hàng</span>
+                <span class="ops-kpi-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/></svg></span>
+            </div>
+            <div class="ops-kpi-num"><?= $shop ?></div>
+            <span class="ops-kpi-cta">Xem danh sách →</span>
+        </a>
 
-<div class="dashboard-grid">
-    <div class="dashboard-card">
-        <h3>Ng&#432;&#7901;i d&#249;ng</h3>
-        <div class="dashboard-number"><?= $nguoi_dung ?></div>
+        <a class="ops-kpi" href="<?= BASE ?>/admin/san_pham.php">
+            <div class="ops-kpi-top">
+                <span class="ops-kpi-label">Đầu sách</span>
+                <span class="ops-kpi-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+            </div>
+            <div class="ops-kpi-num"><?= $sach ?></div>
+            <span class="ops-kpi-cta">Tất cả sách →</span>
+        </a>
+
+        <a class="ops-kpi" href="<?= BASE ?>/admin/danh_muc.php">
+            <div class="ops-kpi-top">
+                <span class="ops-kpi-label">Danh mục</span>
+                <span class="ops-kpi-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
+            </div>
+            <div class="ops-kpi-num"><?= $danh_muc ?></div>
+            <span class="ops-kpi-cta">Chỉnh sửa →</span>
+        </a>
+
+        <a class="ops-kpi" href="<?= BASE ?>/admin/thong_ke.php">
+            <div class="ops-kpi-top">
+                <span class="ops-kpi-label">Đơn hàng</span>
+                <span class="ops-kpi-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></span>
+            </div>
+            <div class="ops-kpi-num"><?= $don_hang ?></div>
+            <span class="ops-kpi-cta">Xem chi tiết →</span>
+        </a>
+
+        <a class="ops-kpi is-accent" href="<?= BASE ?>/admin/thong_ke.php">
+            <div class="ops-kpi-top">
+                <span class="ops-kpi-label">Phí sàn tháng</span>
+                <span class="ops-kpi-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            </div>
+            <div class="ops-kpi-num"><?= tien($phi_san_thang) ?></div>
+            <span class="ops-kpi-cta">Báo cáo doanh thu →</span>
+        </a>
     </div>
-    <div class="dashboard-card">
-        <h3>Shop</h3>
-        <div class="dashboard-number"><?= $shop ?></div>
-    </div>
-    <div class="dashboard-card">
-        <h3>S&#7843;n ph&#7849;m</h3>
-        <div class="dashboard-number"><?= $sach ?></div>
-    </div>
-    <div class="dashboard-card">
-        <h3>&#272;&#417;n h&#224;ng</h3>
-        <div class="dashboard-number"><?= $don_hang ?></div>
-    </div>
-    <div class="dashboard-card">
-        <h3>Danh m&#7909;c</h3>
-        <div class="dashboard-number"><?= $danh_muc ?></div>
-    </div>
-    <div class="dashboard-card">
-        <h3>&#272;&#225;nh gi&#225;</h3>
-        <div class="dashboard-number"><?= $danh_gia ?></div>
+
+    <!-- ========== 2 CỘT: HÀNG ĐỢI KIỂM DUYỆT & LỐI TẮT QUẢN TRỊ ========== -->
+    <div class="ops-two">
+        <section class="ops-panel">
+            <div class="ops-panel-head">
+                <h3>Hàng đợi cần xử lý</h3>
+                <a href="<?= BASE ?>/admin/duyet_san_pham.php">Mở duyệt →</a>
+            </div>
+            <div class="ops-queue-list">
+                <a class="ops-queue-item" href="<?= BASE ?>/admin/duyet_san_pham.php">
+                    <div>
+                        <strong>Sản phẩm chờ duyệt</strong>
+                        <span>Kiểm tra thông tin, giá bán và ảnh bìa</span>
+                    </div>
+                    <span class="ops-queue-badge <?= $cho_duyet_sach > 0 ? 'is-hot' : '' ?>"><?= $cho_duyet_sach ?></span>
+                </a>
+                <a class="ops-queue-item" href="<?= BASE ?>/admin/shop.php?trang_thai=cho_duyet">
+                    <div>
+                        <strong>Cửa hàng chờ duyệt</strong>
+                        <span>Xác minh hồ sơ mở Shop mới</span>
+                    </div>
+                    <span class="ops-queue-badge <?= $cho_duyet_shop > 0 ? 'is-hot' : '' ?>"><?= $cho_duyet_shop ?></span>
+                </a>
+                <a class="ops-queue-item" href="<?= BASE ?>/admin/bao_cao.php?trang_thai=cho_xu_ly">
+                    <div>
+                        <strong>Báo cáo vi phạm</strong>
+                        <span>Xem xét khiếu nại và phản ánh người dùng</span>
+                    </div>
+                    <span class="ops-queue-badge <?= $bao_cao > 0 ? 'is-hot' : '' ?>"><?= $bao_cao ?></span>
+                </a>
+                <a class="ops-queue-item" href="<?= BASE ?>/admin/danh_gia.php">
+                    <div>
+                        <strong>Đánh giá sản phẩm</strong>
+                        <span>Tổng cộng <?= $danh_gia ?> đánh giá trên toàn sàn</span>
+                    </div>
+                    <span class="ops-queue-badge"><?= $danh_gia ?></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="ops-panel">
+            <div class="ops-panel-head">
+                <h3>Truy cập nhanh</h3>
+                <a href="<?= BASE ?>/admin/cau_hinh.php">Cấu hình →</a>
+            </div>
+            <div class="ad-quick-grid">
+                <a class="ad-quick-tile" href="<?= BASE ?>/admin/nhan_vien.php"><strong>Quản lý nhân viên</strong><span>Tài khoản &amp; phân quyền →</span></a>
+                <a class="ad-quick-tile" href="<?= BASE ?>/admin/giao_viec.php"><strong>Giao việc</strong><span>Phân công hằng ngày →</span></a>
+                <a class="ad-quick-tile" href="<?= BASE ?>/admin/banner.php"><strong>Banner trang chủ</strong><span>Hình ảnh quảng bá →</span></a>
+                <a class="ad-quick-tile" href="<?= BASE ?>/admin/khieu_nai.php"><strong>Khiếu nại</strong><span>Giải quyết tranh chấp →</span></a>
+                <a class="ad-quick-tile" href="<?= BASE ?>/admin/cau_hinh.php"><strong>Cấu hình sàn</strong><span>Thiết lập phí &amp; quy định →</span></a>
+                <a class="ad-quick-tile" href="<?= BASE ?>/nhan_vien/ho_tro.php"><strong>Hỗ trợ người dùng</strong><span>Trả lời yêu cầu →</span></a>
+            </div>
+        </section>
     </div>
 </div>
 
-<h3>Doanh thu ph&#237; s&#224;n</h3>
-<div class="dashboard-grid">
-    <div class="dashboard-card">
-        <h3>Ph&#237; s&#224;n th&#225;ng n&#224;y</h3>
-        <div class="dashboard-number"><?= tien($phi_san_thang) ?></div>
-        <a href="<?= BASE ?>/admin/thong_ke.php">Xem chi ti&#7871;t</a>
-    </div>
-</div>
-
-<h3>&#272;ang ch&#7901; x&#7917; l&#253;</h3>
-
-<div class="dashboard-grid">
-    <div class="dashboard-card">
-        <h3>Shop ch&#7901; duy&#7879;t</h3>
-        <div class="dashboard-number"><?= $cho_duyet_shop ?></div>
-        <a href="<?= BASE ?>/admin/shop.php">Xem chi ti&#7871;t</a>
-    </div>
-    <div class="dashboard-card">
-        <h3>S&#7843;n ph&#7849;m ch&#7901; duy&#7879;t</h3>
-        <div class="dashboard-number"><?= $cho_duyet_sach ?></div>
-        <a href="<?= BASE ?>/admin/duyet_san_pham.php">Xem chi ti&#7871;t</a>
-    </div>
-    <div class="dashboard-card">
-        <h3>B&#225;o c&#225;o ch&#7901; x&#7917; l&#253;</h3>
-        <div class="dashboard-number"><?= $bao_cao ?></div>
-        <a href="<?= BASE ?>/admin/bao_cao.php">Xem chi ti&#7871;t</a>
-    </div>
-</div>
-
-<div class="dashboard-section">
-    <h3>Qu&#7843;n l&#253; h&#7879; th&#7889;ng</h3>
-    <div class="dashboard-links">
-        <?php foreach ($admin_groups as $g_): ?>
-            <a class="dashboard-link" href="<?= BASE ?>/admin/<?= array_key_first($g_[2]) ?>">
-                <strong><?= e($g_[0]) ?></strong>
-                <span><?= e(implode(', ', $g_[2])) ?></span>
-            </a>
-        <?php endforeach; ?>
-    </div>
-</div>
-
-<?php require __DIR__ . '/../layout/footer_admin.php'; ?>
+<?php require __DIR__ . '/../layout/footer.php'; ?>

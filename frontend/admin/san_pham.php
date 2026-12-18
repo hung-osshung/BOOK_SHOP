@@ -101,7 +101,7 @@ $thong_ke_hien_thi = [
     padding: 0 12px;
     border: 1px solid var(--border, #e7e5e4);
     border-radius: 8px;
-    background: #fff;
+    background: #fffdf9;
     color: var(--text, #1c1917);
     font: inherit;
 }
@@ -120,7 +120,7 @@ $thong_ke_hien_thi = [
     padding: 0 12px;
     border: 1px solid var(--border, #e7e5e4);
     border-radius: 8px;
-    background: #fff;
+    background: #fffdf9;
     color: var(--text, #1c1917);
     text-decoration: none;
     font: inherit;
@@ -138,14 +138,14 @@ $thong_ke_hien_thi = [
     min-height: 40px;
     padding: 0 16px;
     background: var(--primary, #0f766e);
-    color: #fff;
+    color: #fffdf9;
     border-color: var(--primary, #0f766e);
     font-size: 13px;
 }
 
 .bs-products-btn-primary:hover {
     background: var(--primary-hover, #0d9488);
-    color: #fff;
+    color: #fffdf9;
 }
 
 .bs-products-btn-info {
@@ -278,7 +278,7 @@ $thong_ke_hien_thi = [
 }
 
 .bs-products-secondary {
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #57534e;
 }
 

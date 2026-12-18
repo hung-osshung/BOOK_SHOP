@@ -56,7 +56,7 @@ require __DIR__ . '/../layout/header_admin.php';
     overflow: hidden;
     border: 1px solid #e7e5e4;
     border-radius: 12px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
 }
 
@@ -65,7 +65,7 @@ require __DIR__ . '/../layout/header_admin.php';
     align-items: center;
     gap: 12px;
     padding: 19px 22px;
-    border-bottom: 1px solid #eeeae6;
+    border-bottom: 1px solid #ece6d9ae6;
 }
 
 .bs-banner-icon {
@@ -121,7 +121,7 @@ require __DIR__ . '/../layout/header_admin.php';
 }
 
 .bs-banner-required {
-    color: #dc2626;
+    color: #c2410c;
 }
 
 .bs-banner-field input {
@@ -132,7 +132,7 @@ require __DIR__ . '/../layout/header_admin.php';
     border: 1px solid #d6d3d1;
     border-radius: 8px;
     outline: none;
-    background: #fff;
+    background: #fffdf9;
     color: #292524;
     font-family: inherit;
     font-size: 13px;
@@ -191,7 +191,7 @@ require __DIR__ . '/../layout/header_admin.php';
     max-height: 130px;
     border-radius: 6px;
     object-fit: contain;
-    background: #f5f5f4;
+    background: #efe9dc;
 }
 
 .bs-banner-form-actions {
@@ -200,7 +200,7 @@ require __DIR__ . '/../layout/header_admin.php';
     gap: 12px;
     margin-top: 23px;
     padding-top: 18px;
-    border-top: 1px solid #eeeae6;
+    border-top: 1px solid #ece6d9ae6;
 }
 
 .bs-banner-btn {
@@ -221,22 +221,22 @@ require __DIR__ . '/../layout/header_admin.php';
 
 .bs-banner-btn-primary {
     background: #0f766e;
-    color: #fff;
+    color: #fffdf9;
 }
 
 .bs-banner-btn-primary:hover {
     background: #115e59;
-    color: #fff;
+    color: #fffdf9;
 }
 
 .bs-banner-btn-cancel {
     border: 1px solid #d6d3d1;
-    background: #fff;
+    background: #fffdf9;
     color: #57534e;
 }
 
 .bs-banner-btn-cancel:hover {
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #292524;
 }
 
@@ -269,7 +269,7 @@ require __DIR__ . '/../layout/header_admin.php';
     overflow-x: auto;
     border: 1px solid #e7e5e4;
     border-radius: 12px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
 }
 
@@ -316,7 +316,7 @@ require __DIR__ . '/../layout/header_admin.php';
     display: block;
     width: 130px;
     height: 68px;
-    border: 1px solid #eeeae6;
+    border: 1px solid #ece6d9ae6;
     border-radius: 7px;
     background: #fafaf9;
     object-fit: cover;
@@ -355,7 +355,7 @@ require __DIR__ . '/../layout/header_admin.php';
 }
 
 .bs-banner-status-off {
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #78716c;
 }
 
@@ -389,13 +389,13 @@ require __DIR__ . '/../layout/header_admin.php';
 
 .bs-banner-edit {
     border-color: #bfdbfe;
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #e3f1ee;
+    color: #0f766e;
 }
 
 .bs-banner-edit:hover {
-    background: #dbeafe;
-    color: #1e40af;
+    background: #e3f1ee;
+    color: #115e59;
 }
 
 .bs-banner-toggle {

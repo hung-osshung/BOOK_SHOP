@@ -45,7 +45,7 @@ function nhan_ton_kho($tonKho, $nguong) {
 }
 
 .tk-muted {
-    color: #64748b;
+    color: #57534e;
     font-size: 14px;
     margin: 0;
 }
@@ -59,14 +59,14 @@ function nhan_ton_kho($tonKho, $nguong) {
 
 .tk-stat {
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2dacb;
     border-radius: 13px;
     padding: 17px;
 }
 
 .tk-stat small {
     display: block;
-    color: #64748b;
+    color: #57534e;
     margin-bottom: 8px;
 }
 
@@ -76,7 +76,7 @@ function nhan_ton_kho($tonKho, $nguong) {
 
 .tk-card {
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2dacb;
     border-radius: 13px;
     padding: 18px;
     margin-top: 18px;
@@ -97,7 +97,7 @@ function nhan_ton_kho($tonKho, $nguong) {
 .tk-filter input,
 .tk-filter select,
 .tk-edit input {
-    border: 1px solid #cbd5e1;
+    border: 1px solid #cfc4b0;
     border-radius: 8px;
     padding: 9px 11px;
     font: inherit;
@@ -126,7 +126,7 @@ function nhan_ton_kho($tonKho, $nguong) {
 }
 
 .tk-btn-light {
-    background: #f1f5f9;
+    background: #efe9dc;
     color: #334155;
 }
 
@@ -143,15 +143,15 @@ function nhan_ton_kho($tonKho, $nguong) {
 .tk-table th,
 .tk-table td {
     padding: 12px 10px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e2dacb;
     text-align: left;
     vertical-align: middle;
 }
 
 .tk-table th {
     font-size: 13px;
-    color: #64748b;
-    background: #f8fafc;
+    color: #57534e;
+    background: #faf8f4;
     white-space: nowrap;
 }
 
@@ -161,7 +161,7 @@ function nhan_ton_kho($tonKho, $nguong) {
 
 .tk-sub {
     font-size: 12px;
-    color: #64748b;
+    color: #57534e;
     margin-top: 4px;
 }
 
@@ -207,7 +207,7 @@ function nhan_ton_kho($tonKho, $nguong) {
 
 .tk-empty {
     text-align: center;
-    color: #64748b;
+    color: #57534e;
     padding: 28px 10px;
 }
 
@@ -223,7 +223,7 @@ function nhan_ton_kho($tonKho, $nguong) {
 
 .tk-help {
     font-size: 13px;
-    color: #64748b;
+    color: #57534e;
     margin: 12px 0 0;
     line-height: 1.6;
 }

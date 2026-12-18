@@ -82,7 +82,7 @@ $class_trang_thai = [
     padding: 19px;
     border: 1px solid #e7e5e4;
     border-radius: 12px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
 }
 
@@ -136,7 +136,7 @@ $class_trang_thai = [
     padding: 22px;
     border: 1px solid #e7e5e4;
     border-radius: 13px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
 }
 
@@ -169,7 +169,7 @@ $class_trang_thai = [
     border: 1px solid #e7e5e4;
     border-radius: 8px;
     outline: none;
-    background: #fff;
+    background: #fffdf9;
     color: #44403c;
     font-size: 13px;
 }
@@ -205,12 +205,12 @@ $class_trang_thai = [
 
 .bs-complaints-btn-primary {
     background: #0f766e;
-    color: #fff;
+    color: #fffdf9;
 }
 
 .bs-complaints-btn-secondary {
     border-color: #e7e5e4;
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #57534e;
 }
 
@@ -231,7 +231,7 @@ $class_trang_thai = [
     overflow: hidden;
     border: 1px solid #e7e5e4;
     border-radius: 11px;
-    background: #fff;
+    background: #fffdf9;
 }
 
 .bs-complaints-item:last-child {
@@ -245,7 +245,7 @@ $class_trang_thai = [
     flex-wrap: wrap;
     gap: 12px;
     padding: 15px 18px;
-    border-bottom: 1px solid #eeeae6;
+    border-bottom: 1px solid #ece6d9ae6;
     background: #fafaf9;
 }
 
@@ -288,8 +288,8 @@ $class_trang_thai = [
 }
 
 .bs-complaints-status-refunded {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #e3f1ee;
+    color: #0f766e;
 }
 
 .bs-complaints-status-waiting {
@@ -310,9 +310,9 @@ $class_trang_thai = [
 
 .bs-complaints-info-box {
     padding: 15px;
-    border: 1px solid #eeeae6;
+    border: 1px solid #ece6d9ae6;
     border-radius: 9px;
-    background: #fff;
+    background: #fffdf9;
 }
 
 .bs-complaints-info-box h4 {
@@ -338,12 +338,12 @@ $class_trang_thai = [
     height: 1px;
     margin: 18px 0;
     border: 0;
-    background: #eeeae6;
+    background: #ece6d9ae6;
 }
 
 .bs-complaints-product {
     padding: 15px;
-    border: 1px solid #eeeae6;
+    border: 1px solid #ece6d9ae6;
     border-radius: 9px;
     background: #fafaf9;
 }
@@ -379,7 +379,7 @@ $class_trang_thai = [
 
 .bs-complaints-detail-content {
     padding: 13px 15px;
-    border: 1px solid #eeeae6;
+    border: 1px solid #ece6d9ae6;
     border-radius: 8px;
     background: #fafaf9;
     color: #57534e;
@@ -389,7 +389,7 @@ $class_trang_thai = [
 }
 
 .bs-complaints-detail-shop {
-    border-color: #dbeafe;
+    border-color: #e3f1ee;
     background: #f8fbff;
 }
 
@@ -428,7 +428,7 @@ $class_trang_thai = [
     border-radius: 8px;
     outline: none;
     resize: vertical;
-    background: #fff;
+    background: #fffdf9;
     color: #292524;
     font-size: 13px;
 }

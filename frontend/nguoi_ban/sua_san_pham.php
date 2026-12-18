@@ -6,16 +6,16 @@ require __DIR__ . '/../layout/header.php';
 
 <style>
 .sua-sp{max-width:1000px;margin:25px auto;padding:20px}
-.sua-sp .nhom{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:18px 0}
+.sua-sp .nhom{background:#fff;border:1px solid #e2dacb;border-radius:12px;padding:20px;margin:18px 0}
 .sua-sp label{display:block;font-weight:600;margin:12px 0 6px}
-.sua-sp input,.sua-sp select,.sua-sp textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:7px}
+.sua-sp input,.sua-sp select,.sua-sp textarea{width:100%;padding:10px;border:1px solid #cfc4b0;border-radius:7px}
 .sua-sp .luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.sua-sp .nut{padding:11px 18px;border:0;border-radius:7px;background:#2563eb;color:white;cursor:pointer}
-.sua-sp .nut-phu{background:#64748b}
+.sua-sp .nut{padding:11px 18px;border:0;border-radius:7px;background:#0f766e;color:white;cursor:pointer}
+.sua-sp .nut-phu{background:#57534e}
 .sua-sp .thong-bao{padding:12px;background:#dcfce7;color:#166534;border-radius:8px}
 .sua-sp .loi{padding:12px;background:#fee2e2;color:#991b1b;border-radius:8px}
-.sua-sp .phien-ban{border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin:15px 0}
-.sua-sp .file-cu{font-size:13px;color:#64748b;overflow-wrap:anywhere}
+.sua-sp .phien-ban{border:1px solid #e2dacb;border-radius:10px;padding:16px;margin:15px 0}
+.sua-sp .file-cu{font-size:13px;color:#57534e;overflow-wrap:anywhere}
 @media(max-width:650px){.sua-sp .luoi{grid-template-columns:1fr}}
 </style>
 

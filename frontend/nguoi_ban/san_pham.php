@@ -22,7 +22,7 @@ $nhan_trang_thai = [
 }
 .sp-box {
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2dacb;
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 22px;
@@ -54,7 +54,7 @@ $nhan_trang_thai = [
     width: 100%;
     box-sizing: border-box;
     padding: 10px 12px;
-    border: 1px solid #d1d5db;
+    border: 1px solid #cfc4b0;
     border-radius: 7px;
 }
 .sp-field textarea {
@@ -73,20 +73,20 @@ $nhan_trang_thai = [
     cursor: pointer;
     text-decoration: none;
     font-size: 14px;
-    background: #2563eb;
+    background: #0f766e;
     color: #fff;
 }
 .sp-button:hover {
     opacity: .88;
 }
 .sp-button.gray {
-    background: #64748b;
+    background: #57534e;
 }
 .sp-button.orange {
     background: #d97706;
 }
 .sp-button.red {
-    background: #dc2626;
+    background: #c2410c;
 }
 .sp-button.green {
     background: #15803d;
@@ -131,12 +131,12 @@ $nhan_trang_thai = [
 .sp-table th,
 .sp-table td {
     padding: 12px 10px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e2dacb;
     text-align: left;
     vertical-align: middle;
 }
 .sp-table th {
-    background: #f8fafc;
+    background: #faf8f4;
     white-space: nowrap;
 }
 .sp-status {
@@ -144,7 +144,7 @@ $nhan_trang_thai = [
     padding: 5px 9px;
     border-radius: 20px;
     font-size: 12px;
-    background: #f1f5f9;
+    background: #efe9dc;
 }
 .sp-status.dang_ban {
     background: #dcfce7;

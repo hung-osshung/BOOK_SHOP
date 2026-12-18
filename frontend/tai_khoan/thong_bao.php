@@ -27,11 +27,11 @@ $baseUrl  = defined('BASE') ? BASE : '';
         <?= csrf() ?>
         <input type="hidden" name="hanh_dong" value="xoa_chon">
 
-        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0;padding:10px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0;padding:10px;background:#faf8f4;border:1px solid #e2dacb;border-radius:8px">
             <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
                 <input type="checkbox" id="chon-tat-ca"> Chọn tất cả (trang này)
             </label>
-            <span id="dem-chon" style="color:#64748b">Đã chọn 0</span>
+            <span id="dem-chon" style="color:#57534e">Đã chọn 0</span>
             <button type="submit" id="nut-xoa-chon" class="btn btn-outline" disabled
                     style="color:#b91c1c;border-color:#b91c1c">Xóa đã chọn</button>
             <button type="submit" form="form-xoa-het" class="btn btn-outline"

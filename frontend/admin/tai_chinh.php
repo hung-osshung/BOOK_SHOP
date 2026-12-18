@@ -87,7 +87,7 @@ function hien_thi_trang_thai_tai_chinh($trang_thai) {
     padding: 19px;
     border: 1px solid #e7e5e4;
     border-radius: 12px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
 }
 
@@ -141,8 +141,8 @@ function hien_thi_trang_thai_tai_chinh($trang_thai) {
 }
 
 .bs-finance-stat:nth-child(4) .bs-finance-stat-icon {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #e3f1ee;
+    color: #0f766e;
 }
 
 .bs-finance-section {
@@ -150,7 +150,7 @@ function hien_thi_trang_thai_tai_chinh($trang_thai) {
     padding: 21px;
     border: 1px solid #e7e5e4;
     border-radius: 12px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
 }
 
@@ -178,7 +178,7 @@ function hien_thi_trang_thai_tai_chinh($trang_thai) {
 .bs-finance-section-count {
     padding: 6px 10px;
     border-radius: 30px;
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #57534e;
     font-size: 11px;
     font-weight: 700;
@@ -188,7 +188,7 @@ function hien_thi_trang_thai_tai_chinh($trang_thai) {
 .bs-finance-table-wrap {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid #eeeae6;
+    border: 1px solid #ece6d9ae6;
     border-radius: 9px;
 }
 
@@ -197,7 +197,7 @@ function hien_thi_trang_thai_tai_chinh($trang_thai) {
     min-width: 850px;
     margin: 0;
     border-collapse: collapse;
-    background: #fff;
+    background: #fffdf9;
 }
 
 .bs-finance-table th {
@@ -254,7 +254,7 @@ function hien_thi_trang_thai_tai_chinh($trang_thai) {
 }
 
 .bs-finance-money-negative {
-    color: #dc2626 !important;
+    color: #c2410c !important;
     font-weight: 750;
     white-space: nowrap;
 }
@@ -306,7 +306,7 @@ function hien_thi_trang_thai_tai_chinh($trang_thai) {
     border: 1px solid #e7e5e4;
     border-radius: 7px;
     outline: none;
-    background: #fff;
+    background: #fffdf9;
     color: #44403c;
     font-size: 11px;
 }
@@ -390,7 +390,7 @@ function hien_thi_trang_thai_tai_chinh($trang_thai) {
     display: inline-block;
     padding: 5px 8px;
     border-radius: 6px;
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #57534e;
     font-size: 11px;
     font-weight: 650;

@@ -54,7 +54,7 @@ function nhan_don_hang_vc($status) {
 }
 .vc-stat {
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2dacb;
     border-radius: 12px;
     padding: 18px;
 }
@@ -69,7 +69,7 @@ function nhan_don_hang_vc($status) {
 }
 .vc-card {
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2dacb;
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 20px;
@@ -89,7 +89,7 @@ function nhan_don_hang_vc($status) {
 .vc-form input,
 .vc-form select,
 .vc-form textarea {
-    border: 1px solid #d1d5db;
+    border: 1px solid #cfc4b0;
     border-radius: 8px;
     padding: 10px 12px;
     min-height: 40px;
@@ -108,11 +108,11 @@ function nhan_don_hang_vc($status) {
     font-weight: 600;
 }
 .vc-primary {
-    background: #2563eb;
+    background: #0f766e;
     color: white;
 }
 .vc-secondary {
-    background: #e5e7eb;
+    background: #e2dacb;
     color: #222;
 }
 .vc-table-wrap {
@@ -138,8 +138,8 @@ function nhan_don_hang_vc($status) {
 .vc-status {
     display: inline-block;
     padding: 5px 9px;
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #e3f1ee;
+    color: #0f766e;
     border-radius: 20px;
     font-size: 12px;
     white-space: nowrap;

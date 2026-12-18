@@ -7,10 +7,10 @@
 
     const style = document.createElement('style');
     style.textContent =
-        '.goi-y{position:absolute;z-index:9999;background:#fff;color:#222;border:1px solid #ddd;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);max-height:360px;overflow-y:auto}' +
-        '.goi-y div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;cursor:pointer}' +
-        '.goi-y div:hover,.goi-y div.active{background:#f2f2f2}' +
-        '.goi-y small{color:#888;white-space:nowrap}';
+        '.goi-y{position:absolute;z-index:9999;background:#fffdf9;color:#1c1917;border:1px solid #cfc4b0;border-radius:10px;box-shadow:0 12px 28px rgba(28,25,23,.14);max-height:360px;overflow-y:auto;padding:4px}' +
+        '.goi-y div{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:7px;cursor:pointer;font-size:.9rem}' +
+        '.goi-y div:hover,.goi-y div.active{background:#e3f1ee;color:#115e59}' +
+        '.goi-y small{color:#8c8277;white-space:nowrap;font-style:italic}';
     document.head.appendChild(style);
 
     document.querySelectorAll('input[name="tu"]').forEach(function (input) {

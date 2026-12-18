@@ -89,8 +89,8 @@ $tt_shop = ['cho_duyet' => 'Chờ duyệt', 'hoat_dong' => 'Hoạt động', 'tu
                         <div class="ad-stat"><b><?= (int)$nv['sp'] ?></b><span>Sản phẩm đã xử lý</span></div>
                         <div class="ad-stat"><b><?= (int)$nv['shop'] ?></b><span>Shop đã xử lý</span></div>
                         <div class="ad-stat"><b><?= (int)$nv['kiem_duyet'] ?></b><span>Báo cáo / đánh giá</span></div>
-                        <div class="ad-stat"><b><?= (int)$nv['ho_tro_dong'] ?></b><span>Ticket đã đóng</span></div>
-                        <div class="ad-stat"><b><?= (int)$nv['dang_giu'] ?></b><span>Ticket đang giữ</span></div>
+                        <div class="ad-stat"><b><?= (int)$nv['ho_tro_dong'] ?></b><span>Yêu cầu đã đóng</span></div>
+                        <div class="ad-stat"><b><?= (int)$nv['dang_giu'] ?></b><span>Yêu cầu đang giữ</span></div>
                     </div>
                 </div>
                 <?php if ($viec): ?>

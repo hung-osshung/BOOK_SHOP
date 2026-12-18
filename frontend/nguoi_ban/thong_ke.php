@@ -77,17 +77,17 @@ foreach ($best as $item) {
     padding: 10px 18px;
     border: 0;
     border-radius: 7px;
-    background: #2563eb;
+    background: #0f766e;
     color: #fff;
     font-weight: 600;
     cursor: pointer;
 }
 .tk-btn:hover {
-    background: #1d4ed8;
+    background: #0f766e;
 }
 .tk-reset {
     padding: 10px 14px;
-    color: #475569;
+    color: #57534e;
     text-decoration: none;
     border: 1px solid #d8dee8;
     border-radius: 7px;
@@ -115,7 +115,7 @@ foreach ($best as $item) {
     overflow-wrap: anywhere;
 }
 .tk-card .tk-note {
-    color: #94a3b8;
+    color: #8c8277;
     font-size: 12px;
     margin-top: 8px;
 }
@@ -202,8 +202,8 @@ foreach ($best as $item) {
     font-size: 14px;
 }
 .tk-table th {
-    color: #64748b;
-    background: #f8fafc;
+    color: #57534e;
+    background: #faf8f4;
     font-weight: 600;
 }
 .tk-table td:last-child,
@@ -213,11 +213,11 @@ foreach ($best as $item) {
 .tk-empty {
     padding: 25px 10px;
     text-align: center;
-    color: #94a3b8;
+    color: #8c8277;
 }
 .tk-total {
     margin-top: 15px;
-    color: #64748b;
+    color: #57534e;
     font-size: 13px;
 }
 @media (max-width: 900px) {

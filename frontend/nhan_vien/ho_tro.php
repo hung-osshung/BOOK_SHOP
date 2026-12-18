@@ -17,9 +17,10 @@ $tabs = ['chua_nhan' => 'Chưa nhận (' . (int)$dem['chua_nhan'] . ')', 'cua_to
         <?php endforeach; ?>
     </div>
 
-    <form method="get" class="nv-form" style="margin-bottom:14px">
+    <form method="get" class="nv-form" style="display:flex;gap:10px;align-items:center;margin-bottom:16px;padding:12px 14px;background:var(--surface,#fffdf9);border:1px solid var(--border,#e2dacb);border-radius:12px;box-shadow:0 2px 8px rgba(28,25,23,.04)">
         <input type="hidden" name="tab" value="<?= e($tab) ?>">
-        <input type="text" name="q" value="<?= e($tu_khoa) ?>" placeholder="Tìm theo mã, tiêu đề, tên hoặc email người gửi...">
+        <input type="text" name="q" value="<?= e($tu_khoa) ?>" placeholder="Tìm theo mã, tiêu đề, tên hoặc email người gửi..." style="flex:1;margin:0">
+        <button class="btn btn-primary" type="submit" style="white-space:nowrap">Tìm kiếm</button>
     </form>
 
     <div class="nv-box nv-wrap">

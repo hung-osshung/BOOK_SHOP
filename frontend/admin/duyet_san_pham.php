@@ -66,7 +66,7 @@ require __DIR__ . '/../layout/header_admin.php';
     padding: 22px;
     border: 1px solid #e7e5e4;
     border-radius: 13px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
 }
 
@@ -104,7 +104,7 @@ require __DIR__ . '/../layout/header_admin.php';
     padding: 21px;
     border: 1px solid #e7e5e4;
     border-radius: 11px;
-    background: #fff;
+    background: #fffdf9;
 }
 
 .bs-approval-product:last-child {
@@ -219,7 +219,7 @@ require __DIR__ . '/../layout/header_admin.php';
 
 .bs-approval-description {
     padding: 14px;
-    border: 1px solid #eeeae6;
+    border: 1px solid #ece6d9ae6;
     border-radius: 9px;
     background: #fafaf9;
     color: #57534e;
@@ -297,13 +297,13 @@ require __DIR__ . '/../layout/header_admin.php';
     border-radius: 8px;
     outline: none;
     resize: vertical;
-    background: #fff;
+    background: #fffdf9;
     color: #292524;
     font-size: 13px;
 }
 
 .bs-approval-reject-form textarea:focus {
-    border-color: #dc2626;
+    border-color: #c2410c;
     box-shadow: 0 0 0 3px rgba(220, 38, 38, .07);
 }
 
@@ -326,7 +326,7 @@ require __DIR__ . '/../layout/header_admin.php';
 
 .bs-approval-history-wrap {
     overflow-x: auto;
-    border: 1px solid #eeeae6;
+    border: 1px solid #ece6d9ae6;
     border-radius: 10px;
 }
 

@@ -29,7 +29,7 @@ function km_hien_thi_ngay($value) {
 }
 .km-stat {
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2dacb;
     border-radius: 10px;
     padding: 18px;
 }
@@ -43,7 +43,7 @@ function km_hien_thi_ngay($value) {
 }
 .km-section {
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2dacb;
     border-radius: 10px;
     padding: 20px;
     margin-bottom: 25px;
@@ -70,7 +70,7 @@ function km_hien_thi_ngay($value) {
     width: 100%;
     box-sizing: border-box;
     padding: 10px;
-    border: 1px solid #d1d5db;
+    border: 1px solid #cfc4b0;
     border-radius: 6px;
 }
 .km-actions {
@@ -87,11 +87,11 @@ function km_hien_thi_ngay($value) {
     font-weight: 600;
 }
 .km-primary {
-    background: #2563eb;
+    background: #0f766e;
     color: white;
 }
 .km-secondary {
-    background: #e5e7eb;
+    background: #e2dacb;
     color: #333;
 }
 .km-danger {
@@ -141,7 +141,7 @@ function km_hien_thi_ngay($value) {
     width: 100%;
     min-width: 120px;
     padding: 8px;
-    border: 1px solid #d1d5db;
+    border: 1px solid #cfc4b0;
     border-radius: 5px;
     margin-bottom: 6px;
 }
@@ -157,7 +157,7 @@ function km_hien_thi_ngay($value) {
     color: #166534;
 }
 .km-inactive {
-    background: #e5e7eb;
+    background: #e2dacb;
     color: #4b5563;
 }
 .km-expired {
@@ -180,8 +180,8 @@ function km_hien_thi_ngay($value) {
     font-size: 13px;
 }
 .km-note {
-    background: #eff6ff;
-    color: #1e40af;
+    background: #e3f1ee;
+    color: #115e59;
     border-radius: 7px;
     padding: 12px;
     margin-bottom: 15px;
@@ -464,7 +464,7 @@ function km_hien_thi_ngay($value) {
                         <tr>
                             <td colspan="7">
                                 <details>
-                                    <summary style="cursor:pointer;color:#2563eb;font-weight:600">
+                                    <summary style="cursor:pointer;color:#0f766e;font-weight:600">
                                         Chỉnh sửa mã <?= e($ma['ma']) ?>
                                     </summary>
 
@@ -657,7 +657,7 @@ function km_hien_thi_ngay($value) {
 
                             <td>
                                 <?php if ($pv['gia_khuyen_mai'] !== null): ?>
-                                    <strong style="color:#dc2626">
+                                    <strong style="color:#c2410c">
                                         <?= tien($pv['gia_khuyen_mai']) ?>
                                     </strong>
 

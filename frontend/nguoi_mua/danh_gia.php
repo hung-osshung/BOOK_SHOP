@@ -7,26 +7,26 @@ $dong  = BASE . '/nguoi_mua/don_hang.php';      // nút X: bỏ qua, quay lại 
 ?>
 <style>
 .dg-wrap{max-width:720px;margin:30px auto;padding:0 16px}
-.dg-box{position:relative;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.dg-box{position:relative;background:#fff;border:1px solid #e2dacb;border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
 .dg-close{position:absolute;top:12px;right:14px;width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;
-          background:#f1f5f9;color:#475569;text-decoration:none;font-size:18px}
+          background:#efe9dc;color:#57534e;text-decoration:none;font-size:18px}
 .dg-close:hover{background:#fee2e2;color:#b91c1c}
 .dg-box h2{margin:0 36px 6px 0}
-.dg-sub{color:#64748b;margin:0 0 18px}
+.dg-sub{color:#57534e;margin:0 0 18px}
 .dg-item{display:flex;gap:14px;padding:16px 0;border-top:1px solid #eef2f7}
-.dg-item img{width:70px;height:94px;object-fit:cover;border-radius:6px;background:#f1f5f9}
+.dg-item img{width:70px;height:94px;object-fit:cover;border-radius:6px;background:#efe9dc}
 .dg-item form{flex:1}
 .dg-name{font-weight:600;margin-bottom:6px}
 .stars-input{display:inline-flex;flex-direction:row-reverse;gap:2px}
 .stars-input input{display:none}
-.stars-input label{font-size:30px;line-height:1;color:#cbd5e1;cursor:pointer}
+.stars-input label{font-size:30px;line-height:1;color:#cfc4b0;cursor:pointer}
 .stars-input input:checked ~ label,.stars-input label:hover,.stars-input label:hover ~ label{color:#f59e0b}
 .dg-item textarea{width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border:1px solid #ddd;border-radius:8px;min-height:70px}
-.dg-send{margin-top:8px;padding:9px 18px;border:0;border-radius:7px;background:#2563eb;color:#fff;cursor:pointer}
+.dg-send{margin-top:8px;padding:9px 18px;border:0;border-radius:7px;background:#0f766e;color:#fff;cursor:pointer}
 .dg-flash{padding:11px 14px;border-radius:8px;margin-bottom:12px}
 .dg-ok{background:#dcfce7;color:#166534}.dg-err{background:#fee2e2;color:#991b1b}
-.dg-empty{text-align:center;padding:30px 10px;color:#64748b}
-.dg-skip{display:inline-block;margin-top:14px;color:#64748b}
+.dg-empty{text-align:center;padding:30px 10px;color:#57534e}
+.dg-skip{display:inline-block;margin-top:14px;color:#57534e}
 </style>
 
 <div class="dg-wrap">
@@ -50,7 +50,7 @@ $dong  = BASE . '/nguoi_mua/don_hang.php';      // nút X: bỏ qua, quay lại 
           <form method="post">
             <?= csrf() ?>
             <input type="hidden" name="don_hang_ct_id" value="<?= $cid ?>">
-            <div class="dg-name"><?= e($sp['ten_san_pham']) ?> <small style="color:#94a3b8">· đơn #<?= (int) $sp['don_id'] ?></small></div>
+            <div class="dg-name"><?= e($sp['ten_san_pham']) ?> <small style="color:#8c8277">· đơn #<?= (int) $sp['don_id'] ?></small></div>
             <div class="stars-input">
               <?php for ($i = 5; $i >= 1; $i--): ?>
                 <input type="radio" id="s<?= $cid ?>_<?= $i ?>" name="so_sao" value="<?= $i ?>" <?= $i === 5 ? 'checked' : '' ?>>

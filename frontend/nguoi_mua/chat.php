@@ -22,14 +22,14 @@ require __DIR__ . '/../layout/header.php';
     grid-template-columns: 300px 1fr;
     min-height: 520px;
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2dacb;
     border-radius: 12px;
     overflow: hidden;
 }
 
 /* NOTE: Khu vực bên trái hiển thị danh sách cuộc trò chuyện */
 .chat-sidebar {
-    border-right: 1px solid #e5e7eb;
+    border-right: 1px solid #e2dacb;
     padding: 18px;
     background: #f9fafb;
 }
@@ -67,7 +67,7 @@ require __DIR__ . '/../layout/header.php';
 /* NOTE: Phần đầu hội thoại, hiển thị tên người đang trò chuyện */
 .chat-header {
     padding: 18px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e2dacb;
 }
 
 /* NOTE: Khu vực hiển thị nội dung tin nhắn */
@@ -86,7 +86,7 @@ require __DIR__ . '/../layout/header.php';
     display: flex;
     gap: 10px;
     padding: 15px;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid #e2dacb;
 }
 
 /* NOTE: Ô nhập nội dung tin nhắn */
@@ -103,7 +103,7 @@ require __DIR__ . '/../layout/header.php';
     padding: 10px 18px;
     border: none;
     border-radius: 7px;
-    background: #2563eb;
+    background: #0f766e;
     color: white;
     cursor: pointer;
 }
@@ -118,7 +118,7 @@ require __DIR__ . '/../layout/header.php';
     /* NOTE: Chuyển đường viền sidebar xuống phía dưới */
     .chat-sidebar {
         border-right: none;
-        border-bottom: 1px solid #e5e7eb;
+        border-bottom: 1px solid #e2dacb;
     }
 
     /* NOTE: Đảm bảo khu vực hội thoại có chiều cao tối thiểu */
@@ -127,13 +127,13 @@ require __DIR__ . '/../layout/header.php';
     }
 }
 
-.chat-conv{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:#111;margin-bottom:6px;background:#fff;border:1px solid #e5e7eb}
-.chat-conv.active{border-color:#2563eb;background:#eff6ff}
-.chat-conv small{display:block;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat-conv b.badge{float:right;background:#dc2626;color:#fff;border-radius:10px;padding:0 7px;font-size:12px}
-.chat-msgs{flex:1;padding:16px;overflow-y:auto;max-height:420px;display:flex;flex-direction:column;gap:8px;background:#f8fafc}
-.msg{max-width:72%;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid #e5e7eb;word-break:break-word}
-.msg.me{align-self:flex-end;background:#2563eb;color:#fff;border-color:#2563eb}
+.chat-conv{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:#111;margin-bottom:6px;background:#fff;border:1px solid #e2dacb}
+.chat-conv.active{border-color:#0f766e;background:#e3f1ee}
+.chat-conv small{display:block;color:#57534e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-conv b.badge{float:right;background:#c2410c;color:#fff;border-radius:10px;padding:0 7px;font-size:12px}
+.chat-msgs{flex:1;padding:16px;overflow-y:auto;max-height:420px;display:flex;flex-direction:column;gap:8px;background:#faf8f4}
+.msg{max-width:72%;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid #e2dacb;word-break:break-word}
+.msg.me{align-self:flex-end;background:#0f766e;color:#fff;border-color:#0f766e}
 .msg time{display:block;font-size:11px;opacity:.65;margin-top:3px}
 .chat-flash{padding:10px 14px;border-radius:8px;background:#fee2e2;color:#991b1b;margin-bottom:12px}
 </style>

@@ -55,7 +55,7 @@ $h = $h ?? null;
     padding: 12px 22px;
     border: none;
     border-radius: 7px;
-    background: #2563eb;
+    background: #0f766e;
     color: white;
     font-weight: 600;
     cursor: pointer;
@@ -63,7 +63,7 @@ $h = $h ?? null;
 
 /* NOTE: Thay đổi màu nút khi di chuột */
 .shop-container button:hover {
-    background: #1d4ed8;
+    background: #0f766e;
 }
 
 /* NOTE: Khung hiển thị thông báo lỗi */
@@ -78,9 +78,9 @@ $h = $h ?? null;
 /* NOTE: Khung hiển thị thông tin hồ sơ Shop */
 .shop-info {
     padding: 18px;
-    background: #eff6ff;
+    background: #e3f1ee;
     border-radius: 8px;
-    color: #1e40af;
+    color: #115e59;
 }
 
 /* NOTE: Tạo khoảng cách giữa các dòng thông tin Shop */

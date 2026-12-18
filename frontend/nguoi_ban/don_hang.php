@@ -35,13 +35,13 @@ $nhan_thanh_toan = [
 }
 .dh-card {
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2dacb;
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 20px;
 }
 .dh-muted {
-    color: #64748b;
+    color: #57534e;
     font-size: 13px;
 }
 .dh-alert {
@@ -66,13 +66,13 @@ $nhan_thanh_toan = [
 }
 .dh-stat {
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2dacb;
     border-radius: 10px;
     padding: 14px;
 }
 .dh-stat span {
     display: block;
-    color: #64748b;
+    color: #57534e;
     font-size: 13px;
 }
 .dh-stat strong {
@@ -91,7 +91,7 @@ $nhan_thanh_toan = [
     box-sizing: border-box;
     width: 100%;
     padding: 10px 11px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #cfc4b0;
     border-radius: 7px;
     background: #fff;
 }
@@ -100,7 +100,7 @@ $nhan_thanh_toan = [
     padding: 9px 13px;
     border: 0;
     border-radius: 7px;
-    background: #2563eb;
+    background: #0f766e;
     color: #fff;
     text-decoration: none;
     cursor: pointer;
@@ -111,7 +111,7 @@ $nhan_thanh_toan = [
     opacity: .88;
 }
 .dh-btn.secondary {
-    background: #64748b;
+    background: #57534e;
 }
 .dh-btn.green {
     background: #15803d;
@@ -120,7 +120,7 @@ $nhan_thanh_toan = [
     background: #d97706;
 }
 .dh-btn.red {
-    background: #dc2626;
+    background: #c2410c;
 }
 .dh-btn.small {
     padding: 7px 10px;
@@ -137,19 +137,19 @@ $nhan_thanh_toan = [
 .dh-table th,
 .dh-table td {
     padding: 12px 10px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e2dacb;
     text-align: left;
     vertical-align: top;
 }
 .dh-table th {
-    background: #f8fafc;
+    background: #faf8f4;
     white-space: nowrap;
 }
 .dh-badge {
     display: inline-block;
     border-radius: 20px;
     padding: 5px 9px;
-    background: #f1f5f9;
+    background: #efe9dc;
     color: #334155;
     font-size: 12px;
     white-space: nowrap;
@@ -159,8 +159,8 @@ $nhan_thanh_toan = [
     color: #92400e;
 }
 .dh-badge.dang_dong_goi {
-    background: #dbeafe;
-    color: #1e40af;
+    background: #e3f1ee;
+    color: #115e59;
 }
 .dh-badge.dang_giao {
     background: #e0e7ff;
@@ -198,10 +198,10 @@ $nhan_thanh_toan = [
     justify-content: space-between;
     gap: 16px;
     padding: 9px 0;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #efe9dc;
 }
 .dh-kv span {
-    color: #64748b;
+    color: #57534e;
 }
 .dh-kv strong {
     text-align: right;
@@ -210,10 +210,10 @@ $nhan_thanh_toan = [
 .dh-empty {
     text-align: center;
     padding: 25px;
-    color: #64748b;
+    color: #57534e;
 }
 .dh-history {
-    border-left: 2px solid #cbd5e1;
+    border-left: 2px solid #cfc4b0;
     margin: 12px 0 12px 8px;
     padding-left: 16px;
 }
@@ -229,7 +229,7 @@ $nhan_thanh_toan = [
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #64748b;
+    background: #57534e;
 }
 .dh-pagination {
     display: flex;
@@ -248,12 +248,12 @@ $nhan_thanh_toan = [
     color: #334155;
 }
 .dh-pagination .current {
-    background: #2563eb;
+    background: #0f766e;
     color: #fff;
-    border-color: #2563eb;
+    border-color: #0f766e;
 }
 .dh-return {
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2dacb;
     border-radius: 9px;
     padding: 14px;
     margin: 12px 0;
@@ -266,7 +266,7 @@ $nhan_thanh_toan = [
     min-height: 70px;
     box-sizing: border-box;
     padding: 9px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #cfc4b0;
     border-radius: 7px;
     margin: 8px 0;
 }
@@ -274,7 +274,7 @@ $nhan_thanh_toan = [
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    color: #64748b;
+    color: #57534e;
     font-size: 13px;
     margin: 7px 0;
 }
@@ -291,7 +291,7 @@ $nhan_thanh_toan = [
 .dh-return-reply {
     margin-top: 9px;
     padding: 10px;
-    background: #f8fafc;
+    background: #faf8f4;
     border-radius: 7px;
 }
 @media (max-width: 850px) {

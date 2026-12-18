@@ -11,8 +11,8 @@ function bc_badge($pct)
 {
     if ($pct === null) return '<small style="color:#16a34a">mới (tháng trước chưa có)</small>';
     if ($pct > 0) return '<small style="color:#16a34a">▲ ' . $pct . '% so với tháng trước</small>';
-    if ($pct < 0) return '<small style="color:#dc2626">▼ ' . abs($pct) . '% so với tháng trước</small>';
-    return '<small style="color:#64748b">= tháng trước</small>';
+    if ($pct < 0) return '<small style="color:#c2410c">▼ ' . abs($pct) . '% so với tháng trước</small>';
+    return '<small style="color:#57534e">= tháng trước</small>';
 }
 
 $nhanThang = $dau->format('m/Y');
@@ -20,14 +20,14 @@ $nhanThang = $dau->format('m/Y');
 <style>
 .bc{max-width:1100px;margin:25px auto;padding:0 16px}
 .bc .luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
-.bc .the{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px}
+.bc .the{background:#fff;border:1px solid #e2dacb;border-radius:12px;padding:16px}
 .bc .the b{display:block;font-size:22px;margin:6px 0}
-.bc .hop{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin:16px 0}
+.bc .hop{background:#fff;border:1px solid #e2dacb;border-radius:12px;padding:18px;margin:16px 0}
 .bc table{width:100%;border-collapse:collapse}
 .bc th,.bc td{padding:8px;border-bottom:1px solid #eef2f7;text-align:left}
 .bc .cot{display:flex;align-items:flex-end;gap:3px;height:140px;overflow-x:auto}
-.bc .cot div{flex:1;min-width:8px;background:#2563eb;border-radius:3px 3px 0 0}
-.bc .nhan{display:flex;gap:3px;font-size:10px;color:#64748b}
+.bc .cot div{flex:1;min-width:8px;background:#0f766e;border-radius:3px 3px 0 0}
+.bc .nhan{display:flex;gap:3px;font-size:10px;color:#57534e}
 .bc .nhan span{flex:1;min-width:8px;text-align:center}
 .bc .hai{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:700px){.bc .hai{grid-template-columns:1fr}}
@@ -64,7 +64,7 @@ $nhanThang = $dau->format('m/Y');
         <div class="the">Tiền hoàn trả khách<b><?= tien($tongHop['hoan_tien']) ?></b></div>
     </div>
 
-    <p style="font-size:13px;color:#64748b">
+    <p style="font-size:13px;color:#57534e">
         Doanh thu hàng hóa = tiền hàng − giảm giá shop chịu (không gồm phí vận chuyển), tính theo ngày đơn hoàn thành.
     </p>
 

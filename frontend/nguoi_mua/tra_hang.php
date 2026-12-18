@@ -104,7 +104,7 @@ $thongBao = $thongBao ?? null;
     padding: 11px 20px;
     border: none;
     border-radius: 7px;
-    background: #dc2626;
+    background: #c2410c;
     color: #fff;
     cursor: pointer;
     font-size: 14px;

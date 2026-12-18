@@ -9,15 +9,15 @@ $nhan_tt = [
 ?>
 <style>
 .ct-sp{max-width:1000px;margin:25px auto;padding:0 16px}
-.ct-sp .hop{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin:16px 0}
+.ct-sp .hop{background:#fff;border:1px solid #e2dacb;border-radius:12px;padding:18px;margin:16px 0}
 .ct-sp .dau{display:flex;gap:18px;flex-wrap:wrap}
-.ct-sp .dau img{width:150px;border-radius:8px;border:1px solid #e5e7eb}
+.ct-sp .dau img{width:150px;border-radius:8px;border:1px solid #e2dacb}
 .ct-sp table{width:100%;border-collapse:collapse}
 .ct-sp th,.ct-sp td{padding:8px;border-bottom:1px solid #eef2f7;text-align:left;vertical-align:top}
-.ct-sp .nut{display:inline-block;padding:9px 16px;border-radius:7px;background:#2563eb;color:#fff;text-decoration:none}
-.ct-sp .nut.phu{background:#64748b}
+.ct-sp .nut{display:inline-block;padding:9px 16px;border-radius:7px;background:#0f766e;color:#fff;text-decoration:none}
+.ct-sp .nut.phu{background:#57534e}
 .ct-sp .luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.ct-sp .the{background:#f8fafc;border-radius:10px;padding:12px}
+.ct-sp .the{background:#faf8f4;border-radius:10px;padding:12px}
 .ct-sp .the b{display:block;font-size:20px}
 </style>
 
@@ -144,7 +144,7 @@ $nhan_tt = [
                     <small><?= e(date('d/m/Y', strtotime($r['ngay_tao']))) ?></small><br>
                     <?= e($r['noi_dung'] ?: '(không có nội dung)') ?>
                     <?php if (!empty($r['phan_hoi_shop'])): ?>
-                        <br><small style="color:#2563eb">Shop phản hồi: <?= e($r['phan_hoi_shop']) ?></small>
+                        <br><small style="color:#0f766e">Shop phản hồi: <?= e($r['phan_hoi_shop']) ?></small>
                     <?php endif; ?>
                 </p>
             <?php endforeach; ?>

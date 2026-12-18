@@ -68,7 +68,7 @@ require __DIR__ . '/../layout/header_admin.php';
     position: relative;
     overflow: hidden;
     padding: 20px 22px;
-    background: #fff;
+    background: #fffdf9;
     border: 1px solid #e7e5e4;
     border-radius: 13px;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
@@ -107,7 +107,7 @@ require __DIR__ . '/../layout/header_admin.php';
 .bs-category-card {
     margin-bottom: 22px;
     padding: 22px;
-    background: #fff;
+    background: #fffdf9;
     border: 1px solid #e7e5e4;
     border-radius: 13px;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
@@ -160,7 +160,7 @@ require __DIR__ . '/../layout/header_admin.php';
     border: 1px solid #e7e5e4;
     border-radius: 8px;
     outline: none;
-    background: #fff;
+    background: #fffdf9;
     color: #292524;
     font-size: 13px;
     transition: border-color .2s, box-shadow .2s;
@@ -199,11 +199,11 @@ require __DIR__ . '/../layout/header_admin.php';
 
 .bs-category-btn-primary {
     background: #0f766e;
-    color: #fff;
+    color: #fffdf9;
 }
 
 .bs-category-btn-secondary {
-    background: #f5f5f4;
+    background: #efe9dc;
     border-color: #e7e5e4;
     color: #57534e;
 }
@@ -247,7 +247,7 @@ require __DIR__ . '/../layout/header_admin.php';
 
 .bs-category-table-wrap {
     overflow-x: auto;
-    border: 1px solid #eeeae6;
+    border: 1px solid #ece6d9ae6;
     border-radius: 10px;
 }
 
@@ -315,7 +315,7 @@ require __DIR__ . '/../layout/header_admin.php';
 }
 
 .bs-category-status-hidden {
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #78716c;
 }
 

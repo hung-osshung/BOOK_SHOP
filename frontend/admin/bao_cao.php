@@ -68,7 +68,7 @@ $ten_trang_thai = [
     padding: 22px;
     border: 1px solid #e7e5e4;
     border-radius: 13px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 8px rgba(28, 25, 23, .025);
 }
 
@@ -116,7 +116,7 @@ $ten_trang_thai = [
     border: 1px solid #e7e5e4;
     border-radius: 8px;
     outline: none;
-    background: #fff;
+    background: #fffdf9;
     color: #44403c;
     font-size: 13px;
 }
@@ -152,12 +152,12 @@ $ten_trang_thai = [
 
 .bs-reports-btn-primary {
     background: #0f766e;
-    color: #fff;
+    color: #fffdf9;
 }
 
 .bs-reports-btn-secondary {
     border-color: #e7e5e4;
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #57534e;
 }
 
@@ -175,7 +175,7 @@ $ten_trang_thai = [
 
 .bs-reports-table-wrap {
     overflow-x: auto;
-    border: 1px solid #eeeae6;
+    border: 1px solid #ece6d9ae6;
     border-radius: 10px;
 }
 
@@ -235,7 +235,7 @@ $ten_trang_thai = [
     display: inline-flex;
     padding: 6px 9px;
     border-radius: 7px;
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #57534e;
     font-size: 11px;
     font-weight: 700;
@@ -262,7 +262,7 @@ $ten_trang_thai = [
 }
 
 .bs-reports-status-skipped {
-    background: #f5f5f4;
+    background: #efe9dc;
     color: #78716c;
 }
 

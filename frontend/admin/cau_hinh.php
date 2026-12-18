@@ -86,7 +86,7 @@ require __DIR__ . '/../layout/header_admin.php';
     overflow: hidden;
     border: 1px solid #e7e5e4;
     border-radius: 13px;
-    background: #fff;
+    background: #fffdf9;
     box-shadow: 0 2px 10px rgba(28, 25, 23, .035);
 }
 
@@ -95,8 +95,8 @@ require __DIR__ . '/../layout/header_admin.php';
     align-items: center;
     gap: 13px;
     padding: 20px 23px;
-    border-bottom: 1px solid #eeeae6;
-    background: #fff;
+    border-bottom: 1px solid #ece6d9ae6;
+    background: #fffdf9;
 }
 
 .bs-config-main-icon {
@@ -175,7 +175,7 @@ require __DIR__ . '/../layout/header_admin.php';
     border: 1px solid #d6d3d1;
     border-radius: 8px;
     outline: none;
-    background: #fff;
+    background: #fffdf9;
     color: #292524;
     font-size: 13px;
     transition: .2s;
@@ -203,7 +203,7 @@ require __DIR__ . '/../layout/header_admin.php';
     align-items: center;
     gap: 15px;
     padding: 18px 23px;
-    border-top: 1px solid #eeeae6;
+    border-top: 1px solid #ece6d9ae6;
     background: #fafaf9;
 }
 
@@ -223,7 +223,7 @@ require __DIR__ . '/../layout/header_admin.php';
     border: none;
     border-radius: 8px;
     background: #0f766e;
-    color: #fff;
+    color: #fffdf9;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
