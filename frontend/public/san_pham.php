@@ -112,12 +112,18 @@ if (!$s) {
         </div>
 
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
-            <?php
-            $login = BASE . '/auth/dang_nhap.php?return=' . urlencode($_SERVER['REQUEST_URI']);
-            foreach (['chat' => '💬 Chat với Shop', 'danh_gia' => '⭐ Viết đánh giá'] as $trang_dich => $nhan):
-            ?>
-                <a class="btn btn-outline" href="<?= e($me ? BASE . '/nguoi_mua/' . $trang_dich . '.php' : $login) ?>"><?= $nhan ?></a>
-            <?php endforeach; ?>
+            <?php $login = BASE . '/auth/dang_nhap.php?return=' . urlencode($_SERVER['REQUEST_URI']); ?>
+            <a class="btn btn-outline" href="<?= e($me ? BASE . '/nguoi_mua/chat.php?shop=' . (int) $s['shop_id'] : $login) ?>">💬 Chat với Shop</a>
+            <a class="btn btn-outline" href="<?= e($me ? BASE . '/nguoi_mua/danh_gia.php' : $login) ?>">⭐ Viết đánh giá</a>
+            <?php if ($me): ?>
+                <form method="post" action="<?= e(BASE) ?>/nguoi_mua/yeu_thich.php" style="display:inline">
+                    <?= csrf() ?>
+                    <input type="hidden" name="san_pham_id" value="<?= (int) $s['id'] ?>">
+                    <button class="btn btn-outline" type="submit" name="them_yeu_thich" value="1">❤️ Yêu thích</button>
+                </form>
+            <?php else: ?>
+                <a class="btn btn-outline" href="<?= e($login) ?>">❤️ Yêu thích</a>
+            <?php endif; ?>
         </div>
     </div>
 </div>

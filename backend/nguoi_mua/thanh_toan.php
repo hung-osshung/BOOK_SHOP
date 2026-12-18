@@ -6,13 +6,24 @@
 // NOTE: Chỉ thanh toán sản phẩm được người mua tích chọn.
 
 // NOTE: Nạp core hệ thống.
-require_once __DIR__ . '/../core/app.php';
+require_once __DIR__ . '/don_hang_hanh_dong.php';
 
 // NOTE: Kiểm tra quyền người dùng.
-$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban']);
+$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
 
 // NOTE: Biến thông báo lỗi cho frontend.
 $loi = '';
+
+// Gợi ý sẵn thông tin nhận hàng từ địa chỉ mặc định trong sổ địa chỉ
+$pre = ['ten' => $u['ho_ten'] ?? '', 'sdt' => $u['so_dien_thoai'] ?? '', 'dc' => ''];
+try {
+    $dcMd = q('SELECT * FROM dia_chi WHERE nguoi_dung_id = ? ORDER BY mac_dinh DESC, id DESC LIMIT 1', [$u['id']])->fetch();
+    if ($dcMd) {
+        $pre['ten'] = $dcMd['nguoi_nhan'] ?: $pre['ten'];
+        $pre['sdt'] = $dcMd['so_dien_thoai'] ?: $pre['sdt'];
+        $pre['dc']  = implode(', ', array_filter([$dcMd['chi_tiet'], $dcMd['phuong_xa'], $dcMd['tinh_thanh']]));
+    }
+} catch (Throwable $e) {}
 
 // NOTE: Chỉ xử lý khi người dùng gửi biểu mẫu.
 if (la_post()) {
@@ -159,7 +170,12 @@ if (la_post()) {
                 unset($r);
 
                 // NOTE: Phí vận chuyển hiện tại là 30.000đ mỗi Shop.
-                $ship = 30000;
+                // Chỉ tính phí vận chuyển khi có sách in; toàn sách điện tử thì miễn phí
+                $coIn = false;
+                foreach ($items as $it) {
+                    if ($it['dinh_dang'] === 'ban_in') { $coIn = true; break; }
+                }
+                $ship = $coIn ? 30000 : 0;
 
                 // NOTE: Tổng tiền của đơn hàng thuộc Shop.
                 $tong_shop = $hang + $ship;
@@ -189,6 +205,14 @@ if (la_post()) {
                 );
 
                 $don = $pdo->lastInsertId();
+                don_ghi_lich_su($don, 'cho_xac_nhan', 'Người mua đặt hàng');
+                $chu = q('SELECT chu_shop_id FROM shop WHERE id = ?', [$shop])->fetchColumn();
+                if ($chu) {
+                    tao_thong_bao($chu, 'Có đơn hàng mới #' . $don,
+                        'Khách ' . p('ten') . ' vừa đặt đơn, hãy nhận đơn và chuẩn bị hàng.', '/nguoi_ban/don_hang.php');
+                }
+                tao_thong_bao($u['id'], 'Đặt hàng thành công #' . $don,
+                    'Đơn hàng đang chờ người bán nhận.', '/nguoi_mua/chi_tiet_don_hang.php?id=' . $don);
 
                 // NOTE: Lưu chi tiết từng sản phẩm.
                 foreach ($items as $r) {
@@ -261,6 +285,7 @@ if (la_post()) {
             $pdo->commit();
 
             // NOTE: Chuyển đến trang đơn hàng.
+            flash_set('success', 'Đặt hàng thành công! Người bán sẽ sớm nhận đơn của bạn.');
             di('/nguoi_mua/don_hang.php');
 
         } catch (Throwable $ex) {

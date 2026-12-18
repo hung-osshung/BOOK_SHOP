@@ -1,4 +1,3 @@
-
 <?php
 require __DIR__ . '/../../backend/nguoi_ban/san_pham.php';
 require __DIR__ . '/../layout/header.php';
@@ -273,10 +272,17 @@ $nhan_trang_thai = [
                                min="0" value="1">
                     </div>
 
-                    <div class="sp-field full">
-                        <label>Ảnh bìa</label>
-                        <input type="file" name="anh" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
-                        <span class="sp-note">JPG hoặc PNG, tối đa 2MB.</span>
+                    <div class="sp-field">
+                        <label>Cân nặng (gram) *</label>
+                        <input type="number" name="can_nang" id="can_nang"
+                               min="1" max="50000" value="<?= e(p('can_nang') ?: '300') ?>">
+                        <span class="sp-note">Dùng để tính phí vận chuyển.</span>
+                    </div>
+
+                    <div class="sp-field">
+                        <label>Ngưỡng cảnh báo sắp hết hàng</label>
+                        <input type="number" name="nguong" min="0"
+                               value="<?= e(p('nguong') !== '' ? p('nguong') : '5') ?>">
                     </div>
                 </div>
 
@@ -296,6 +302,12 @@ $nhan_trang_thai = [
                                accept=".pdf,.jpg,.jpeg,.png">
                         <span class="sp-note">PDF, JPG hoặc PNG, tối đa 10MB.</span>
                     </div>
+                </div>
+
+                <div class="sp-field full">
+                    <label>Ảnh bìa</label>
+                    <input type="file" name="anh" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                    <span class="sp-note">JPG hoặc PNG, tối đa 2MB.</span>
                 </div>
 
                 <div class="sp-field full">
@@ -362,6 +374,7 @@ $nhan_trang_thai = [
                         <th>Loại</th>
                         <th>Giá thấp nhất</th>
                         <th>Tồn kho</th>
+                        <th>Đã bán</th>
                         <th>Trạng thái</th>
                         <th>Ngày tạo</th>
                         <th>Thao tác</th>
@@ -371,7 +384,7 @@ $nhan_trang_thai = [
                 <tbody>
                     <?php if (!$ds): ?>
                         <tr>
-                            <td colspan="9" style="text-align:center;padding:25px">
+                            <td colspan="10" style="text-align:center;padding:25px">
                                 Không tìm thấy sản phẩm nào.
                             </td>
                         </tr>
@@ -400,7 +413,7 @@ $nhan_trang_thai = [
                                 <td><?= (int)$sp['id'] ?></td>
 
                                 <td>
-                                    <strong><?= e($sp['ten']) ?></strong>
+                                    <a href="<?= e(BASE) ?>/nguoi_ban/chi_tiet_san_pham.php?id=<?= (int)$sp['id'] ?>"><strong><?= e($sp['ten']) ?></strong></a>
                                 </td>
 
                                 <td><?= e($sp['ten_danh_muc'] ?? 'Chưa phân loại') ?></td>
@@ -414,13 +427,27 @@ $nhan_trang_thai = [
                                 </td>
 
                                 <td>
-                                    <?= $la_ban_in ? (int)$sp['ton_kho'] : '—' ?>
+                                    <?php if ($la_ban_in): ?>
+                                        <?= (int)$sp['ton_kho'] ?>
+                                        <?php if ((int)$sp['so_pb_sap_het'] > 0): ?>
+                                            <span style="color:#b45309;font-size:12px">⚠ sắp hết</span>
+                                        <?php endif; ?>
+                                    <?php else: ?>
+                                        —
+                                    <?php endif; ?>
                                 </td>
+
+                                <td><?= (int)$sp['da_ban'] ?></td>
 
                                 <td>
                                     <span class="sp-status <?= e($status) ?>">
                                         <?= e($nhan_trang_thai[$status] ?? $status) ?>
                                     </span>
+                                    <?php if ($status === 'tu_choi' && !empty($sp['ly_do_tu_choi'])): ?>
+                                        <div style="font-size:12px;color:#991b1b;margin-top:4px">
+                                            Lý do: <?= e($sp['ly_do_tu_choi']) ?>
+                                        </div>
+                                    <?php endif; ?>
                                 </td>
 
                                 <td>
@@ -431,9 +458,16 @@ $nhan_trang_thai = [
                                     <div class="sp-actions">
 
                                         <a class="sp-button gray"
-                                           href="<?= e(BASE) ?>/nguoi_ban/sua_san_pham.php?id=<?= (int)$sp['id'] ?>">
-                                            Sửa
+                                           href="<?= e(BASE) ?>/nguoi_ban/chi_tiet_san_pham.php?id=<?= (int)$sp['id'] ?>">
+                                            Chi tiết
                                         </a>
+
+                                        <?php if ($status !== 'da_xoa'): ?>
+                                            <a class="sp-button gray"
+                                               href="<?= e(BASE) ?>/nguoi_ban/sua_san_pham.php?id=<?= (int)$sp['id'] ?>">
+                                                Sửa
+                                            </a>
+                                        <?php endif; ?>
 
                                         <?php if ($status === 'dang_ban'): ?>
                                             <form method="post"
@@ -505,6 +539,7 @@ $nhan_trang_thai = [
 
     const tinhTrang = document.getElementById('tinh_trang');
     const soLuong = document.getElementById('so_luong');
+    const canNang = document.getElementById('can_nang');
     const fileGoc = document.getElementById('file_goc');
     const minhChung = document.getElementById('minh_chung_ban_quyen');
 
@@ -516,6 +551,7 @@ $nhan_trang_thai = [
 
         tinhTrang.required = !laDienTu;
         soLuong.required = !laDienTu;
+        canNang.required = !laDienTu;
 
         fileGoc.required = laDienTu;
         minhChung.required = laDienTu;

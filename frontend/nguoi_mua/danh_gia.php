@@ -1,205 +1,69 @@
-
 <?php
-// NOTE: Kết nối file khởi tạo hệ thống để sử dụng session, cấu hình và các hàm chung.
-require_once __DIR__ . '/../../backend/core/app.php';
-
-// NOTE: Yêu cầu người dùng đăng nhập với vai trò người mua hoặc người bán mới được truy cập.
-yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban']);
-
-// NOTE: Nạp header giao diện chung của website.
+require_once __DIR__ . '/../../backend/nguoi_mua/danh_gia.php';
+$pageTitle = 'Đánh giá sản phẩm - BOOK SHOP';
 require __DIR__ . '/../layout/header.php';
+$donId = (int) g('don');
+$dong  = BASE . '/nguoi_mua/don_hang.php';      // nút X: bỏ qua, quay lại đơn hàng
 ?>
-
 <style>
-/* NOTE: Khung chính của trang trò chuyện */
-.chat-page {
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 20px;
-}
-
-/* NOTE: Định dạng tiêu đề trang */
-.chat-page h2 {
-    margin-bottom: 20px;
-}
-
-/* NOTE: Chia giao diện thành hai khu vực: danh sách chat và nội dung hội thoại */
-.chat-layout {
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    min-height: 520px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-/* NOTE: Khu vực bên trái hiển thị danh sách cuộc trò chuyện */
-.chat-sidebar {
-    border-right: 1px solid #e5e7eb;
-    padding: 18px;
-    background: #f9fafb;
-}
-
-/* NOTE: Định dạng tiêu đề trong khu vực chat */
-.chat-sidebar h3,
-.chat-main h3 {
-    margin-top: 0;
-}
-
-/* NOTE: Ô tìm kiếm cuộc trò chuyện */
-.chat-search {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
-    box-sizing: border-box;
-    margin-bottom: 15px;
-}
-
-/* NOTE: Thông báo khi chưa có cuộc trò chuyện */
-.chat-empty {
-    color: #777;
-    text-align: center;
-    padding: 25px 10px;
-}
-
-/* NOTE: Khu vực bên phải hiển thị nội dung hội thoại */
-.chat-main {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-/* NOTE: Phần đầu hội thoại, hiển thị tên người đang trò chuyện */
-.chat-header {
-    padding: 18px;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-/* NOTE: Khu vực hiển thị nội dung tin nhắn */
-.chat-content {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
-    color: #777;
-    text-align: center;
-}
-
-/* NOTE: Khu vực nhập và gửi tin nhắn */
-.chat-form {
-    display: flex;
-    gap: 10px;
-    padding: 15px;
-    border-top: 1px solid #e5e7eb;
-}
-
-/* NOTE: Ô nhập nội dung tin nhắn */
-.chat-form input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
-}
-
-/* NOTE: Nút gửi tin nhắn */
-.chat-form button {
-    padding: 10px 18px;
-    border: none;
-    border-radius: 7px;
-    background: #2563eb;
-    color: white;
-    cursor: pointer;
-}
-
-/* NOTE: Điều chỉnh giao diện trên điện thoại và màn hình nhỏ */
-@media (max-width: 650px) {
-    /* NOTE: Chuyển hai khu vực thành bố cục một cột */
-    .chat-layout {
-        grid-template-columns: 1fr;
-    }
-
-    /* NOTE: Chuyển đường viền sidebar xuống phía dưới */
-    .chat-sidebar {
-        border-right: none;
-        border-bottom: 1px solid #e5e7eb;
-    }
-
-    /* NOTE: Đảm bảo khu vực hội thoại có chiều cao tối thiểu */
-    .chat-main {
-        min-height: 350px;
-    }
-}
+.dg-wrap{max-width:720px;margin:30px auto;padding:0 16px}
+.dg-box{position:relative;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.dg-close{position:absolute;top:12px;right:14px;width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;
+          background:#f1f5f9;color:#475569;text-decoration:none;font-size:18px}
+.dg-close:hover{background:#fee2e2;color:#b91c1c}
+.dg-box h2{margin:0 36px 6px 0}
+.dg-sub{color:#64748b;margin:0 0 18px}
+.dg-item{display:flex;gap:14px;padding:16px 0;border-top:1px solid #eef2f7}
+.dg-item img{width:70px;height:94px;object-fit:cover;border-radius:6px;background:#f1f5f9}
+.dg-item form{flex:1}
+.dg-name{font-weight:600;margin-bottom:6px}
+.stars-input{display:inline-flex;flex-direction:row-reverse;gap:2px}
+.stars-input input{display:none}
+.stars-input label{font-size:30px;line-height:1;color:#cbd5e1;cursor:pointer}
+.stars-input input:checked ~ label,.stars-input label:hover,.stars-input label:hover ~ label{color:#f59e0b}
+.dg-item textarea{width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border:1px solid #ddd;border-radius:8px;min-height:70px}
+.dg-send{margin-top:8px;padding:9px 18px;border:0;border-radius:7px;background:#2563eb;color:#fff;cursor:pointer}
+.dg-flash{padding:11px 14px;border-radius:8px;margin-bottom:12px}
+.dg-ok{background:#dcfce7;color:#166534}.dg-err{background:#fee2e2;color:#991b1b}
+.dg-empty{text-align:center;padding:30px 10px;color:#64748b}
+.dg-skip{display:inline-block;margin-top:14px;color:#64748b}
 </style>
 
-<!-- NOTE: Nội dung chính của trang trò chuyện -->
-<div class="chat-page">
+<div class="dg-wrap">
+  <div class="dg-box">
+    <a class="dg-close" href="<?= e($dong) ?>" title="Bỏ qua, đánh giá sau" aria-label="Đóng">✕</a>
+    <h2>⭐ Đánh giá sản phẩm</h2>
+    <p class="dg-sub">Chia sẻ cảm nhận để giúp người mua khác. Bạn có thể bấm ✕ để bỏ qua và đánh giá sau trong chi tiết đơn hàng.</p>
 
-    <!-- NOTE: Tiêu đề chức năng chat -->
-    <h2>Trò chuyện</h2>
+    <?php if ($m = flash_get('success')): ?><div class="dg-flash dg-ok"><?= e($m) ?></div><?php endif; ?>
+    <?php if ($m = flash_get('error')): ?><div class="dg-flash dg-err"><?= e($m) ?></div><?php endif; ?>
 
-    <!-- NOTE: Bố cục tổng thể gồm danh sách hội thoại và khung nhắn tin -->
-    <div class="chat-layout">
-
-        <!-- NOTE: Khu vực danh sách các cuộc trò chuyện -->
-        <aside class="chat-sidebar">
-
-            <h3>Tin nhắn</h3>
-
-            <!-- NOTE: Ô tìm kiếm cuộc trò chuyện.
-                 Hiện đang disabled vì chức năng tìm kiếm chưa được triển khai. -->
-            <input
-                type="search"
-                class="chat-search"
-                placeholder="Tìm cuộc trò chuyện..."
-                disabled
-            >
-
-            <!-- NOTE: Hiển thị thông báo khi danh sách hội thoại đang trống -->
-            <div class="chat-empty">
-                Chưa có cuộc trò chuyện.
+    <?php if (empty($ds)): ?>
+      <div class="dg-empty">
+        <p>🎉 Bạn không còn sản phẩm nào cần đánh giá.</p>
+        <a class="dg-send" style="text-decoration:none;display:inline-block" href="<?= e($dong) ?>">Về đơn hàng của tôi</a>
+      </div>
+    <?php else: ?>
+      <?php foreach ($ds as $sp): $cid = (int) $sp['don_hang_ct_id']; ?>
+        <div class="dg-item">
+          <img src="<?= e(anh_bia_url($sp['anh'] ?? '', $sp['ten_san_pham'], $sp['san_pham_id'])) ?>" alt="">
+          <form method="post">
+            <?= csrf() ?>
+            <input type="hidden" name="don_hang_ct_id" value="<?= $cid ?>">
+            <div class="dg-name"><?= e($sp['ten_san_pham']) ?> <small style="color:#94a3b8">· đơn #<?= (int) $sp['don_id'] ?></small></div>
+            <div class="stars-input">
+              <?php for ($i = 5; $i >= 1; $i--): ?>
+                <input type="radio" id="s<?= $cid ?>_<?= $i ?>" name="so_sao" value="<?= $i ?>" <?= $i === 5 ? 'checked' : '' ?>>
+                <label for="s<?= $cid ?>_<?= $i ?>" title="<?= $i ?> sao">★</label>
+              <?php endfor; ?>
             </div>
-        </aside>
-
-        <!-- NOTE: Khu vực nội dung hội thoại -->
-        <section class="chat-main">
-
-            <!-- NOTE: Phần tiêu đề của hội thoại đang chọn -->
-            <div class="chat-header">
-                <h3>Hội thoại</h3>
-            </div>
-
-            <!-- NOTE: Thông báo hướng dẫn khi chưa chọn cuộc trò chuyện -->
-            <div class="chat-content">
-                <p>
-                    Chọn một cuộc trò chuyện để xem tin nhắn.
-                    <br>
-                    Chức năng nhắn tin đang được phát triển.
-                </p>
-            </div>
-
-            <!-- NOTE: Form nhập và gửi tin nhắn.
-                 Hiện chưa hoạt động vì chưa có chức năng xử lý gửi tin. -->
-            <form class="chat-form" onsubmit="return false;">
-
-                <!-- NOTE: Ô nhập nội dung tin nhắn, tạm khóa -->
-                <input
-                    type="text"
-                    placeholder="Nhập tin nhắn..."
-                    disabled
-                >
-
-                <!-- NOTE: Nút gửi tin nhắn, tạm khóa -->
-                <button type="button" disabled>
-                    Gửi
-                </button>
-            </form>
-        </section>
-    </div>
+            <textarea name="noi_dung" placeholder="Nội dung sách, chất lượng in, đóng gói... (không bắt buộc)"></textarea>
+            <button class="dg-send" type="submit">Gửi đánh giá</button>
+          </form>
+        </div>
+      <?php endforeach; ?>
+      <a class="dg-skip" href="<?= e($dong) ?>">Bỏ qua, đánh giá sau</a>
+    <?php endif; ?>
+  </div>
 </div>
-
-<!-- NOTE: Nạp footer giao diện chung của website -->
 <?php require __DIR__ . '/../layout/footer.php'; ?>

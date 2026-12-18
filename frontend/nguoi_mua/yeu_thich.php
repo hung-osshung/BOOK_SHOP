@@ -5,7 +5,7 @@
 require_once __DIR__ . '/../../backend/core/app.php';
 
 // NOTE: Kiểm tra quyền người mua và người bán.
-yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban']);
+yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
 
 // NOTE: Nạp backend xử lý danh sách yêu thích.
 // NOTE: Hưng cần cung cấp file này và dữ liệu $dsYeuThich.
@@ -16,6 +16,7 @@ require __DIR__ . '/../layout/header.php';
 
 // NOTE: Dữ liệu mặc định để giao diện không báo lỗi khi chưa có dữ liệu.
 $dsYeuThich = $dsYeuThich ?? [];
+csrf(); // đảm bảo đã có token trong session
 ?>
 
 <style>
@@ -161,6 +162,8 @@ $dsYeuThich = $dsYeuThich ?? [];
     <!-- NOTE: FRONTEND - Tiêu đề trang yêu thích. -->
     <h2>Sản phẩm yêu thích</h2>
 
+    <?php if ($m = flash_get('success')): ?><div style="padding:11px 14px;border-radius:8px;background:#dcfce7;color:#166534;margin-bottom:12px"><?= e($m) ?></div><?php endif; ?>
+    <?php if (!empty($loi)): ?><div style="padding:11px 14px;border-radius:8px;background:#fee2e2;color:#991b1b;margin-bottom:12px"><?= e($loi) ?></div><?php endif; ?>
     <p class="yeuthich-desc">
         Những cuốn sách bạn đã lưu để xem lại sau.
     </p>
@@ -173,7 +176,7 @@ $dsYeuThich = $dsYeuThich ?? [];
             <p>
                 Bạn chưa lưu sản phẩm nào vào danh sách yêu thích.
             </p>
-            <a href="<?= e(BASE) ?>/san_pham.php" class="btn-muahang">
+            <a href="<?= e(BASE) ?>/public/tim_kiem.php" class="btn-muahang">
                 Khám phá sách ngay
             </a>
         </div>
@@ -189,7 +192,7 @@ $dsYeuThich = $dsYeuThich ?? [];
 
                     <!-- NOTE: Backend cần cung cấp đường dẫn ảnh trong trường anh. -->
                     <img
-                        src="<?= e(anh_bia_url($sp['anh'] ?? '')) ?>"
+                        src="<?= e(anh_bia_url($sp['anh'] ?? '', $sp['ten'] ?? 'Sách', $sp['san_pham_id'] ?? 1)) ?>"
                         alt="<?= e($sp['ten'] ?? 'Sản phẩm') ?>"
                     >
 
@@ -213,7 +216,7 @@ $dsYeuThich = $dsYeuThich ?? [];
                             <!-- NOTE: FRONTEND - Liên kết xem chi tiết sản phẩm.
                                  Hưng cần xác nhận đường dẫn chi tiết sản phẩm. -->
                             <a
-                                href="<?= e(BASE) ?>/san_pham_chi_tiet.php?id=<?= (int) ($sp['san_pham_id'] ?? 0) ?>"
+                                href="<?= e(BASE) ?>/public/san_pham.php?id=<?= (int) ($sp['san_pham_id'] ?? 0) ?>"
                                 class="btn-xem"
                             >
                                 Xem sách
@@ -230,7 +233,7 @@ $dsYeuThich = $dsYeuThich ?? [];
                                 <input
                                     type="hidden"
                                     name="csrf"
-                                    value="<?= e(csrf()) ?>"
+                                    value="<?= e($_SESSION['csrf'] ?? '') ?>"
                                 >
                                 <button
                                     type="submit"

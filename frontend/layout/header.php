@@ -76,6 +76,14 @@ $firstChar = $me ? strtoupper(mb_substr($me['ho_ten'] ?? 'U', 0, 1)) : '';
             <div class="header-actions">
                 <?php if ($me): ?>
 
+                    <?php if ($me['vai_tro'] === 'nhan_vien'): ?>
+                        <a class="btn btn-accent" href="<?= BASE ?>/nhan_vien/index.php" style="padding:8px 14px;font-size:13px;white-space:nowrap">🧑‍💼 Khu nhân viên</a>
+                    <?php endif; ?>
+
+                    <?php if ($me['vai_tro'] === 'admin'): ?>
+                        <a class="btn btn-accent" href="<?= BASE ?>/admin/index.php" style="padding:8px 14px;font-size:13px;white-space:nowrap">⚙️ Khu admin</a>
+                    <?php endif; ?>
+
                     <a class="action-icon" href="<?= BASE ?>/tai_khoan/thong_bao.php" title="Thông báo" aria-label="Thông báo">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
@@ -126,6 +134,11 @@ $firstChar = $me ? strtoupper(mb_substr($me['ho_ten'] ?? 'U', 0, 1)) : '';
                                 <span class="mi-icon">🛒</span> Giỏ hàng
                                 <?php if ($cartCount > 0): ?><span class="mi-badge"><?= $cartCount ?></span><?php endif; ?>
                             </a>
+                            <a class="menu-item" href="<?= BASE ?>/nguoi_mua/yeu_thich.php"><span class="mi-icon">❤️</span> Yêu thích</a>
+                            <a class="menu-item" href="<?= BASE ?>/nguoi_mua/thu_vien.php"><span class="mi-icon">📚</span> Thư viện sách điện tử</a>
+                            <a class="menu-item" href="<?= BASE ?>/nguoi_mua/tra_hang.php"><span class="mi-icon">↩️</span> Trả hàng</a>
+                            <a class="menu-item" href="<?= BASE ?>/nguoi_mua/chat.php"><span class="mi-icon">💬</span> Tin nhắn</a>
+                            <a class="menu-item" href="<?= BASE ?>/tai_khoan/ho_tro.php"><span class="mi-icon">🎧</span> Hỗ trợ</a>
 
                             <?php if ($me['vai_tro'] === 'nguoi_mua'): ?>
                                 <a class="menu-item" href="<?= BASE ?>/nguoi_mua/dang_ky_shop.php">
@@ -142,8 +155,15 @@ $firstChar = $me ? strtoupper(mb_substr($me['ho_ten'] ?? 'U', 0, 1)) : '';
                                 <a class="menu-item" href="<?= BASE ?>/nguoi_ban/don_hang.php">
                                     <span class="mi-icon">📋</span> Đơn bán
                                 </a>
+                                <a class="menu-item" href="<?= BASE ?>/nguoi_ban/bao_cao_thang.php">
+                                    <span class="mi-icon">📈</span> Báo cáo tháng
+                                </a>
                             <?php endif; ?>
 
+                            <?php if ($me['vai_tro'] === 'nhan_vien'): ?>
+                                <div class="menu-divider"></div>
+                                <a class="menu-item" href="<?= BASE ?>/nhan_vien/index.php"><span class="mi-icon">🧑‍💼</span> Khu nhân viên</a>
+                            <?php endif; ?>
                             <?php if ($me['vai_tro'] === 'admin'): ?>
                                 <div class="menu-divider"></div>
                                 <a class="menu-item" href="<?= BASE ?>/admin/index.php">
@@ -272,9 +292,18 @@ $firstChar = $me ? strtoupper(mb_substr($me['ho_ten'] ?? 'U', 0, 1)) : '';
             <a href="<?= BASE ?>/tai_khoan/ho_so.php">👤 Hồ sơ</a>
             <a href="<?= BASE ?>/nguoi_mua/don_hang.php">📦 Đơn hàng</a>
             <a href="<?= BASE ?>/nguoi_mua/gio_hang.php">🛒 Giỏ hàng<?php if ($cartCount > 0): ?> (<?= $cartCount ?>)<?php endif; ?></a>
+            <a href="<?= BASE ?>/nguoi_mua/yeu_thich.php">❤️ Yêu thích</a>
+            <a href="<?= BASE ?>/nguoi_mua/thu_vien.php">📚 Thư viện sách</a>
+            <a href="<?= BASE ?>/nguoi_mua/tra_hang.php">↩️ Trả hàng</a>
+            <a href="<?= BASE ?>/nguoi_mua/chat.php">💬 Tin nhắn</a>
+            <a href="<?= BASE ?>/tai_khoan/ho_tro.php">🎧 Hỗ trợ</a>
             <?php if ($me['vai_tro'] === 'nguoi_ban'): ?>
                 <a href="<?= BASE ?>/nguoi_ban/san_pham.php">📚 SP của tôi</a>
                 <a href="<?= BASE ?>/nguoi_ban/don_hang.php">📋 Đơn bán</a>
+                <a href="<?= BASE ?>/nguoi_ban/bao_cao_thang.php">📈 Báo cáo tháng</a>
+            <?php endif; ?>
+            <?php if ($me['vai_tro'] === 'nhan_vien'): ?>
+                <a href="<?= BASE ?>/nhan_vien/index.php">🧑‍💼 Khu nhân viên</a>
             <?php endif; ?>
             <?php if ($me['vai_tro'] === 'admin'): ?>
                 <a href="<?= BASE ?>/admin/index.php">⚙️ Trang quản trị</a>

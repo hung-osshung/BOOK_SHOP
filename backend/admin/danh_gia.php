@@ -2,7 +2,7 @@
 <?php
 require_once __DIR__ . '/../core/app.php';
 
-$u = yeu_cau_vai_tro(['admin']);
+$u = yeu_cau_vai_tro(['admin', 'nhan_vien']);
 
 $tu_khoa = trim($_GET['tu_khoa'] ?? '');
 $so_sao = (int)($_GET['so_sao'] ?? 0);

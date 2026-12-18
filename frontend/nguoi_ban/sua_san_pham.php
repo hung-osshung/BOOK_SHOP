@@ -30,6 +30,18 @@ require __DIR__ . '/../layout/header.php';
         <p class="loi"><?= e($loi) ?></p>
     <?php endif; ?>
 
+    <?php
+    $nhan_tt = [
+        'cho_duyet' => 'Chờ duyệt', 'dang_ban' => 'Đang bán', 'tu_choi' => 'Bị từ chối',
+        'an' => 'Đã ẩn', 'da_xoa' => 'Đã xóa'
+    ];
+    ?>
+    <p>Trạng thái: <strong><?= e($nhan_tt[$sp['trang_thai']] ?? $sp['trang_thai']) ?></strong></p>
+    <?php if ($sp['trang_thai'] === 'tu_choi' && !empty($sp['ly_do_tu_choi'])): ?>
+        <p class="loi">Lý do bị từ chối: <?= e($sp['ly_do_tu_choi']) ?>. Hãy chỉnh sửa rồi lưu để gửi duyệt lại.</p>
+    <?php endif; ?>
+    <p class="file-cu">Đổi tên, mô tả, ISBN hoặc file/minh chứng bản quyền sẽ đưa sản phẩm về trạng thái chờ duyệt. Đổi giá, tồn kho không cần duyệt lại.</p>
+
     <form method="post" enctype="multipart/form-data">
         <?= csrf() ?>
         <input type="hidden" name="id" value="<?= (int)$id ?>">
@@ -70,6 +82,12 @@ require __DIR__ . '/../layout/header.php';
                 <?php endforeach; ?>
             </select>
 
+            <label>Ảnh bìa (không bắt buộc, JPG/PNG tối đa 2MB)</label>
+            <?php if (!empty($anh_hien_tai)): ?>
+                <p class="file-cu">Ảnh hiện tại: <?= e(basename($anh_hien_tai)) ?></p>
+            <?php endif; ?>
+            <input type="file" name="anh" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+
             <label>Mô tả</label>
             <textarea name="mo_ta" rows="5"><?= e($sp['mo_ta']) ?></textarea>
         </section>
@@ -105,6 +123,16 @@ require __DIR__ . '/../layout/header.php';
                         <input type="number" min="0"
                                name="ton_kho[<?= (int)$pv['id'] ?>]"
                                value="<?= (int)$pv['ton_kho'] ?>">
+
+                        <label>Ngưỡng cảnh báo sắp hết hàng</label>
+                        <input type="number" min="0"
+                               name="nguong[<?= (int)$pv['id'] ?>]"
+                               value="<?= (int)$pv['nguong_canh_bao'] ?>">
+
+                        <label>Cân nặng (gram)</label>
+                        <input type="number" min="1" max="50000" required
+                               name="can_nang[<?= (int)$pv['id'] ?>]"
+                               value="<?= (int)($pv['can_nang_gram'] ?: 300) ?>">
                     <?php else: ?>
                         <p class="file-cu">File hiện tại: <?= e(basename($pv['file_goc'] ?? 'Chưa có')) ?></p>
                         <label>Thay file PDF/EPUB (không bắt buộc)</label>
@@ -148,6 +176,12 @@ require __DIR__ . '/../layout/header.php';
 
                 <label>Tồn kho</label>
                 <input type="number" name="them_ton_kho" min="0" value="0">
+
+                <label>Ngưỡng cảnh báo sắp hết hàng</label>
+                <input type="number" name="them_nguong" min="0" value="5">
+
+                <label>Cân nặng (gram) *</label>
+                <input type="number" name="them_can_nang" min="1" max="50000" value="300">
             </div>
 
             <label>Giá phiên bản mới (đ)</label>

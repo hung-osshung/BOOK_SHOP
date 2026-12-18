@@ -2,59 +2,71 @@
 <?php
 require_once __DIR__ . '/../core/app.php';
 
-$u = yeu_cau_vai_tro(['admin']);
+$u = yeu_cau_vai_tro(['admin', 'nhan_vien']);
 
 // Xử lý thao tác quản lý shop
+// Nhân viên: chỉ DUYỆT / TỪ CHỐI shop đang chờ duyệt.
+// Admin: thêm tạm khóa / mở khóa shop.
+$la_admin = $u['vai_tro'] === 'admin';
+
 if (la_post()) {
     $id = (int)p('id');
     $v = p('v');
-    $ly_do = p('ly_do');
+    $ly_do = trim(p('ly_do'));
 
     $pdo->beginTransaction();
 
     try {
-        if ($v === 'hoat_dong') {
-            // Chỉ duyệt shop chờ duyệt hoặc mở lại shop tạm khóa
-            $ok = q(
-                "UPDATE shop
-                 SET trang_thai = 'hoat_dong', ly_do = NULL
-                 WHERE id = ? AND trang_thai IN ('cho_duyet', 'tam_khoa')",
-                [$id]
-            )->rowCount();
+        $shop = q("SELECT id, ten_shop, chu_shop_id, trang_thai FROM shop WHERE id = ? FOR UPDATE", [$id])->fetch();
+        $hanh_dong = '';
 
-            if ($ok) {
-                q(
-                    "INSERT IGNORE INTO vi_shop (shop_id) VALUES (?)",
-                    [$id]
-                );
+        if (!$shop) {
+            flash_set('error', 'Shop không tồn tại.');
+        } elseif ($v === 'hoat_dong') {
+            $duoc = $shop['trang_thai'] === 'cho_duyet'
+                || ($la_admin && $shop['trang_thai'] === 'tam_khoa');
 
-                q(
-                    "UPDATE nguoi_dung n
-                     JOIN shop s ON s.chu_shop_id = n.id
-                     SET n.vai_tro = 'nguoi_ban'
-                     WHERE s.id = ?",
-                    [$id]
-                );
+            if (!$duoc) {
+                flash_set('error', $shop['trang_thai'] === 'tam_khoa'
+                    ? 'Chỉ admin được mở khóa shop.' : 'Shop đã được xử lý.');
+            } else {
+                $hanh_dong = $shop['trang_thai'] === 'cho_duyet' ? 'duyet_shop' : 'mo_khoa_shop';
+                q("UPDATE shop SET trang_thai = 'hoat_dong', ly_do = NULL WHERE id = ?", [$id]);
+                q("INSERT IGNORE INTO vi_shop (shop_id) VALUES (?)", [$id]);
+                q("UPDATE nguoi_dung SET vai_tro = 'nguoi_ban' WHERE id = ? AND vai_tro = 'nguoi_mua'", [$shop['chu_shop_id']]);
+                tao_thong_bao($shop['chu_shop_id'],
+                    $hanh_dong === 'duyet_shop' ? 'Shop đã được duyệt' : 'Shop đã được mở khóa',
+                    $shop['ten_shop'], '/nguoi_ban/ho_so_shop.php');
             }
         } elseif ($v === 'tu_choi') {
-            q(
-                "UPDATE shop
-                 SET trang_thai = 'tu_choi', ly_do = ?
-                 WHERE id = ? AND trang_thai = 'cho_duyet'",
-                [$ly_do, $id]
-            );
+            if ($shop['trang_thai'] !== 'cho_duyet') {
+                flash_set('error', 'Shop đã được xử lý.');
+            } elseif ($ly_do === '') {
+                flash_set('error', 'Vui lòng nhập lý do từ chối.');
+            } else {
+                $hanh_dong = 'tu_choi_shop';
+                q("UPDATE shop SET trang_thai = 'tu_choi', ly_do = ? WHERE id = ?", [$ly_do, $id]);
+                tao_thong_bao($shop['chu_shop_id'], 'Shop bị từ chối',
+                    $shop['ten_shop'] . ' — Lý do: ' . $ly_do, '/nguoi_mua/dang_ky_shop.php');
+            }
         } elseif ($v === 'tam_khoa') {
-            q(
-                "UPDATE shop
-                 SET trang_thai = 'tam_khoa', ly_do = ?
-                 WHERE id = ? AND trang_thai = 'hoat_dong'",
-                [$ly_do, $id]
-            );
+            if (!$la_admin) {
+                flash_set('error', 'Chỉ admin được tạm khóa shop.');
+            } elseif ($shop['trang_thai'] === 'hoat_dong') {
+                $hanh_dong = 'tam_khoa_shop';
+                q("UPDATE shop SET trang_thai = 'tam_khoa', ly_do = ? WHERE id = ?", [$ly_do, $id]);
+                tao_thong_bao($shop['chu_shop_id'], 'Shop bị tạm khóa',
+                    $shop['ten_shop'] . ($ly_do !== '' ? ' — Lý do: ' . $ly_do : ''), '/nguoi_ban/ho_so_shop.php');
+            }
+        }
+
+        if ($hanh_dong !== '') {
+            ghi_lich_su_xu_ly($u['id'], 'shop', $id, $hanh_dong, $ly_do !== '' ? $ly_do : null);
         }
 
         $pdo->commit();
     } catch (Throwable $e) {
-        $pdo->rollBack();
+        if ($pdo->inTransaction()) $pdo->rollBack();
         throw $e;
     }
 

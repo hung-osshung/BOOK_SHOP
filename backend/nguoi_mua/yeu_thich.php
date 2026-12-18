@@ -70,7 +70,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             [$nguoiDungId, $sanPhamId]
                         );
 
-                        $thongBao = 'Đã thêm sản phẩm vào danh sách yêu thích.';
+                        flash_set('success', 'Đã thêm sản phẩm vào danh sách yêu thích.');
+                        di('/nguoi_mua/yeu_thich.php');
                     }
                 }
 
@@ -85,7 +86,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         [$nguoiDungId, $sanPhamId]
                     );
 
-                    $thongBao = 'Đã xóa sản phẩm khỏi danh sách yêu thích.';
+                    flash_set('success', 'Đã xóa sản phẩm khỏi danh sách yêu thích.');
+                    di('/nguoi_mua/yeu_thich.php');
                 }
 
                 // NOTE: Thông báo nếu frontend gửi thao tác không xác định.
@@ -118,6 +120,7 @@ try {
             sp.id AS san_pham_id,
             sp.ten,
             sp.tac_gia,
+            (SELECT a.duong_dan FROM san_pham_anh a WHERE a.san_pham_id = sp.id ORDER BY a.id ASC LIMIT 1) AS anh,
 
             MIN(pv.gia) AS gia,
 
@@ -136,7 +139,6 @@ try {
             ON pv.san_pham_id = sp.id
            AND pv.hien_thi = 1
 
-        // NOTE: Chỉ lấy sản phẩm yêu thích của người đang đăng nhập.
         WHERE yt.nguoi_dung_id = ?
 
         GROUP BY

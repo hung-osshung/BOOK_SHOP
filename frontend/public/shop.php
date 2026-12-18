@@ -30,4 +30,4 @@ if (!$h) {
 <div class="section-head"><h2>Sản phẩm đang bán</h2></div>
 <?php danh_sach_sp($sp, 'Shop chưa có sản phẩm nào đang bán'); ?>
 
-<?php require __DIR__ . '/../layout/footer.php'; ?>
+<?php require __DIR__ . '/../layout/footer.php'; ?>     

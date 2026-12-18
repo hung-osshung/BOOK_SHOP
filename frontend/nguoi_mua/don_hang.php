@@ -14,15 +14,7 @@ $tongTrang = $tongTrang ?? 1;
 $trang = $trang ?? 1;
 
 // NOTE: Chuyển mã trạng thái thành tiếng Việt.
-$tenTrangThai = [
-    'cho_xac_nhan' => 'Chờ xác nhận',
-    'dang_dong_goi' => 'Đang đóng gói',
-    'dang_giao' => 'Đang giao',
-    'da_giao' => 'Đã giao',
-    'hoan_thanh' => 'Hoàn thành',
-    'da_huy' => 'Đã hủy',
-    'tra_hang' => 'Trả hàng'
-];
+$tenTrangThai = TRANG_THAI_DON;
 
 // NOTE: Chuyển mã phương thức thanh toán thành tiếng Việt.
 $tenPhuongThuc = [
@@ -169,6 +161,13 @@ $tenPhuongThuc = [
 
     <h2 class="orders-title">Đơn hàng của tôi</h2>
 
+    <?php if ($m = flash_get('success')): ?>
+        <div style="padding:12px 15px;border-radius:7px;background:#dcfce7;color:#166534;margin-bottom:14px"><?= e($m) ?></div>
+    <?php endif; ?>
+    <?php if ($m = flash_get('error')): ?>
+        <div style="padding:12px 15px;border-radius:7px;background:#fee2e2;color:#991b1b;margin-bottom:14px"><?= e($m) ?></div>
+    <?php endif; ?>
+
     <!-- NOTE: Form tìm kiếm và lọc đơn hàng. -->
     <form method="get" class="orders-filter">
 
@@ -274,16 +273,36 @@ $tenPhuongThuc = [
                             <!-- NOTE: Mở trang chi tiết theo ID đơn hàng. -->
                             <td>
                                 <?php if ($id > 0): ?>
-                                    <a
-                                        class="btn-order-detail"
-                                        href="<?= e(BASE) ?>/nguoi_mua/chi_tiet_don_hang.php?id=<?= $id ?>"
-                                    >
-                                        Xem chi tiết
-                                    </a>
+                                    <a class="btn-order-detail"
+                                       href="<?= e(BASE) ?>/nguoi_mua/chi_tiet_don_hang.php?id=<?= $id ?>">Xem chi tiết</a>
+
+                                    <?php if ($trangThaiDon === 'da_giao'): ?>
+                                        <form method="post" style="display:inline">
+                                            <?= csrf() ?>
+                                            <input type="hidden" name="id" value="<?= $id ?>">
+                                            <button class="btn-order-detail" name="hanh_dong" value="nhan_hang"
+                                                    style="background:#16a34a;color:#fff;border:0;cursor:pointer"
+                                                    onclick="return confirm('Xác nhận bạn đã nhận được hàng?')">✓ Đã nhận hàng</button>
+                                        </form>
+                                    <?php elseif ($trangThaiDon === 'cho_xac_nhan'): ?>
+                                        <form method="post" style="display:inline">
+                                            <?= csrf() ?>
+                                            <input type="hidden" name="id" value="<?= $id ?>">
+                                            <button class="btn-order-detail" name="hanh_dong" value="huy"
+                                                    style="background:#dc2626;color:#fff;border:0;cursor:pointer"
+                                                    onclick="return confirm('Hủy đơn hàng này?')">Hủy đơn</button>
+                                        </form>
+                                    <?php elseif ($trangThaiDon === 'hoan_thanh' && (int) ($d['chua_danh_gia'] ?? 0) > 0): ?>
+                                        <a class="btn-order-detail" href="<?= e(BASE) ?>/nguoi_mua/danh_gia.php?don=<?= $id ?>">⭐ Đánh giá</a>
+                                    <?php endif; ?>
                                 <?php endif; ?>
                             </td>
                         </tr>
-
+                        <tr>
+                            <td colspan="8" style="padding:0 16px 10px">
+                                <?= don_tracker_html($trangThaiDon) ?>
+                            </td>
+                        </tr>
                     <?php endforeach; ?>
 
                 </tbody>

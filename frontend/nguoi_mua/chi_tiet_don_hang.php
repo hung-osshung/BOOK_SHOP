@@ -6,15 +6,7 @@ require __DIR__ . '/../../backend/nguoi_mua/chi_tiet_don_hang.php';
 require __DIR__ . '/../layout/header.php';
 
 // NOTE: Danh sách tên trạng thái.
-$tenTrangThai = [
-    'cho_xac_nhan' => 'Chờ xác nhận',
-    'dang_dong_goi' => 'Đang đóng gói',
-    'dang_giao' => 'Đang giao',
-    'da_giao' => 'Đã giao',
-    'hoan_thanh' => 'Hoàn thành',
-    'da_huy' => 'Đã hủy',
-    'tra_hang' => 'Trả hàng'
-];
+$tenTrangThai = TRANG_THAI_DON;
 
 $tenPhuongThuc = [
     'cod' => 'Thanh toán khi nhận hàng',
@@ -147,6 +139,10 @@ $tenPhuongThuc = [
 
     <h2 class="detail-title">Chi tiết đơn hàng</h2>
 
+    <?php if ($m = flash_get('error')): ?>
+        <div class="detail-error"><?= e($m) ?></div>
+    <?php endif; ?>
+
     <?php if (!empty($loi)): ?>
 
         <div class="detail-error">
@@ -162,7 +158,31 @@ $tenPhuongThuc = [
         ?>
 
         <div class="detail-card">
-            <h3>Đơn hàng #<?= (int) $donHang['id'] ?></h3>
+            <h3>Đơn hàng #<?= (int) $donHang['id'] ?> — <?= e($donHang['ten_shop'] ?? '') ?></h3>
+
+            <?= don_tracker_html($trangThai) ?>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+                <?php if ($trangThai === 'da_giao'): ?>
+                    <form method="post">
+                        <?= csrf() ?>
+                        <input type="hidden" name="id" value="<?= (int) $donHang['id'] ?>">
+                        <button name="hanh_dong" value="nhan_hang"
+                                style="padding:10px 18px;border:0;border-radius:7px;background:#16a34a;color:#fff;cursor:pointer"
+                                onclick="return confirm('Xác nhận bạn đã nhận được hàng?')">✓ Đã nhận hàng</button>
+                    </form>
+                <?php elseif ($trangThai === 'cho_xac_nhan'): ?>
+                    <form method="post">
+                        <?= csrf() ?>
+                        <input type="hidden" name="id" value="<?= (int) $donHang['id'] ?>">
+                        <button name="hanh_dong" value="huy"
+                                style="padding:10px 18px;border:0;border-radius:7px;background:#dc2626;color:#fff;cursor:pointer"
+                                onclick="return confirm('Hủy đơn hàng này?')">Hủy đơn</button>
+                    </form>
+                <?php endif; ?>
+                <a href="<?= e(BASE) ?>/nguoi_mua/chat.php?shop=<?= (int) $donHang['shop_id'] ?>"
+                   style="padding:10px 18px;border-radius:7px;background:#eff6ff;color:#1d4ed8;text-decoration:none">💬 Nhắn tin cho shop</a>
+            </div>
 
             <div class="detail-info">
                 <p>
@@ -260,6 +280,23 @@ $tenPhuongThuc = [
                         <p>
                             Thành tiền: <strong><?= tien($thanhTien) ?></strong>
                         </p>
+                        <?php if ($trangThai === 'hoan_thanh'): ?>
+                            <p style="display:flex;gap:8px;flex-wrap:wrap">
+                                <?php if (empty($sp['danh_gia_id'])): ?>
+                                    <a href="<?= e(BASE) ?>/nguoi_mua/danh_gia.php?don=<?= (int) $donHang['id'] ?>">⭐ Đánh giá</a>
+                                <?php else: ?>
+                                    <span style="color:#16a34a">✓ Đã đánh giá</span>
+                                <?php endif; ?>
+                                <?php if (!empty($sp['tra_hang_tt'])): ?>
+                                    <span style="color:#b45309">Trả hàng: <?= e($sp['tra_hang_tt']) ?></span>
+                                <?php else: ?>
+                                    <a href="<?= e(BASE) ?>/nguoi_mua/tra_hang.php">↩ Trả hàng</a>
+                                <?php endif; ?>
+                                <?php if (($sp['dinh_dang'] ?? '') === 'dien_tu'): ?>
+                                    <a href="<?= e(BASE) ?>/nguoi_mua/thu_vien.php">📚 Vào thư viện</a>
+                                <?php endif; ?>
+                            </p>
+                        <?php endif; ?>
 
                     </div>
                 </div>
@@ -285,6 +322,19 @@ $tenPhuongThuc = [
 
             </div>
         </div>
+
+        <?php if (!empty($lichSu)): ?>
+        <div class="detail-card">
+            <h3>Lịch sử đơn hàng</h3>
+            <?php foreach ($lichSu as $ls): ?>
+                <p style="margin:6px 0">
+                    <strong><?= e($tenTrangThai[$ls['trang_thai']] ?? $ls['trang_thai']) ?></strong>
+                    <span style="color:#64748b"> — <?= e(date('d/m/Y H:i', strtotime($ls['ngay_tao']))) ?></span>
+                    <?php if (!empty($ls['ghi_chu'])): ?><br><small><?= e($ls['ghi_chu']) ?></small><?php endif; ?>
+                </p>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
 
     <?php endif; ?>
 

@@ -5,7 +5,7 @@
 require_once __DIR__ . '/../../backend/core/app.php';
 
 // NOTE: Kiểm tra quyền truy cập.
-yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban']);
+yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
 
 // NOTE: Nạp dữ liệu trả hàng từ backend.
 // NOTE: Hưng cần tạo file này, kiểm tra quyền sở hữu đơn hàng,
@@ -147,6 +147,9 @@ $thongBao = $thongBao ?? null;
     </p>
 
     <!-- NOTE: FRONTEND - Hiển thị thông báo do backend trả về. -->
+    <?php if ($m = flash_get('success')): ?>
+        <div class="thong-bao thong-bao-thanh-cong"><?= e($m) ?></div>
+    <?php endif; ?>
     <?php if (!empty($loi)): ?>
         <div class="thong-bao thong-bao-loi">
             <?= e($loi) ?>
@@ -202,8 +205,7 @@ $thongBao = $thongBao ?? null;
                     </div>
 
                     <div>
-                        Trạng thái:
-                        <?= e($sp['trang_thai'] ?? 'Chưa xác định') ?>
+                        Trạng thái đơn: Đã nhận hàng
                     </div>
                 </div>
 
@@ -216,11 +218,7 @@ $thongBao = $thongBao ?? null;
                     class="tra-hang-form"
                 >
 
-                    <input
-                        type="hidden"
-                        name="csrf"
-                        value="<?= e(csrf()) ?>"
-                    >
+                    <?= csrf() ?>
 
                     <input
                         type="hidden"
@@ -265,6 +263,24 @@ $thongBao = $thongBao ?? null;
 
         <?php endforeach; ?>
 
+    <?php endif; ?>
+
+    <?php if (!empty($dsYeuCau)): ?>
+        <h3 style="margin-top:30px">Yêu cầu trả hàng đã gửi</h3>
+        <?php
+        $tenTT = ['cho_shop' => 'Chờ shop phản hồi', 'shop_tu_choi' => 'Shop từ chối', 'khieu_nai' => 'Đang khiếu nại',
+                  'chap_nhan' => 'Đã chấp nhận', 'tu_choi' => 'Bị từ chối', 'da_hoan_tien' => 'Đã hoàn tiền'];
+        foreach ($dsYeuCau as $yc): ?>
+            <div class="tra-hang-card">
+                <h3><?= e($yc['ten_san_pham']) ?> <small>· đơn #<?= (int) $yc['don_hang_id'] ?></small></h3>
+                <div class="tra-hang-info">
+                    <div>Trạng thái: <strong><?= e($tenTT[$yc['trang_thai']] ?? $yc['trang_thai']) ?></strong></div>
+                    <div>Hoàn dự kiến: <?= tien($yc['so_tien_hoan']) ?></div>
+                    <div>Lý do: <?= e($yc['ly_do']) ?></div>
+                    <?php if (!empty($yc['phan_hoi_shop'])): ?><div>Shop phản hồi: <?= e($yc['phan_hoi_shop']) ?></div><?php endif; ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
     <?php endif; ?>
 
 </div>

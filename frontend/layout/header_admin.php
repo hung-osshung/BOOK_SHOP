@@ -1,21 +1,48 @@
 ﻿<?php
 $me = nguoi_dung();
-$is_admin = $me && ($me['vai_tro'] ?? '') === 'admin';
-$bs_page = basename($_SERVER['PHP_SELF'] ?? '');
+$la_admin_ = $me && ($me['vai_tro'] ?? '') === 'admin';
+$la_nv_    = $me && ($me['vai_tro'] ?? '') === 'nhan_vien';
+$is_admin  = $la_admin_ || $la_nv_;   // dùng chung layout quản trị cho admin + nhân viên
+// key = "thu_muc/tep.php" (tính từ BASE)
+$bs_page = basename(dirname($_SERVER['PHP_SELF'] ?? '')) . '/' . basename($_SERVER['PHP_SELF'] ?? '');
+// trang con (chi tiết) tô sáng theo nhóm menu của trang cha
+$bs_alias = ['admin/chi_tiet_nguoi_dung.php' => 'admin/nguoi_dung.php'];
+$bs_page_nhom = $bs_alias[$bs_page] ?? $bs_page;
 
-// Nhóm menu admin (đã rút gọn). Mỗi nhóm có thể gồm nhiều tab.
-$admin_groups = [
-    ['Dashboard',              '■', ['index.php' => 'Tổng quan']],
-    ['Người dùng',             '☻', ['nguoi_dung.php' => 'Người dùng']],
-    ['Shop',                   '□', ['shop.php' => 'Duyệt & quản lý Shop']],
-    ['Sản phẩm',               '▦', ['duyet_san_pham.php' => 'Chờ duyệt', 'san_pham.php' => 'Tất cả sản phẩm']],
-    ['Danh mục & Banner',      '☰', ['danh_muc.php' => 'Danh mục', 'banner.php' => 'Banner']],
-    ['Kiểm duyệt',            '⚠', ['bao_cao.php' => 'Báo cáo vi phạm', 'danh_gia.php' => 'Đánh giá bị tố cáo', 'khieu_nai.php' => 'Khiếu nại']],
-    ['Thống kê & cấu hình',   '▤', ['thong_ke.php' => 'Thống kê & phí sàn', 'cau_hinh.php' => 'Cấu hình']],
-];
+// số việc được giao còn mở (hiện huy hiệu đỏ trên menu nhân viên)
+$nv_viec_mo_ = 0;
+if ($la_nv_) {
+    try {
+        gv_dam_bao_bang();
+        $nv_viec_mo_ = (int)q("SELECT COUNT(*) FROM giao_viec WHERE nhan_vien_id = ? AND trang_thai IN ('moi','dang_lam')", [$me['id']])->fetchColumn();
+    } catch (Throwable $e_) { /* chưa chạy migration_giao_viec.sql */ }
+}
+
+if ($la_nv_) {
+    // MENU NHÂN VIÊN: chỉ việc hằng ngày
+    $admin_groups = [
+        ['Tổng quan',         '■', ['nhan_vien/index.php' => 'Việc của tôi']],
+        ['Việc được giao',    '✔', ['nhan_vien/viec_duoc_giao.php' => 'Việc được giao'], $nv_viec_mo_],
+        ['Hỗ trợ người dùng', '☎', ['nhan_vien/ho_tro.php' => 'Yêu cầu hỗ trợ']],
+        ['Duyệt',             '▦', ['admin/duyet_san_pham.php' => 'Duyệt sản phẩm', 'admin/shop.php' => 'Duyệt Shop']],
+        ['Kiểm duyệt',        '⚠', ['admin/bao_cao.php' => 'Báo cáo vi phạm', 'admin/danh_gia.php' => 'Đánh giá']],
+    ];
+} else {
+    // MENU ADMIN
+    $admin_groups = [
+        ['Dashboard',              '■', ['admin/index.php' => 'Tổng quan']],
+        ['Người dùng',             '☻', ['admin/nguoi_dung.php' => 'Người dùng']],
+        ['Nhân viên & Hỗ trợ',     '☎', ['admin/nhan_vien.php' => 'Nhân viên', 'admin/giao_viec.php' => 'Giao việc', 'nhan_vien/ho_tro.php' => 'Hỗ trợ người dùng']],
+        ['Shop',                   '□', ['admin/shop.php' => 'Duyệt & quản lý Shop']],
+        ['Sản phẩm',               '▦', ['admin/duyet_san_pham.php' => 'Chờ duyệt', 'admin/san_pham.php' => 'Tất cả sản phẩm']],
+        ['Danh mục & Banner',      '☰', ['admin/danh_muc.php' => 'Danh mục', 'admin/banner.php' => 'Banner']],
+        ['Kiểm duyệt',            '⚠', ['admin/bao_cao.php' => 'Báo cáo vi phạm', 'admin/danh_gia.php' => 'Đánh giá bị tố cáo', 'admin/khieu_nai.php' => 'Khiếu nại']],
+        ['Thống kê & cấu hình',   '▤', ['admin/thong_ke.php' => 'Thống kê & phí sàn', 'admin/cau_hinh.php' => 'Cấu hình']],
+    ];
+}
 $admin_group_hien_tai = null;
 foreach ($admin_groups as $g_) {
-    if (isset($g_[2][$bs_page])) { $admin_group_hien_tai = $g_; break; }
+    if (isset($g_[2][$bs_page_nhom])) { $admin_group_hien_tai = $g_; break; }
 }
 ?>
 <!doctype html>
@@ -134,6 +161,19 @@ foreach ($admin_groups as $g_) {
             background: #ccfbf1;
             color: #115e59 !important;
             font-weight: 700;
+        }
+
+        .bs-admin-badge {
+            margin-left: auto;
+            min-width: 20px;
+            padding: 2px 7px;
+            border-radius: 20px;
+            background: #dc2626;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.4;
         }
 
         .bs-admin-icon {
@@ -307,6 +347,7 @@ foreach ($admin_groups as $g_) {
             }
         }
     </style>
+    <?php if ($is_admin) require __DIR__ . '/admin_ui.php'; ?>
 </head>
 
 <body class="<?= $is_admin ? 'bs-admin-body' : '' ?>">
@@ -316,9 +357,9 @@ foreach ($admin_groups as $g_) {
 <div class="bs-admin-shell">
 
     <aside class="bs-admin-sidebar">
-        <a class="bs-admin-brand" href="<?= BASE ?>/admin/index.php">
+        <a class="bs-admin-brand" href="<?= BASE ?>/<?= $la_nv_ ? 'nhan_vien' : 'admin' ?>/index.php">
             BOOK SHOP
-            <small>ADMINISTRATION</small>
+            <small><?= $la_nv_ ? 'STAFF' : 'ADMINISTRATION' ?></small>
         </a>
 
         <div class="bs-admin-divider"></div>
@@ -328,9 +369,10 @@ foreach ($admin_groups as $g_) {
                 $first_ = array_key_first($g_[2]);
                 $active_ = $admin_group_hien_tai === $g_; ?>
                 <a class="bs-admin-link <?= $active_ ? 'active' : '' ?>"
-                   href="<?= BASE ?>/admin/<?= $first_ ?>">
+                   href="<?= BASE ?>/<?= $first_ ?>">
                     <span class="bs-admin-icon"><?= $g_[1] ?></span>
                     <?= e($g_[0]) ?>
+                    <?php if (!empty($g_[3])): ?><span class="bs-admin-badge"><?= (int)$g_[3] ?></span><?php endif; ?>
                 </a>
             <?php endforeach; ?>
         </nav>
@@ -339,9 +381,10 @@ foreach ($admin_groups as $g_) {
     <div class="bs-admin-main">
 
         <header class="bs-admin-topbar">
-            <div class="bs-admin-topbar-title">Khu v&#7921;c qu&#7843;n tr&#7883;</div>
+            <div class="bs-admin-topbar-title"><?= $la_nv_ ? 'Khu nh&#226;n vi&#234;n' : 'Khu v&#7921;c qu&#7843;n tr&#7883;' ?></div>
 
             <div class="bs-admin-user">
+                <a class="bs-admin-logout" style="color:#0f766e !important" href="<?= BASE ?>/index.php">&#127968; Trang mua s&#7855;m</a>
                 <span class="bs-admin-user-name">
                     <?= e($me['ho_ten'] ?? 'Qu&#7843;n tr&#7883; vi&#234;n') ?>
                 </span>
@@ -358,7 +401,7 @@ foreach ($admin_groups as $g_) {
 <?php if ($admin_group_hien_tai && count($admin_group_hien_tai[2]) > 1): ?>
 <div class="bs-admin-tabs">
     <?php foreach ($admin_group_hien_tai[2] as $file_ => $nhan_): ?>
-        <a class="<?= $bs_page === $file_ ? 'active' : '' ?>" href="<?= BASE ?>/admin/<?= $file_ ?>"><?= e($nhan_) ?></a>
+        <a class="<?= $bs_page === $file_ ? 'active' : '' ?>" href="<?= BASE ?>/<?= $file_ ?>"><?= e($nhan_) ?></a>
     <?php endforeach; ?>
 </div>
 <?php endif; ?>

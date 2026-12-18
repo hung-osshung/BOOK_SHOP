@@ -151,7 +151,7 @@ require __DIR__ . '/../layout/header.php';
     <div class="shipping-notice">
         <strong>Phương thức thanh toán:</strong> Thanh toán khi nhận hàng (COD).
         <br>
-        <strong>Phí vận chuyển:</strong> 30.000đ cho mỗi Shop.
+        <strong>Phí vận chuyển:</strong> 30.000đ cho mỗi Shop (miễn phí nếu chỉ mua sách điện tử).
     </div>
 
     <!-- NOTE: FRONTEND - form nhập thông tin người nhận.
@@ -168,7 +168,7 @@ require __DIR__ . '/../layout/header.php';
                 id="ten"
                 name="ten"
                 placeholder="Nhập họ tên người nhận"
-                value="<?= e(p('ten')) ?>"
+                value="<?= e(p('ten') !== '' ? p('ten') : ($pre['ten'] ?? '')) ?>"
                 maxlength="150"
                 required
             >
@@ -181,7 +181,7 @@ require __DIR__ . '/../layout/header.php';
                 id="sdt"
                 name="sdt"
                 placeholder="Nhập số điện thoại"
-                value="<?= e(p('sdt')) ?>"
+                value="<?= e(p('sdt') !== '' ? p('sdt') : ($pre['sdt'] ?? '')) ?>"
                 maxlength="20"
                 required
             >
@@ -194,7 +194,7 @@ require __DIR__ . '/../layout/header.php';
                 id="dc"
                 name="dc"
                 placeholder="Số nhà, đường, xã/phường, tỉnh/thành phố"
-                value="<?= e(p('dc')) ?>"
+                value="<?= e(p('dc') !== '' ? p('dc') : ($pre['dc'] ?? '')) ?>"
                 maxlength="500"
                 required
             >

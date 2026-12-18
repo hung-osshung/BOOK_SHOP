@@ -163,7 +163,7 @@ if (la_post()) {
             $pdo->beginTransaction();
 
             $sp = q(
-                "SELECT id, trang_thai
+                "SELECT id, trang_thai, nguoi_duyet_id
                  FROM san_pham
                  WHERE id = ? AND shop_id = ?
                  FOR UPDATE",
@@ -198,6 +198,24 @@ if (la_post()) {
                     if ($sp['trang_thai'] === 'da_xoa') {
                         throw new RuntimeException('Sản phẩm đã được xóa trước đó.');
                     }
+
+                    // Không cho xóa khi còn đơn chưa xử lý xong (tránh bỏ rơi đơn của người mua).
+                    $don_dang_xu_ly = (int)q(
+                        "SELECT COUNT(DISTINCT d.id)
+                         FROM don_hang d
+                         JOIN don_hang_ct ct ON ct.don_hang_id = d.id
+                         JOIN phien_ban pb ON pb.id = ct.phien_ban_id
+                         WHERE pb.san_pham_id = ?
+                           AND d.trang_thai IN ('cho_xac_nhan','dang_dong_goi','dang_giao','da_giao')",
+                        [$id]
+                    )->fetchColumn();
+
+                    if ($don_dang_xu_ly > 0) {
+                        throw new RuntimeException(
+                            'Không thể xóa: còn ' . $don_dang_xu_ly . ' đơn hàng đang xử lý chứa sản phẩm này. '
+                            . 'Hãy xử lý xong đơn hoặc chọn "Ẩn" để ngừng bán.'
+                        );
+                    }
                     $trang_thai_moi = 'da_xoa';
                     $noi_dung = 'Đã chuyển sản phẩm vào mục Đã xóa.';
                     break;
@@ -206,9 +224,15 @@ if (la_post()) {
                     if ($sp['trang_thai'] !== 'da_xoa') {
                         throw new RuntimeException('Chỉ có thể khôi phục sản phẩm đã xóa.');
                     }
-                    // Khôi phục về trạng thái ẩn để người bán chủ động bật bán lại.
-                    $trang_thai_moi = 'an';
-                    $noi_dung = 'Đã khôi phục sản phẩm. Sản phẩm đang ở trạng thái ẩn.';
+                    if (empty($sp['nguoi_duyet_id'])) {
+                        // Chưa từng được admin duyệt -> phải quay lại hàng chờ duyệt, không được tự bán.
+                        $trang_thai_moi = 'cho_duyet';
+                        $noi_dung = 'Đã khôi phục sản phẩm. Sản phẩm đang chờ quản trị viên duyệt.';
+                    } else {
+                        // Đã từng được duyệt -> về trạng thái ẩn để người bán chủ động bật bán lại.
+                        $trang_thai_moi = 'an';
+                        $noi_dung = 'Đã khôi phục sản phẩm. Sản phẩm đang ở trạng thái ẩn.';
+                    }
                     break;
             }
 
@@ -247,6 +271,8 @@ if (la_post()) {
 
         $tinh_trang = p('tinh_trang');
         $so_luong = p('sl');
+        $can_nang = p('can_nang');
+        $nguong = p('nguong');
 
         $file_moi = [];
         $anh_moi = null;
@@ -269,14 +295,51 @@ if (la_post()) {
                 throw new RuntimeException('Danh mục không tồn tại hoặc đang bị ẩn.');
             }
 
+            if ($gia > 100000000) {
+                throw new RuntimeException('Giá bán quá lớn.');
+            }
+
+            if ($nam_xuat_ban !== '' && (!ctype_digit($nam_xuat_ban) || (int)$nam_xuat_ban < 1000 || (int)$nam_xuat_ban > (int)date('Y') + 1)) {
+                throw new RuntimeException('Năm xuất bản không hợp lệ.');
+            }
+
+            if ($isbn !== '') {
+                $isbn_sach = str_replace(['-', ' '], '', $isbn);
+                if (!preg_match('/^(\d{9}[\dXx]|\d{13})$/', $isbn_sach)) {
+                    throw new RuntimeException('ISBN phải gồm 10 hoặc 13 ký tự.');
+                }
+                $isbn = $isbn_sach;
+            }
+
             if ($loai_sp === 'ban_in') {
                 if (!in_array($tinh_trang, ['moi', 'cu'], true)) {
                     throw new RuntimeException('Vui lòng chọn tình trạng sách.');
                 }
 
-                if ($so_luong === '' || !ctype_digit($so_luong) || (int)$so_luong < 0) {
+                if ($so_luong === '' || !ctype_digit($so_luong) || (int)$so_luong > 1000000) {
                     throw new RuntimeException('Số lượng tồn kho không hợp lệ.');
                 }
+
+                if ($can_nang === '' || !ctype_digit($can_nang) || (int)$can_nang <= 0 || (int)$can_nang > 50000) {
+                    throw new RuntimeException('Vui lòng nhập cân nặng (gram) hợp lệ để tính phí vận chuyển.');
+                }
+
+                if ($nguong === '') {
+                    $nguong = '5';
+                }
+                if (!ctype_digit($nguong) || (int)$nguong > 1000000) {
+                    throw new RuntimeException('Ngưỡng cảnh báo tồn kho không hợp lệ.');
+                }
+            }
+
+            // Chống tạo trùng: cùng tên + cùng tình trạng trong shop (chưa xóa).
+            $trung = q(
+                "SELECT id FROM san_pham
+                 WHERE shop_id = ? AND ten = ? AND trang_thai <> 'da_xoa' LIMIT 1",
+                [$shop['id'], $ten]
+            )->fetch();
+            if ($trung) {
+                throw new RuntimeException('Shop đã có sản phẩm cùng tên. Hãy vào mục Sửa để thêm phiên bản mới.');
             }
 
             $pdo->beginTransaction();
@@ -303,17 +366,18 @@ if (la_post()) {
             if ($loai_sp === 'ban_in') {
                 q(
                     "INSERT INTO phien_ban
-                        (san_pham_id, dinh_dang, tinh_trang, gia, ton_kho, hien_thi)
-                     VALUES (?, 'ban_in', ?, ?, ?, 1)",
-                    [$san_pham_id, $tinh_trang, $gia, (int)$so_luong]
+                        (san_pham_id, dinh_dang, tinh_trang, gia, ton_kho,
+                         nguong_canh_bao, can_nang_gram, hien_thi)
+                     VALUES (?, 'ban_in', ?, ?, ?, ?, ?, 1)",
+                    [$san_pham_id, $tinh_trang, $gia, (int)$so_luong, (int)$nguong, (int)$can_nang]
                 );
 
-                $anh_moi = sp_luu_anh($_FILES['anh'] ?? null);
+                $phien_ban_moi = (int)$pdo->lastInsertId();
 
-                if ($anh_moi) {
+                if ((int)$so_luong > 0) {
                     q(
-                        'INSERT INTO san_pham_anh (san_pham_id, duong_dan) VALUES (?, ?)',
-                        [$san_pham_id, $anh_moi]
+                        'INSERT INTO lich_su_ton_kho (phien_ban_id, so_luong_thay_doi, ly_do) VALUES (?, ?, ?)',
+                        [$phien_ban_moi, (int)$so_luong, 'Nhập kho khi tạo sản phẩm']
                     );
                 }
             } else {
@@ -337,6 +401,15 @@ if (la_post()) {
                         (phien_ban_id, file_goc, minh_chung_ban_quyen)
                      VALUES (?, ?, ?)",
                     [$phien_ban_id, $file_goc, $minh_chung]
+                );
+            }
+
+            // Ảnh bìa dùng chung cho cả sách in và tài liệu điện tử.
+            $anh_moi = sp_luu_anh($_FILES['anh'] ?? null);
+            if ($anh_moi) {
+                q(
+                    'INSERT INTO san_pham_anh (san_pham_id, duong_dan) VALUES (?, ?)',
+                    [$san_pham_id, $anh_moi]
                 );
             }
 
@@ -402,8 +475,27 @@ $sql = "
         sp.id,
         sp.ten,
         sp.trang_thai,
+        sp.ly_do_tu_choi,
         sp.ngay_tao,
         dm.ten AS ten_danh_muc,
+
+        (
+            SELECT COALESCE(SUM(ct.so_luong), 0)
+            FROM don_hang_ct ct
+            JOIN don_hang d ON d.id = ct.don_hang_id
+            JOIN phien_ban pv ON pv.id = ct.phien_ban_id
+            WHERE pv.san_pham_id = sp.id
+              AND d.trang_thai = 'hoan_thanh'
+        ) AS da_ban,
+
+        (
+            SELECT COUNT(*)
+            FROM phien_ban pv
+            WHERE pv.san_pham_id = sp.id
+              AND pv.dinh_dang = 'ban_in'
+              AND pv.hien_thi = 1
+              AND pv.ton_kho <= pv.nguong_canh_bao
+        ) AS so_pb_sap_het,
 
         (
             SELECT GROUP_CONCAT(DISTINCT pv.dinh_dang SEPARATOR ', ')

@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../core/app.php';
 
-$u = yeu_cau_vai_tro(['admin']);
+$u = yeu_cau_vai_tro(['admin', 'nhan_vien']);
 
 $loi = '';
 $thong_bao = '';

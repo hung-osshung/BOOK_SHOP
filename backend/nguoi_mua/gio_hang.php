@@ -5,7 +5,7 @@
 
 require_once __DIR__ . '/../core/app.php';
 
-$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban']);
+$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
 
 // NOTE: Khởi tạo tổng tiền và tổng số lượng.
 $tong_tien = 0;

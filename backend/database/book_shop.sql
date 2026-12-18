@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th12 16, 2026 lúc 09:30 AM
+-- Thời gian đã tạo: Th12 18, 2026 lúc 10:06 AM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.2.12
 
@@ -96,6 +96,13 @@ CREATE TABLE `danh_gia` (
   `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Đang đổ dữ liệu cho bảng `danh_gia`
+--
+
+INSERT INTO `danh_gia` (`id`, `don_hang_ct_id`, `nguoi_dung_id`, `san_pham_id`, `so_sao`, `noi_dung`, `hinh_anh`, `phan_hoi_shop`, `hien_thi`, `ngay_tao`) VALUES
+(1, 2, 3, 1, 5, 'cc', NULL, NULL, 1, '2026-12-18 14:30:36');
+
 -- --------------------------------------------------------
 
 --
@@ -134,6 +141,14 @@ CREATE TABLE `dat_hang` (
   `han_thanh_toan` datetime DEFAULT NULL,
   `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `dat_hang`
+--
+
+INSERT INTO `dat_hang` (`id`, `nguoi_mua_id`, `phuong_thuc`, `ma_giam_gia_id`, `tong_thanh_toan`, `trang_thai_tt`, `han_thanh_toan`, `ngay_tao`) VALUES
+(1, 2, 'cod', NULL, 50000, 'da_huy', NULL, '2026-12-18 10:11:00'),
+(2, 3, 'cod', NULL, 75000, 'da_thanh_toan', NULL, '2026-12-18 14:29:22');
 
 -- --------------------------------------------------------
 
@@ -178,6 +193,14 @@ CREATE TABLE `don_hang` (
   `ngay_hoan_thanh` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Đang đổ dữ liệu cho bảng `don_hang`
+--
+
+INSERT INTO `don_hang` (`id`, `dat_hang_id`, `shop_id`, `nguoi_nhan`, `so_dien_thoai`, `dia_chi_giao`, `ma_giam_gia_id`, `tien_hang`, `phi_van_chuyen`, `giam_gia`, `tong_tien`, `phi_san`, `trang_thai`, `ghi_chu`, `ly_do_huy`, `ngay_tao`, `ngay_hoan_thanh`) VALUES
+(1, 1, 1, 'kkk', 'kkk', 'kkk', NULL, 20000, 30000, 0, 50000, 0, 'da_huy', NULL, 'Người mua hủy đơn', '2026-12-18 10:11:00', NULL),
+(2, 2, 1, 'Người mua mẫu', '0900000003', 'ff', NULL, 45000, 30000, 0, 75000, 0, 'hoan_thanh', NULL, NULL, '2026-12-18 14:29:22', '2026-12-18 14:30:32');
+
 -- --------------------------------------------------------
 
 --
@@ -192,6 +215,14 @@ CREATE TABLE `don_hang_ct` (
   `don_gia` decimal(12,0) UNSIGNED NOT NULL,
   `so_luong` int(10) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `don_hang_ct`
+--
+
+INSERT INTO `don_hang_ct` (`id`, `don_hang_id`, `phien_ban_id`, `ten_san_pham`, `don_gia`, `so_luong`) VALUES
+(1, 1, 3, 'Đề cương ôn tập Cơ sở dữ liệu (PDF)', 20000, 1),
+(2, 2, 2, 'Giáo trình Cơ sở dữ liệu', 45000, 1);
 
 -- --------------------------------------------------------
 
@@ -248,6 +279,35 @@ CREATE TABLE `giao_dich_vi` (
 -- --------------------------------------------------------
 
 --
+-- Cấu trúc bảng cho bảng `giao_viec`
+--
+
+CREATE TABLE `giao_viec` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `nhan_vien_id` int(10) UNSIGNED NOT NULL,
+  `nguoi_giao_id` int(10) UNSIGNED NOT NULL,
+  `tieu_de` varchar(200) NOT NULL,
+  `noi_dung` text DEFAULT NULL,
+  `loai` enum('duyet_san_pham','duyet_shop','bao_cao','ho_tro','khac') NOT NULL DEFAULT 'khac',
+  `do_uu_tien` enum('thap','trung_binh','cao') NOT NULL DEFAULT 'trung_binh',
+  `han_xu_ly` datetime DEFAULT NULL,
+  `trang_thai` enum('moi','dang_lam','hoan_thanh','da_huy') NOT NULL DEFAULT 'moi',
+  `ket_qua` text DEFAULT NULL,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp(),
+  `ngay_cap_nhat` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `ngay_hoan_thanh` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `giao_viec`
+--
+
+INSERT INTO `giao_viec` (`id`, `nhan_vien_id`, `nguoi_giao_id`, `tieu_de`, `noi_dung`, `loai`, `do_uu_tien`, `han_xu_ly`, `trang_thai`, `ket_qua`, `ngay_tao`, `ngay_cap_nhat`, `ngay_hoan_thanh`) VALUES
+(1, 4, 1, 'ưed', 'l,', 'bao_cao', 'trung_binh', NULL, 'hoan_thanh', 'lkjhgfds', '2026-12-18 16:00:11', '2026-12-18 16:02:12', '2026-12-18 16:02:12');
+
+-- --------------------------------------------------------
+
+--
 -- Cấu trúc bảng cho bảng `gio_hang`
 --
 
@@ -271,6 +331,62 @@ CREATE TABLE `hoi_thoai` (
   `shop_id` int(10) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Đang đổ dữ liệu cho bảng `hoi_thoai`
+--
+
+INSERT INTO `hoi_thoai` (`id`, `nguoi_mua_id`, `shop_id`) VALUES
+(1, 4, 1);
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `ho_tro`
+--
+
+CREATE TABLE `ho_tro` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `nguoi_dung_id` int(10) UNSIGNED NOT NULL,
+  `tieu_de` varchar(200) NOT NULL,
+  `loai` enum('don_hang','thanh_toan','tai_khoan','shop','khac') NOT NULL DEFAULT 'khac',
+  `don_hang_id` int(10) UNSIGNED DEFAULT NULL,
+  `trang_thai` enum('moi','dang_xu_ly','da_dong') NOT NULL DEFAULT 'moi',
+  `nhan_vien_id` int(10) UNSIGNED DEFAULT NULL,
+  `cho_phan_hoi_tu` enum('nhan_vien','khach') NOT NULL DEFAULT 'nhan_vien',
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp(),
+  `ngay_cap_nhat` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `ngay_dong` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `ho_tro`
+--
+
+INSERT INTO `ho_tro` (`id`, `nguoi_dung_id`, `tieu_de`, `loai`, `don_hang_id`, `trang_thai`, `nhan_vien_id`, `cho_phan_hoi_tu`, `ngay_tao`, `ngay_cap_nhat`, `ngay_dong`) VALUES
+(1, 3, 'l', 'don_hang', NULL, 'dang_xu_ly', 4, 'khach', '2026-12-18 15:40:14', '2026-12-18 15:40:38', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `ho_tro_tin_nhan`
+--
+
+CREATE TABLE `ho_tro_tin_nhan` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `ho_tro_id` int(10) UNSIGNED NOT NULL,
+  `nguoi_gui_id` int(10) UNSIGNED NOT NULL,
+  `noi_dung` text NOT NULL,
+  `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `ho_tro_tin_nhan`
+--
+
+INSERT INTO `ho_tro_tin_nhan` (`id`, `ho_tro_id`, `nguoi_gui_id`, `noi_dung`, `ngay_tao`) VALUES
+(1, 1, 3, 'l', '2026-12-18 15:40:14'),
+(2, 1, 4, 'ko', '2026-12-18 15:40:38');
+
 -- --------------------------------------------------------
 
 --
@@ -284,6 +400,18 @@ CREATE TABLE `lich_su_don_hang` (
   `ghi_chu` varchar(255) DEFAULT NULL,
   `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `lich_su_don_hang`
+--
+
+INSERT INTO `lich_su_don_hang` (`id`, `don_hang_id`, `trang_thai`, `ghi_chu`, `ngay_tao`) VALUES
+(1, 2, 'cho_xac_nhan', 'Người mua đặt hàng', '2026-12-18 14:29:22'),
+(2, 2, 'dang_dong_goi', 'Người bán cập nhật: Đang chuẩn bị hàng', '2026-12-18 14:29:45'),
+(3, 2, 'dang_giao', 'Người bán cập nhật: Đang vận chuyển', '2026-12-18 14:29:48'),
+(4, 2, 'da_giao', 'Người bán cập nhật: Sắp giao tới bạn', '2026-12-18 14:30:01'),
+(5, 2, 'hoan_thanh', 'Người mua xác nhận đã nhận hàng', '2026-12-18 14:30:32'),
+(6, 1, 'da_huy', 'Người mua hủy đơn', '2026-12-18 14:59:48');
 
 -- --------------------------------------------------------
 
@@ -314,6 +442,17 @@ CREATE TABLE `lich_su_xu_ly` (
   `ly_do` varchar(255) DEFAULT NULL,
   `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `lich_su_xu_ly`
+--
+
+INSERT INTO `lich_su_xu_ly` (`id`, `admin_id`, `loai_doi_tuong`, `doi_tuong_id`, `hanh_dong`, `ly_do`, `ngay_tao`) VALUES
+(1, 4, 'ho_tro', 1, 'nhan', NULL, '2026-12-18 15:40:30'),
+(2, 4, 'ho_tro', 1, 'tra_loi', 'ko', '2026-12-18 15:40:38'),
+(3, 1, 'giao_viec', 1, 'giao', 'Nhân viên mẫu: ưed', '2026-12-18 16:00:11'),
+(4, 4, 'giao_viec', 1, 'bat_dau', 'ưed', '2026-12-18 16:02:00'),
+(5, 4, 'giao_viec', 1, 'hoan_thanh', 'ưed', '2026-12-18 16:02:12');
 
 -- --------------------------------------------------------
 
@@ -406,7 +545,7 @@ CREATE TABLE `nguoi_dung` (
   `ngay_sinh` date DEFAULT NULL,
   `gioi_tinh` enum('nam','nu','khac') DEFAULT NULL,
   `anh_dai_dien` varchar(255) DEFAULT NULL,
-  `vai_tro` enum('nguoi_mua','nguoi_ban','admin') NOT NULL DEFAULT 'nguoi_mua' COMMENT 'nguoi_ban vẫn mua hàng được',
+  `vai_tro` enum('nguoi_mua','nguoi_ban','nhan_vien','admin') NOT NULL DEFAULT 'nguoi_mua',
   `trang_thai` enum('hoat_dong','bi_khoa') NOT NULL DEFAULT 'hoat_dong',
   `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -416,9 +555,10 @@ CREATE TABLE `nguoi_dung` (
 --
 
 INSERT INTO `nguoi_dung` (`id`, `ho_ten`, `email`, `so_dien_thoai`, `mat_khau`, `google_id`, `ngay_sinh`, `gioi_tinh`, `anh_dai_dien`, `vai_tro`, `trang_thai`, `ngay_tao`) VALUES
-(1, 'Quản trị viên', 'admin@sansach.vn', '0900000001', '$2y$10$abcdefghijklmnopqrstuuxD0vCwu/f2ahNVJLL35ZYA2xuiRyPH6', NULL, NULL, NULL, NULL, 'admin', 'hoat_dong', '2026-12-16 14:56:43'),
-(2, 'Người bán mẫu', 'shop@sansach.vn', '0900000002', '$2y$10$abcdefghijklmnopqrstuuxD0vCwu/f2ahNVJLL35ZYA2xuiRyPH6', NULL, NULL, NULL, NULL, 'nguoi_ban', 'hoat_dong', '2026-12-16 14:56:43'),
-(3, 'Người mua mẫu', 'mua@sansach.vn', '0900000003', '$2y$10$abcdefghijklmnopqrstuuxD0vCwu/f2ahNVJLL35ZYA2xuiRyPH6', NULL, NULL, NULL, NULL, 'nguoi_mua', 'hoat_dong', '2026-12-16 14:56:43');
+(1, 'Quản trị viên', 'admin@sansach.vn', '0900000001', '$2y$10$W6LVLlBQpjAoZIFks8pbQeuQKHjTzHAkkf9xxh2H0XAVJHZcO.BuC', NULL, NULL, NULL, NULL, 'admin', 'hoat_dong', '2026-12-16 14:56:43'),
+(2, 'Người bán mẫu', 'shop@sansach.vn', '0900000002', '$2y$10$W6LVLlBQpjAoZIFks8pbQeuQKHjTzHAkkf9xxh2H0XAVJHZcO.BuC', NULL, NULL, NULL, NULL, 'nguoi_ban', 'hoat_dong', '2026-12-16 14:56:43'),
+(3, 'Người mua mẫu', 'mua@sansach.vn', '0900000003', '$2y$10$W6LVLlBQpjAoZIFks8pbQeuQKHjTzHAkkf9xxh2H0XAVJHZcO.BuC', NULL, NULL, NULL, NULL, 'nguoi_mua', 'hoat_dong', '2026-12-16 14:56:43'),
+(4, 'Nhân viên mẫu', 'nhanvien@sansach.vn', '0900000004', '$2y$10$W6LVLlBQpjAoZIFks8pbQeuQKHjTzHAkkf9xxh2H0XAVJHZcO.BuC', NULL, NULL, NULL, NULL, 'nhan_vien', 'hoat_dong', '2026-12-18 15:33:22');
 
 -- --------------------------------------------------------
 
@@ -447,7 +587,7 @@ CREATE TABLE `phien_ban` (
 
 INSERT INTO `phien_ban` (`id`, `san_pham_id`, `dinh_dang`, `tinh_trang`, `gia`, `gia_khuyen_mai`, `km_tu`, `km_den`, `ton_kho`, `nguong_canh_bao`, `can_nang_gram`, `hien_thi`) VALUES
 (1, 1, 'ban_in', 'moi', 85000, NULL, NULL, NULL, 50, 5, 400, 1),
-(2, 1, 'ban_in', 'cu', 45000, NULL, NULL, NULL, 5, 5, 400, 1),
+(2, 1, 'ban_in', 'cu', 45000, NULL, NULL, NULL, 4, 5, 400, 1),
 (3, 2, 'dien_tu', 'moi', 20000, NULL, NULL, NULL, NULL, 5, NULL, 1);
 
 -- --------------------------------------------------------
@@ -492,7 +632,7 @@ CREATE TABLE `san_pham` (
 --
 
 INSERT INTO `san_pham` (`id`, `shop_id`, `danh_muc_id`, `mon_hoc_id`, `ten`, `tac_gia`, `nha_xuat_ban`, `nam_xuat_ban`, `isbn`, `mo_ta`, `trang_thai`, `ly_do_tu_choi`, `nguoi_duyet_id`, `diem_tb`, `luot_ban`, `ngay_tao`) VALUES
-(1, 1, 2, 1, 'Giáo trình Cơ sở dữ liệu', 'Nhiều tác giả', NULL, NULL, NULL, NULL, 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-16 14:56:43'),
+(1, 1, 2, 1, 'Giáo trình Cơ sở dữ liệu', 'Nhiều tác giả', NULL, NULL, NULL, NULL, 'dang_ban', NULL, NULL, 5.0, 1, '2026-12-16 14:56:43'),
 (2, 1, 3, 1, 'Đề cương ôn tập Cơ sở dữ liệu (PDF)', 'Nhà sách Sinh Viên', NULL, NULL, NULL, NULL, 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-16 14:56:43');
 
 -- --------------------------------------------------------
@@ -532,7 +672,7 @@ CREATE TABLE `shop` (
 --
 
 INSERT INTO `shop` (`id`, `chu_shop_id`, `ten_shop`, `logo`, `mo_ta`, `dia_chi_lay_hang`, `trang_thai`, `tam_nghi`, `ly_do`, `diem_tb`, `ngay_tao`) VALUES
-(1, 2, 'Nhà sách Sinh Viên', NULL, NULL, 'TP. Hồ Chí Minh', 'hoat_dong', 0, NULL, 0.0, '2026-12-16 14:56:43');
+(1, 2, 'Nhà sách Sinh Viên', NULL, NULL, 'TP. Hồ Chí Minh', 'hoat_dong', 0, NULL, 5.0, '2026-12-16 14:56:43');
 
 -- --------------------------------------------------------
 
@@ -587,7 +727,7 @@ CREATE TABLE `tai_lieu_file` (
 --
 
 INSERT INTO `tai_lieu_file` (`phien_ban_id`, `file_goc`, `file_doc_thu`, `so_trang_doc_thu`, `cho_tai_xuong`, `minh_chung_ban_quyen`) VALUES
-(3, 'tai_lieu/de_cuong.pdf', NULL, 3, 0, 'ban_quyen/cam_ket.pdf');
+(3, 'tai_lieu/de_cuong.pdf', 'tai_lieu/doc_thu_3.pdf', 3, 0, 'ban_quyen/cam_ket.pdf');
 
 -- --------------------------------------------------------
 
@@ -615,6 +755,24 @@ CREATE TABLE `thong_bao` (
   `da_doc` tinyint(1) NOT NULL DEFAULT 0,
   `ngay_tao` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `thong_bao`
+--
+
+INSERT INTO `thong_bao` (`id`, `nguoi_dung_id`, `tieu_de`, `noi_dung`, `lien_ket`, `da_doc`, `ngay_tao`) VALUES
+(1, 2, 'Có đơn hàng mới #2', 'Khách Người mua mẫu vừa đặt đơn, hãy nhận đơn và chuẩn bị hàng.', '/nguoi_ban/don_hang.php', 1, '2026-12-18 14:29:22'),
+(2, 3, 'Đặt hàng thành công #2', 'Đơn hàng đang chờ người bán nhận.', '/nguoi_mua/chi_tiet_don_hang.php?id=2', 0, '2026-12-18 14:29:22'),
+(3, 3, 'Đơn #2: Đang chuẩn bị hàng', 'Người bán đã nhận đơn và đang chuẩn bị hàng cho bạn.', '/nguoi_mua/chi_tiet_don_hang.php?id=2', 0, '2026-12-18 14:29:45'),
+(4, 3, 'Đơn #2: Đang vận chuyển', 'Đơn hàng của bạn đang được vận chuyển.', '/nguoi_mua/chi_tiet_don_hang.php?id=2', 0, '2026-12-18 14:29:48'),
+(5, 3, 'Đơn #2: Sắp giao tới bạn', 'Đơn hàng sắp được giao tới bạn. Nhận hàng xong hãy bấm \"Đã nhận hàng\".', '/nguoi_mua/chi_tiet_don_hang.php?id=2', 1, '2026-12-18 14:30:01'),
+(6, 2, 'Khách đã nhận đơn #2', 'Người mua đã xác nhận nhận hàng. Đơn hàng hoàn thành.', '/nguoi_ban/don_hang.php', 1, '2026-12-18 14:30:32'),
+(7, 2, 'Có đánh giá mới', '5★ cho \"Giáo trình Cơ sở dữ liệu\"', NULL, 1, '2026-12-18 14:30:36'),
+(8, 2, 'Đơn #1 đã bị hủy', 'Người mua đã hủy đơn trước khi bạn nhận.', '/nguoi_ban/don_hang.php', 1, '2026-12-18 14:59:48'),
+(9, 3, 'Yêu cầu hỗ trợ đã được tiếp nhận', '#1 l — nhân viên Nhân viên mẫu đang xử lý.', '/tai_khoan/ho_tro_chi_tiet.php?id=1', 0, '2026-12-18 15:40:30'),
+(10, 3, 'Hỗ trợ đã trả lời bạn', '#1 l', '/tai_khoan/ho_tro_chi_tiet.php?id=1', 0, '2026-12-18 15:40:38'),
+(11, 4, 'Bạn được giao việc mới', 'ưed', '/nhan_vien/viec_duoc_giao.php', 1, '2026-12-18 16:00:11'),
+(12, 1, 'Nhân viên đã hoàn thành việc được giao', 'Nhân viên mẫu — ưed', '/admin/giao_viec.php?nv=4', 0, '2026-12-18 16:02:12');
 
 -- --------------------------------------------------------
 
@@ -844,6 +1002,14 @@ ALTER TABLE `giao_dich_vi`
   ADD KEY `rut_tien_id` (`rut_tien_id`);
 
 --
+-- Chỉ mục cho bảng `giao_viec`
+--
+ALTER TABLE `giao_viec`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_gv_nhan_vien` (`nhan_vien_id`,`trang_thai`),
+  ADD KEY `idx_gv_nguoi_giao` (`nguoi_giao_id`);
+
+--
 -- Chỉ mục cho bảng `gio_hang`
 --
 ALTER TABLE `gio_hang`
@@ -858,6 +1024,24 @@ ALTER TABLE `hoi_thoai`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `nguoi_mua_id` (`nguoi_mua_id`,`shop_id`),
   ADD KEY `shop_id` (`shop_id`);
+
+--
+-- Chỉ mục cho bảng `ho_tro`
+--
+ALTER TABLE `ho_tro`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_ht_hang_doi` (`trang_thai`,`nhan_vien_id`),
+  ADD KEY `idx_ht_nguoi_dung` (`nguoi_dung_id`),
+  ADD KEY `ho_tro_ibfk_2` (`nhan_vien_id`),
+  ADD KEY `ho_tro_ibfk_3` (`don_hang_id`);
+
+--
+-- Chỉ mục cho bảng `ho_tro_tin_nhan`
+--
+ALTER TABLE `ho_tro_tin_nhan`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_httn_ticket` (`ho_tro_id`),
+  ADD KEY `ho_tro_tin_nhan_ibfk_2` (`nguoi_gui_id`);
 
 --
 -- Chỉ mục cho bảng `lich_su_don_hang`
@@ -1078,7 +1262,7 @@ ALTER TABLE `bao_cao`
 -- AUTO_INCREMENT cho bảng `danh_gia`
 --
 ALTER TABLE `danh_gia`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT cho bảng `danh_muc`
@@ -1090,7 +1274,7 @@ ALTER TABLE `danh_muc`
 -- AUTO_INCREMENT cho bảng `dat_hang`
 --
 ALTER TABLE `dat_hang`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT cho bảng `dia_chi`
@@ -1102,13 +1286,13 @@ ALTER TABLE `dia_chi`
 -- AUTO_INCREMENT cho bảng `don_hang`
 --
 ALTER TABLE `don_hang`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT cho bảng `don_hang_ct`
 --
 ALTER TABLE `don_hang_ct`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT cho bảng `don_vi_van_chuyen`
@@ -1129,22 +1313,40 @@ ALTER TABLE `giao_dich_vi`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT cho bảng `giao_viec`
+--
+ALTER TABLE `giao_viec`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT cho bảng `gio_hang`
 --
 ALTER TABLE `gio_hang`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT cho bảng `hoi_thoai`
 --
 ALTER TABLE `hoi_thoai`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT cho bảng `ho_tro`
+--
+ALTER TABLE `ho_tro`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT cho bảng `ho_tro_tin_nhan`
+--
+ALTER TABLE `ho_tro_tin_nhan`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT cho bảng `lich_su_don_hang`
 --
 ALTER TABLE `lich_su_don_hang`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT cho bảng `lich_su_ton_kho`
@@ -1156,7 +1358,7 @@ ALTER TABLE `lich_su_ton_kho`
 -- AUTO_INCREMENT cho bảng `lich_su_xu_ly`
 --
 ALTER TABLE `lich_su_xu_ly`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT cho bảng `ma_giam_gia`
@@ -1186,7 +1388,7 @@ ALTER TABLE `nganh`
 -- AUTO_INCREMENT cho bảng `nguoi_dung`
 --
 ALTER TABLE `nguoi_dung`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT cho bảng `phien_ban`
@@ -1222,7 +1424,7 @@ ALTER TABLE `tai_khoan_ngan_hang`
 -- AUTO_INCREMENT cho bảng `thong_bao`
 --
 ALTER TABLE `thong_bao`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT cho bảng `tin_nhan`
@@ -1322,6 +1524,13 @@ ALTER TABLE `giao_dich_vi`
   ADD CONSTRAINT `giao_dich_vi_ibfk_3` FOREIGN KEY (`rut_tien_id`) REFERENCES `yeu_cau_rut_tien` (`id`);
 
 --
+-- Các ràng buộc cho bảng `giao_viec`
+--
+ALTER TABLE `giao_viec`
+  ADD CONSTRAINT `giao_viec_ibfk_1` FOREIGN KEY (`nhan_vien_id`) REFERENCES `nguoi_dung` (`id`),
+  ADD CONSTRAINT `giao_viec_ibfk_2` FOREIGN KEY (`nguoi_giao_id`) REFERENCES `nguoi_dung` (`id`);
+
+--
 -- Các ràng buộc cho bảng `gio_hang`
 --
 ALTER TABLE `gio_hang`
@@ -1334,6 +1543,21 @@ ALTER TABLE `gio_hang`
 ALTER TABLE `hoi_thoai`
   ADD CONSTRAINT `hoi_thoai_ibfk_1` FOREIGN KEY (`nguoi_mua_id`) REFERENCES `nguoi_dung` (`id`),
   ADD CONSTRAINT `hoi_thoai_ibfk_2` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`);
+
+--
+-- Các ràng buộc cho bảng `ho_tro`
+--
+ALTER TABLE `ho_tro`
+  ADD CONSTRAINT `ho_tro_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`),
+  ADD CONSTRAINT `ho_tro_ibfk_2` FOREIGN KEY (`nhan_vien_id`) REFERENCES `nguoi_dung` (`id`),
+  ADD CONSTRAINT `ho_tro_ibfk_3` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`) ON DELETE SET NULL;
+
+--
+-- Các ràng buộc cho bảng `ho_tro_tin_nhan`
+--
+ALTER TABLE `ho_tro_tin_nhan`
+  ADD CONSTRAINT `ho_tro_tin_nhan_ibfk_1` FOREIGN KEY (`ho_tro_id`) REFERENCES `ho_tro` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `ho_tro_tin_nhan_ibfk_2` FOREIGN KEY (`nguoi_gui_id`) REFERENCES `nguoi_dung` (`id`);
 
 --
 -- Các ràng buộc cho bảng `lich_su_don_hang`

@@ -14,7 +14,7 @@ function yeu_cau_dang_nhap() {
     }
 }
 
-function yeu_cau_vai_tro(array $vai_tro = ['nguoi_mua', 'nguoi_ban', 'admin']) {
+function yeu_cau_vai_tro(array $vai_tro = ['nguoi_mua', 'nguoi_ban', 'nhan_vien', 'admin']) {
     $u = nguoi_dung();
     if (!$u) {
         yeu_cau_dang_nhap();

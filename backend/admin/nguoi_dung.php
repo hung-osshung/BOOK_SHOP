@@ -17,6 +17,10 @@ if (la_post()) {
             "UPDATE nguoi_dung SET trang_thai = ? WHERE id = ?",
             [$trang_thai, $id]
         );
+
+        if ($trang_thai === 'bi_khoa') {
+            ho_tro_tra_ve_hang_doi($id);   // nhân viên bị khóa → trả ticket về hàng chờ
+        }
     }
 
     di('/admin/nguoi_dung.php');
@@ -40,7 +44,7 @@ if ($tu_khoa !== '') {
     $params[] = "%$tu_khoa%";
 }
 
-if (in_array($vai_tro, ['nguoi_mua', 'nguoi_ban', 'admin'], true)) {
+if (in_array($vai_tro, ['nguoi_mua', 'nguoi_ban', 'nhan_vien', 'admin'], true)) {
     $sql .= " AND vai_tro = ?";
     $params[] = $vai_tro;
 }

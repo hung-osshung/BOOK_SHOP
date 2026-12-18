@@ -4,7 +4,7 @@
 require_once __DIR__ . '/../../backend/core/app.php';
 
 // NOTE: Kiểm tra người dùng đã đăng nhập.
-$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'admin']);
+$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien', 'admin']);
 
 // NOTE: Lấy thông báo của tài khoản hiện tại.
 // NOTE: Sử dụng bảng thong_bao đã được header.php sử dụng.
