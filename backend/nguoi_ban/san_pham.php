@@ -1,30 +1,460 @@
+
 <?php
 require_once __DIR__ . '/../core/app.php';
+
 $u = yeu_cau_vai_tro(['nguoi_ban']);
-$h = q("SELECT * FROM shop WHERE chu_shop_id = ? AND trang_thai = 'hoat_dong'", [$u['id']])->fetch();
-if (!$h) exit('Shop chưa được duyệt hoặc đang bị khóa');
+
+$shop = q(
+    "SELECT * FROM shop
+     WHERE chu_shop_id = ? AND trang_thai = 'hoat_dong'",
+    [$u['id']]
+)->fetch();
+
+if (!$shop) {
+    exit('Shop chưa được duyệt hoặc đang bị khóa.');
+}
+
 $loi = '';
-if (la_post()) {
-    $dm = (int)p('dm'); $gia = (int)p('gia'); $sl = (int)p('sl');
-    if (p('ten') === '' || $gia <= 0 || $sl < 0) $loi = 'Dữ liệu không hợp lệ';
-    else {
-        $pdo->beginTransaction();
-        q('INSERT INTO san_pham (shop_id, danh_muc_id, ten, tac_gia, mo_ta) VALUES (?,?,?,?,?)', [$h['id'], $dm, p('ten'), p('tg'), p('mt')]);
-        $id = $pdo->lastInsertId();
-        q('INSERT INTO phien_ban (san_pham_id, gia, ton_kho) VALUES (?,?,?)', [$id, $gia, $sl]);
-        $f = $_FILES['anh'] ?? null;
-        if ($f && $f['error'] === UPLOAD_ERR_OK && $f['size'] <= 2000000) {
-            $info = getimagesize($f['tmp_name']);
-            $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png'][$info['mime'] ?? ''] ?? null;
-            if ($ext) {
-                $ten = bin2hex(random_bytes(8)) . '.' . $ext;
-                if (move_uploaded_file($f['tmp_name'], __DIR__ . '/../../uploads/san_pham/' . $ten))
-                    q('INSERT INTO san_pham_anh (san_pham_id, duong_dan) VALUES (?,?)', [$id, $ten]);
+$thong_bao = flash_get('san_pham_msg');
+
+$root = dirname(__DIR__, 2);
+$thu_muc_tai_lieu = $root . '/storage/tai_lieu/';
+$thu_muc_ban_quyen = $root . '/storage/ban_quyen/';
+$thu_muc_anh = $root . '/uploads/san_pham/';
+
+/**
+ * Lưu file tài liệu hoặc minh chứng bản quyền.
+ * Trả về đường dẫn tương đối được lưu trong database.
+ */
+function sp_luu_file($file, $loai)
+{
+    global $thu_muc_tai_lieu, $thu_muc_ban_quyen;
+
+    if (!$file || !isset($file['error']) || $file['error'] !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('Vui lòng chọn đầy đủ file cần tải lên.');
+    }
+
+    if ($loai === 'tai_lieu') {
+        $thu_muc = $thu_muc_tai_lieu;
+        $gioi_han = 30 * 1024 * 1024;
+        $duoi_cho_phep = ['pdf', 'epub'];
+    } else {
+        $thu_muc = $thu_muc_ban_quyen;
+        $gioi_han = 10 * 1024 * 1024;
+        $duoi_cho_phep = ['pdf', 'jpg', 'jpeg', 'png'];
+    }
+
+    if ($file['size'] <= 0 || $file['size'] > $gioi_han) {
+        throw new RuntimeException('Dung lượng file không hợp lệ.');
+    }
+
+    $duoi = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+
+    if (!in_array($duoi, $duoi_cho_phep, true)) {
+        throw new RuntimeException('Định dạng file không được hỗ trợ.');
+    }
+
+    $mime = '';
+    if (function_exists('finfo_open')) {
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        if ($finfo) {
+            $mime = finfo_file($finfo, $file['tmp_name']) ?: '';
+            finfo_close($finfo);
+        }
+    }
+
+    if ($loai === 'tai_lieu') {
+        if ($duoi === 'pdf' && $mime !== 'application/pdf') {
+            throw new RuntimeException('File PDF không hợp lệ.');
+        }
+
+        if ($duoi === 'epub') {
+            $mo_dau = file_get_contents($file['tmp_name'], false, null, 0, 4);
+            if ($mo_dau !== 'PK' . chr(3) . chr(4)) {
+                throw new RuntimeException('File EPUB không hợp lệ.');
             }
         }
-        $pdo->commit();
+    } else {
+        $mime_hop_le = [
+            'pdf' => ['application/pdf'],
+            'jpg' => ['image/jpeg'],
+            'jpeg' => ['image/jpeg'],
+            'png' => ['image/png']
+        ];
+
+        if (!in_array($mime, $mime_hop_le[$duoi] ?? [], true)) {
+            throw new RuntimeException('File minh chứng không đúng định dạng.');
+        }
+    }
+
+    if (!is_dir($thu_muc) || !is_writable($thu_muc)) {
+        throw new RuntimeException('Thư mục lưu file không tồn tại hoặc không có quyền ghi.');
+    }
+
+    $ten_moi = bin2hex(random_bytes(16)) . '.' . $duoi;
+
+    if (!move_uploaded_file($file['tmp_name'], $thu_muc . $ten_moi)) {
+        throw new RuntimeException('Không thể lưu file tải lên.');
+    }
+
+    return ($loai === 'tai_lieu' ? 'storage/tai_lieu/' : 'storage/ban_quyen/') . $ten_moi;
+}
+
+/**
+ * Lưu ảnh bìa sản phẩm.
+ */
+function sp_luu_anh($file)
+{
+    global $thu_muc_anh;
+
+    if (!$file || $file['error'] === UPLOAD_ERR_NO_FILE) {
+        return null;
+    }
+
+    if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] > 2 * 1024 * 1024) {
+        throw new RuntimeException('Ảnh bìa không hợp lệ hoặc vượt quá 2MB.');
+    }
+
+    $info = getimagesize($file['tmp_name']);
+    $mime = $info['mime'] ?? '';
+
+    $duoi = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png'
+    ][$mime] ?? null;
+
+    if (!$duoi) {
+        throw new RuntimeException('Ảnh bìa chỉ hỗ trợ JPG hoặc PNG.');
+    }
+
+    if (!is_dir($thu_muc_anh) || !is_writable($thu_muc_anh)) {
+        throw new RuntimeException('Thư mục uploads/san_pham chưa tồn tại hoặc không có quyền ghi.');
+    }
+
+    $ten = bin2hex(random_bytes(16)) . '.' . $duoi;
+
+    if (!move_uploaded_file($file['tmp_name'], $thu_muc_anh . $ten)) {
+        throw new RuntimeException('Không thể lưu ảnh bìa.');
+    }
+
+    return $ten;
+}
+
+/* =====================================================
+   XỬ LÝ POST: XÓA / ẨN / HIỂN THỊ / KHÔI PHỤC / THÊM
+===================================================== */
+
+if (la_post()) {
+    $hanh_dong = p('hanh_dong');
+
+    /*
+     * Các thao tác trên sản phẩm đã tồn tại.
+     * Không xóa vật lý để giữ lịch sử đơn hàng.
+     */
+    if (in_array($hanh_dong, ['an', 'hien', 'xoa', 'khoi_phuc'], true)) {
+        $id = (int)p('san_pham_id');
+
+        if ($id <= 0) {
+            flash_set('san_pham_msg', 'Sản phẩm không hợp lệ.');
+            di('/nguoi_ban/san_pham.php');
+        }
+
+        try {
+            $pdo->beginTransaction();
+
+            $sp = q(
+                "SELECT id, trang_thai
+                 FROM san_pham
+                 WHERE id = ? AND shop_id = ?
+                 FOR UPDATE",
+                [$id, $shop['id']]
+            )->fetch();
+
+            if (!$sp) {
+                throw new RuntimeException('Không tìm thấy sản phẩm trong shop của bạn.');
+            }
+
+            $trang_thai_moi = null;
+            $noi_dung = '';
+
+            switch ($hanh_dong) {
+                case 'an':
+                    if ($sp['trang_thai'] !== 'dang_ban') {
+                        throw new RuntimeException('Chỉ có thể ẩn sản phẩm đang bán.');
+                    }
+                    $trang_thai_moi = 'an';
+                    $noi_dung = 'Đã ẩn sản phẩm.';
+                    break;
+
+                case 'hien':
+                    if ($sp['trang_thai'] !== 'an') {
+                        throw new RuntimeException('Sản phẩm không ở trạng thái đã ẩn.');
+                    }
+                    $trang_thai_moi = 'dang_ban';
+                    $noi_dung = 'Đã hiển thị lại sản phẩm.';
+                    break;
+
+                case 'xoa':
+                    if ($sp['trang_thai'] === 'da_xoa') {
+                        throw new RuntimeException('Sản phẩm đã được xóa trước đó.');
+                    }
+                    $trang_thai_moi = 'da_xoa';
+                    $noi_dung = 'Đã chuyển sản phẩm vào mục Đã xóa.';
+                    break;
+
+                case 'khoi_phuc':
+                    if ($sp['trang_thai'] !== 'da_xoa') {
+                        throw new RuntimeException('Chỉ có thể khôi phục sản phẩm đã xóa.');
+                    }
+                    // Khôi phục về trạng thái ẩn để người bán chủ động bật bán lại.
+                    $trang_thai_moi = 'an';
+                    $noi_dung = 'Đã khôi phục sản phẩm. Sản phẩm đang ở trạng thái ẩn.';
+                    break;
+            }
+
+            q(
+                'UPDATE san_pham SET trang_thai = ? WHERE id = ? AND shop_id = ?',
+                [$trang_thai_moi, $id, $shop['id']]
+            );
+
+            $pdo->commit();
+
+            flash_set('san_pham_msg', $noi_dung);
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            flash_set('san_pham_msg', $e->getMessage());
+        }
+
         di('/nguoi_ban/san_pham.php');
     }
+
+    /*
+     * THÊM SẢN PHẨM
+     */
+    if ($hanh_dong === '' || $hanh_dong === 'tao') {
+        $ten = p('ten');
+        $tac_gia = p('tg');
+        $nha_xuat_ban = p('nha_xuat_ban');
+        $nam_xuat_ban = p('nam_xuat_ban');
+        $isbn = p('isbn');
+        $mo_ta = p('mt');
+
+        $dm = (int)p('dm');
+        $gia = (int)p('gia');
+        $loai_sp = p('loai_sp');
+
+        $tinh_trang = p('tinh_trang');
+        $so_luong = p('sl');
+
+        $file_moi = [];
+        $anh_moi = null;
+
+        try {
+            if ($ten === '' || $dm <= 0 || $gia <= 0) {
+                throw new RuntimeException('Vui lòng nhập tên, danh mục và giá hợp lệ.');
+            }
+
+            if (!in_array($loai_sp, ['ban_in', 'dien_tu'], true)) {
+                throw new RuntimeException('Loại sản phẩm không hợp lệ.');
+            }
+
+            $danh_muc = q(
+                'SELECT id FROM danh_muc WHERE id = ? AND hien_thi = 1',
+                [$dm]
+            )->fetch();
+
+            if (!$danh_muc) {
+                throw new RuntimeException('Danh mục không tồn tại hoặc đang bị ẩn.');
+            }
+
+            if ($loai_sp === 'ban_in') {
+                if (!in_array($tinh_trang, ['moi', 'cu'], true)) {
+                    throw new RuntimeException('Vui lòng chọn tình trạng sách.');
+                }
+
+                if ($so_luong === '' || !ctype_digit($so_luong) || (int)$so_luong < 0) {
+                    throw new RuntimeException('Số lượng tồn kho không hợp lệ.');
+                }
+            }
+
+            $pdo->beginTransaction();
+
+            q(
+                "INSERT INTO san_pham
+                    (shop_id, danh_muc_id, ten, tac_gia, nha_xuat_ban,
+                     nam_xuat_ban, isbn, mo_ta)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    $shop['id'],
+                    $dm,
+                    $ten,
+                    $tac_gia ?: null,
+                    $nha_xuat_ban ?: null,
+                    $nam_xuat_ban !== '' ? (int)$nam_xuat_ban : null,
+                    $isbn ?: null,
+                    $mo_ta ?: null
+                ]
+            );
+
+            $san_pham_id = (int)$pdo->lastInsertId();
+
+            if ($loai_sp === 'ban_in') {
+                q(
+                    "INSERT INTO phien_ban
+                        (san_pham_id, dinh_dang, tinh_trang, gia, ton_kho, hien_thi)
+                     VALUES (?, 'ban_in', ?, ?, ?, 1)",
+                    [$san_pham_id, $tinh_trang, $gia, (int)$so_luong]
+                );
+
+                $anh_moi = sp_luu_anh($_FILES['anh'] ?? null);
+
+                if ($anh_moi) {
+                    q(
+                        'INSERT INTO san_pham_anh (san_pham_id, duong_dan) VALUES (?, ?)',
+                        [$san_pham_id, $anh_moi]
+                    );
+                }
+            } else {
+                $file_goc = sp_luu_file($_FILES['file_goc'] ?? null, 'tai_lieu');
+                $file_moi[] = $root . '/' . $file_goc;
+
+                $minh_chung = sp_luu_file($_FILES['minh_chung_ban_quyen'] ?? null, 'ban_quyen');
+                $file_moi[] = $root . '/' . $minh_chung;
+
+                q(
+                    "INSERT INTO phien_ban
+                        (san_pham_id, dinh_dang, tinh_trang, gia, ton_kho, hien_thi)
+                     VALUES (?, 'dien_tu', 'moi', ?, NULL, 1)",
+                    [$san_pham_id, $gia]
+                );
+
+                $phien_ban_id = (int)$pdo->lastInsertId();
+
+                q(
+                    "INSERT INTO tai_lieu_file
+                        (phien_ban_id, file_goc, minh_chung_ban_quyen)
+                     VALUES (?, ?, ?)",
+                    [$phien_ban_id, $file_goc, $minh_chung]
+                );
+            }
+
+            $pdo->commit();
+
+            flash_set('san_pham_msg', 'Đã thêm sản phẩm. Sản phẩm đang chờ duyệt.');
+            di('/nguoi_ban/san_pham.php');
+
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+
+            foreach ($file_moi as $path) {
+                if (is_file($path)) {
+                    @unlink($path);
+                }
+            }
+
+            if ($anh_moi && is_file($thu_muc_anh . $anh_moi)) {
+                @unlink($thu_muc_anh . $anh_moi);
+            }
+
+            $loi = $e->getMessage();
+        }
+    }
 }
-$dms = q('SELECT * FROM danh_muc WHERE hien_thi = 1')->fetchAll();
-$ds = q('SELECT ten, trang_thai FROM san_pham WHERE shop_id = ? ORDER BY id DESC', [$h['id']])->fetchAll();
+
+/* =====================================================
+   DANH MỤC
+===================================================== */
+
+$dms = q(
+    'SELECT id, ten FROM danh_muc WHERE hien_thi = 1 ORDER BY ten ASC'
+)->fetchAll();
+
+/* =====================================================
+   TÌM KIẾM VÀ LỌC SẢN PHẨM
+===================================================== */
+
+$tu_khoa = g('tu_khoa');
+$trang_thai = g('trang_thai');
+$loai = g('loai');
+
+$cac_trang_thai = [
+    'cho_duyet',
+    'dang_ban',
+    'tu_choi',
+    'an',
+    'da_xoa'
+];
+
+if (!in_array($trang_thai, $cac_trang_thai, true)) {
+    $trang_thai = '';
+}
+
+if (!in_array($loai, ['ban_in', 'dien_tu'], true)) {
+    $loai = '';
+}
+
+$sql = "
+    SELECT
+        sp.id,
+        sp.ten,
+        sp.trang_thai,
+        sp.ngay_tao,
+        dm.ten AS ten_danh_muc,
+
+        (
+            SELECT GROUP_CONCAT(DISTINCT pv.dinh_dang SEPARATOR ', ')
+            FROM phien_ban pv
+            WHERE pv.san_pham_id = sp.id
+        ) AS cac_loai,
+
+        (
+            SELECT MIN(pv.gia)
+            FROM phien_ban pv
+            WHERE pv.san_pham_id = sp.id
+              AND pv.hien_thi = 1
+        ) AS gia_thap_nhat,
+
+        (
+            SELECT COALESCE(SUM(pv.ton_kho), 0)
+            FROM phien_ban pv
+            WHERE pv.san_pham_id = sp.id
+              AND pv.dinh_dang = 'ban_in'
+              AND pv.hien_thi = 1
+        ) AS ton_kho
+
+    FROM san_pham sp
+    LEFT JOIN danh_muc dm ON dm.id = sp.danh_muc_id
+    WHERE sp.shop_id = ?
+";
+
+$params = [$shop['id']];
+
+if ($tu_khoa !== '') {
+    $sql .= ' AND sp.ten LIKE ?';
+    $params[] = '%' . $tu_khoa . '%';
+}
+
+if ($trang_thai !== '') {
+    $sql .= ' AND sp.trang_thai = ?';
+    $params[] = $trang_thai;
+}
+
+if ($loai !== '') {
+    $sql .= "
+        AND EXISTS (
+            SELECT 1
+            FROM phien_ban pv
+            WHERE pv.san_pham_id = sp.id
+              AND pv.dinh_dang = ?
+        )
+    ";
+    $params[] = $loai;
+}
+
+$sql .= ' ORDER BY sp.id DESC';
+
+$ds = q($sql, $params)->fetchAll();
