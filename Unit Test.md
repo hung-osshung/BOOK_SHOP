@@ -3,11 +3,9 @@
 
 **Học phần:** Xây dựng mô-đun thương mại điện tử  
 **Lớp:** 24CNTT2 – Thứ 5, tiết 10–11–12  
-**Nhóm:** G  
+**Thành viên:** Huỳnh Thị Giao Giao, Nguyễn Khánh Hưng, Nguyễn Nhật Ánh Hồng, Nguyễn Hoàng Phương 
 **Tên sản phẩm:** BOOK SHOP – Website thương mại điện tử sách  
 **Phiên bản:** 1.0 – Final Course Project  
-**Ngày kiểm thử:** ........................................  
-**Người thực hiện:** ........................................
 
 ---
 
@@ -383,25 +381,7 @@ Kết quả cho thấy các trường hợp kiểm thử đã thực thi đều 
 
 Nhóm cần tiếp tục thực hiện kiểm thử tích hợp trong môi trường đầy đủ trước khi đưa ra kết luận nghiệm thu toàn bộ hệ thống.
 
-## 7. ĐÁNH GIÁ CHUNG
-
-### 7.1. Những nội dung đã được kiểm tra
-
-- Bộ kiểm thử có điểm chạy tập trung tại `tests/run_tests.php`.
-- Có các nhóm kiểm thử cần môi trường PHP, SQLite, MySQL và Apache.
-- Đã ghi nhận các điều kiện extension ảnh hưởng đến quá trình kiểm thử.
-- Đã xác định các lỗi môi trường cần xử lý trước khi chạy kiểm thử đầy đủ.
-
-### 7.2. Những nội dung cần tiếp tục xác nhận
-
-- Chạy lại toàn bộ bộ test trên môi trường XAMPP của nhóm.
-- Kiểm tra các test FAIL sau khi bật đầy đủ extension.
-- Tạo database kiểm thử riêng nếu cần chạy Integration Test.
-- Xác nhận các HTTP Integration Test thực sự được thực thi.
-- Lưu lại log kiểm thử cuối cùng.
-- Đối chiếu kết quả kiểm thử với phiên bản source bàn giao.
-
-### 7.3. Kết luận
+### 7. KẾT LUẬN
 
 Kiểm thử là bước quan trọng nhằm đánh giá tính đúng đắn và độ ổn định của hệ thống BOOK SHOP trước khi bàn giao.
 
