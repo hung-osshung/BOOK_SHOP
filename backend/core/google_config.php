@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 $localConfig = __DIR__ . '/google_config.local.php';
 
