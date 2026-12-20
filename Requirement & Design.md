@@ -1,167 +1,400 @@
-# BÁO CÁO DỰ ÁN CUỐI KỲ
-# BOOK SHOP
-## REQUIREMENT & DESIGN
+# REQUIREMENT & DESIGN
+# BOOK SHOP – WEBSITE THƯƠNG MẠI ĐIỆN TỬ SÁCH
 
-**Học phần:** Xây dựng mô-đun thương mại điện tử
-**Lớp:** 24CNTT2 - T5 (tiết 10-11-12)
-**Nhóm thực hiện:** 
-Huỳnh Thị Giao Giao - Nguyễn Khánh Hưng - Nguyễn Hoàng Phương  - Nguyễn Nhật Ánh Hồng
-
-
-# THÔNG TIN TÀI LIỆU
-| Thuộc tính | Giá trị |
-|:---|:---|
-| Tên hệ thống | BOOK SHOP – Website thương mại điện tử sách |
-| Phiên bản tài liệu | 1.0 – Bản bàn giao cuối kỳ |
-| Mã nguồn | [GitHub – BOOK_SHOP](https://github.com/hung-osshung/BOOK_SHOP) |
-| Công nghệ chính | PHP, MySQL, HTML, CSS, JavaScript, PDO, XAMPP |
-| Cơ sở dữ liệu | `book_shop` |
+**Học phần:** Xây dựng mô-đun thương mại điện tử  
+**Lớp:** 24CNTT2 – Thứ 5, tiết 10–11–12  
+**Nhóm:** G  
+**Thành viên:** Huỳnh Thị Giao Giao, Nguyễn Khánh Hưng, Nguyễn Nhật Ánh Hồng, Nguyễn Hoàng Phương  
+**Phiên bản tài liệu:** 1.0 – Final Course Project  
+**Năm thực hiện:** 2026
 
 ---
 
-# 1. GIỚI THIỆU
+## 1. GIỚI THIỆU DỰ ÁN
 
-BOOK SHOP là hệ thống thương mại điện tử hỗ trợ hoạt động mua bán sách trực tuyến. Hệ thống cung cấp các chức năng dành cho khách truy cập, người mua, người bán, nhân viên và quản trị viên.
+### 1.1. Tổng quan
 
-Người dùng có thể tìm kiếm và xem sách; người mua quản lý giỏ hàng, đơn hàng và thư viện nội dung số; người bán quản lý cửa hàng, sản phẩm, tồn kho và đơn hàng; nhân viên tiếp nhận công việc và hỗ trợ; quản trị viên quản lý và giám sát hoạt động toàn hệ thống.
+BOOK SHOP là hệ thống website thương mại điện tử được xây dựng nhằm hỗ trợ hoạt động mua bán sách trực tuyến. Hệ thống cho phép người dùng tìm kiếm, xem thông tin và mua sách; đồng thời hỗ trợ người bán quản lý cửa hàng, sản phẩm, tồn kho và đơn hàng.
 
-## 1.1. Mục tiêu
+Bên cạnh các chức năng mua bán, hệ thống còn cung cấp khu vực quản trị dành cho nhân viên và quản trị viên nhằm hỗ trợ quản lý tài khoản, kiểm duyệt sản phẩm, xử lý yêu cầu hỗ trợ và theo dõi hoạt động kinh doanh.
 
-- Tin học hóa quy trình giới thiệu, tìm kiếm và kinh doanh sách trực tuyến.
-- Hỗ trợ nhiều vai trò với các khu vực chức năng tương ứng.
-- Quản lý tập trung sản phẩm, phiên bản sách, đơn hàng, thanh toán, đánh giá và hỗ trợ.
-- Cung cấp công cụ quản trị để kiểm duyệt nội dung và theo dõi hoạt động.
-- Đảm bảo dữ liệu được lưu trữ tập trung trong MySQL và thao tác thông qua PDO.
+Hệ thống được phát triển bằng PHP, MySQL, HTML, CSS và JavaScript, sử dụng PDO để kết nối và thao tác với cơ sở dữ liệu.
 
-## 1.2. Phạm vi
+### 1.2. Mục tiêu
 
-Tài liệu mô tả các chức năng được thể hiện trong mã nguồn hiện có của dự án.
+- Xây dựng website thương mại điện tử chuyên về sách.
+- Hỗ trợ quy trình mua và bán sách trực tuyến.
+- Quản lý tập trung tài khoản, sản phẩm, đơn hàng và dữ liệu liên quan.
+- Phân chia chức năng theo từng vai trò người dùng.
+- Hỗ trợ quản trị viên kiểm soát hoạt động của hệ thống.
+- Xây dựng cấu trúc mã nguồn dễ quản lý, kiểm thử và bảo trì.
 
-Các quy trình thanh toán trực tuyến, gửi email, OAuth Google hoặc tích hợp bên thứ ba phụ thuộc cấu hình môi trường và thông tin xác thực hợp lệ. Không mặc định rằng các dịch vụ bên ngoài đã được cấu hình trên mọi máy triển khai.
+### 1.3. Phạm vi hệ thống
 
-# 2. CÁC TÁC NHÂN
+Hệ thống bao gồm các nhóm chức năng:
 
-| Tác nhân | Mô tả | Nhóm chức năng chính |
-|:---|:---|:---|
-| Khách truy cập | Người dùng chưa đăng nhập | Xem trang chủ, tìm kiếm, xem thông tin sách/cửa hàng, đăng ký và đăng nhập. |
-| Người mua | Tài khoản có vai trò `nguoi_mua` | Giỏ hàng, yêu thích, đặt hàng, theo dõi/hủy đơn theo điều kiện, đánh giá, trả hàng, thư viện và hỗ trợ. |
-| Người bán | Tài khoản có vai trò `nguoi_ban` | Quản lý shop, sản phẩm, phiên bản, tồn kho, khuyến mãi, đơn hàng, vận chuyển, tài chính và báo cáo. |
-| Nhân viên | Tài khoản có vai trò `nhan_vien` | Xem/nhận công việc được giao, xử lý yêu cầu hỗ trợ và các tác vụ được phân công. |
-| Quản trị viên | Tài khoản có vai trò `admin` | Quản lý người dùng, nhân viên, shop, sản phẩm, danh mục, banner, cấu hình, tài chính, khiếu nại và thống kê. |
+- Chức năng dành cho khách truy cập.
+- Chức năng dành cho người mua.
+- Chức năng dành cho người bán.
+- Chức năng dành cho nhân viên.
+- Chức năng dành cho quản trị viên.
 
-# 3. YÊU CẦU CHỨC NĂNG
+Các dịch vụ bên ngoài như Google OAuth và email phụ thuộc vào cấu hình tương ứng. Việc mã nguồn có xử lý tích hợp không đồng nghĩa dịch vụ đã được cấu hình và kiểm thử thành công trên mọi môi trường.
 
-## 3.1. Chức năng công khai và tài khoản
+## 2. ĐỐI TƯỢNG SỬ DỤNG
 
-- Hiển thị trang chủ và danh sách sách/cửa hàng.
-- Tìm kiếm, lọc và xem chi tiết sản phẩm.
-- Đăng ký, đăng nhập, đăng xuất và khôi phục mật khẩu.
-- Hỗ trợ đăng nhập Google khi đã cấu hình đầy đủ OAuth Client ID, Client Secret, Redirect URI và các thư viện cần thiết.
-- Quản lý hồ sơ và thông tin tài khoản.
+| Đối tượng | Mô tả |
+|---|---|
+| Khách truy cập | Người chưa đăng nhập, có thể xem và tìm kiếm sách, đăng ký và đăng nhập. |
+| Người mua | Người dùng có vai trò `nguoi_mua`, thực hiện các hoạt động mua sắm và quản lý đơn hàng. |
+| Người bán | Người dùng có vai trò `nguoi_ban`, quản lý cửa hàng, sản phẩm và hoạt động kinh doanh. |
+| Nhân viên | Người dùng có vai trò `nhan_vien`, xử lý công việc được giao và yêu cầu hỗ trợ. |
+| Quản trị viên | Người dùng có vai trò `admin`, quản lý và giám sát toàn bộ hệ thống theo quyền được cấp. |
 
-## 3.2. Chức năng người mua
+## 3. YÊU CẦU CHỨC NĂNG
 
-- Thêm, cập nhật số lượng và xóa sản phẩm khỏi giỏ hàng.
+### 3.1. Chức năng khách truy cập
+
+- Xem trang chủ.
+- Xem danh sách sản phẩm.
+- Tìm kiếm và lọc sách.
+- Xem thông tin chi tiết sản phẩm.
+- Xem thông tin cửa hàng.
+- Đăng ký tài khoản.
+- Đăng nhập và đăng xuất.
+
+### 3.2. Chức năng người mua
+
+- Quản lý thông tin cá nhân.
+- Thêm, cập nhật và xóa sản phẩm trong giỏ hàng.
 - Quản lý danh sách yêu thích.
-- Thực hiện quy trình đặt hàng và lựa chọn phương thức thanh toán theo cấu hình hệ thống.
-- Xem đơn hàng, theo dõi trạng thái và hủy đơn khi thỏa điều kiện nghiệp vụ.
-- Xác nhận đã nhận hàng, đánh giá sản phẩm và gửi yêu cầu trả hàng.
+- Đặt hàng và lựa chọn phương thức thanh toán được hệ thống hỗ trợ.
+- Xem danh sách đơn hàng.
+- Theo dõi trạng thái đơn hàng.
+- Hủy đơn hàng khi đáp ứng điều kiện nghiệp vụ.
+- Xác nhận nhận hàng.
+- Đánh giá sản phẩm.
+- Gửi yêu cầu trả hàng.
 - Truy cập thư viện đối với sản phẩm điện tử đủ điều kiện.
-- Xem thông báo và sử dụng chức năng hỗ trợ.
+- Xem thông báo.
+- Gửi và theo dõi yêu cầu hỗ trợ.
 
-## 3.3. Chức năng người bán
+### 3.3. Chức năng người bán
 
-- Quản lý thông tin cửa hàng và hồ sơ shop.
-- Thêm/sửa sản phẩm, quản lý phiên bản bản in/điện tử và thông tin hiển thị.
-- Quản lý tồn kho, ngưỡng cảnh báo và tình trạng kinh doanh.
+- Quản lý thông tin cửa hàng.
+- Thêm, sửa và quản lý sản phẩm.
+- Quản lý các phiên bản sản phẩm.
+- Quản lý số lượng tồn kho.
 - Quản lý mã giảm giá và chương trình khuyến mãi.
-- Tiếp nhận và cập nhật trạng thái đơn hàng; theo dõi vận chuyển.
-- Xem báo cáo, thống kê, doanh thu và thông tin tài chính.
+- Xem và xử lý đơn hàng.
+- Cập nhật trạng thái xử lý và vận chuyển.
+- Theo dõi doanh thu.
+- Xem thống kê và báo cáo kinh doanh.
+- Quản lý các thông tin tài chính theo chức năng được triển khai.
 
-## 3.4. Chức năng nhân viên
+### 3.4. Chức năng nhân viên
 
-- Xem danh sách công việc được giao và cập nhật tiến độ/kết quả.
-- Tiếp nhận, trao đổi và xử lý yêu cầu hỗ trợ theo quyền được cấp.
-- Thực hiện các nghiệp vụ được quản trị viên phân công.
+- Xem danh sách công việc được giao.
+- Tiếp nhận và cập nhật tiến độ công việc.
+- Xử lý yêu cầu hỗ trợ.
+- Theo dõi trạng thái các yêu cầu được phân công.
+- Thực hiện các nghiệp vụ được quản trị viên cấp quyền.
 
-## 3.5. Chức năng quản trị
+### 3.5. Chức năng quản trị viên
 
-- Quản lý tài khoản người dùng và nhân viên.
-- Kiểm duyệt sản phẩm và quản lý trạng thái cửa hàng.
-- Quản lý danh mục, banner và cấu hình hệ thống.
-- Quản lý đánh giá, khiếu nại, báo cáo và tài chính.
-- Phân công công việc cho nhân viên và theo dõi thống kê.
+- Quản lý tài khoản người dùng.
+- Quản lý nhân viên.
+- Quản lý cửa hàng.
+- Kiểm duyệt sản phẩm.
+- Quản lý danh mục.
+- Quản lý banner.
+- Quản lý cấu hình hệ thống.
+- Theo dõi và quản lý hoạt động tài chính.
+- Quản lý khiếu nại.
+- Phân công công việc cho nhân viên.
+- Theo dõi thống kê và báo cáo toàn hệ thống.
 
-# 4. YÊU CẦU PHI CHỨC NĂNG
+## 4. YÊU CẦU PHI CHỨC NĂNG
 
-| Nhóm | Yêu cầu |
-|:---|:---|
-| Bảo mật | Mật khẩu lưu dạng hash; truy vấn tham số hóa PDO; kiểm tra phiên đăng nhập và vai trò ở các khu vực cần bảo vệ; không công khai khóa bí mật OAuth. |
-| Toàn vẹn dữ liệu | Các thao tác liên quan đơn hàng, tồn kho và tài chính cần duy trì tính nhất quán; sử dụng transaction ở các luồng phù hợp. |
-| Tương thích | Chạy trên môi trường PHP 8.x, MySQL/MariaDB và Apache thông qua XAMPP; giao diện sử dụng trình duyệt hiện đại. |
-| Khả năng sử dụng | Giao diện tiếng Việt, điều hướng theo vai trò, hiển thị trạng thái và thông báo phù hợp. |
-| Bảo trì | Mã nguồn phân chia frontend, backend, core, database và tests; cấu hình môi trường tách khỏi thông tin bí mật. |
+| Nhóm yêu cầu | Nội dung | Tiêu chí kiểm chứng |
+|---|---|---|
+| Bảo mật | Kiểm soát truy cập theo vai trò. | Người không có quyền không thể truy cập trực tiếp URL hoặc chức năng quản trị. |
+| Bảo mật | Bảo vệ mật khẩu người dùng. | Mật khẩu trong cơ sở dữ liệu phải được lưu dưới dạng hash, không lưu văn bản thuần. |
+| Bảo mật | Truy vấn dữ liệu an toàn. | Các truy vấn có dữ liệu đầu vào phải sử dụng PDO prepared statements hoặc cơ chế tham số hóa tương đương. |
+| Bảo mật | Bảo vệ thông tin cấu hình. | Không công khai mật khẩu, API key, Client Secret và thông tin xác thực trong repository. |
+| Toàn vẹn dữ liệu | Đảm bảo tính nhất quán của đơn hàng và tồn kho. | Khi đặt hoặc hủy đơn, dữ liệu đơn hàng và số lượng tồn kho phải được cập nhật nhất quán. |
+| Toàn vẹn dữ liệu | Đảm bảo tính nguyên tử của thao tác dữ liệu. | Các nhóm thao tác cần tính nguyên tử phải sử dụng transaction và rollback khi phát sinh lỗi. |
+| Kiểm tra dữ liệu | Kiểm tra dữ liệu đầu vào. | Dữ liệu phải được kiểm tra hợp lệ trước khi ghi vào database. |
+| Hiển thị dữ liệu | Bảo vệ nội dung hiển thị. | Dữ liệu người dùng nhập phải được escape phù hợp trước khi hiển thị trên giao diện. |
+| Tương thích | Hỗ trợ môi trường PHP và MySQL phù hợp. | Website có thể chạy trong môi trường đáp ứng phiên bản PHP, MySQL và extension cần thiết. |
+| Khả năng sử dụng | Giao diện dễ sử dụng. | Các chức năng được phân chia theo vai trò, có điều hướng và thông báo trạng thái rõ ràng. |
+| Bảo trì | Tổ chức mã nguồn. | Mã nguồn được phân chia thành các khu vực frontend, backend, core, database và tests. |
 
-# 5. THIẾT KẾ TỔNG THỂ
+## 5. THIẾT KẾ HỆ THỐNG
 
-## 5.1. Kiến trúc hệ thống
+### 5.1. Kiến trúc tổng thể
 
-Hệ thống triển khai theo mô hình ứng dụng web PHP dạng phân lớp đơn giản.
+Hệ thống được tổ chức theo mô hình ứng dụng web PHP có phân chia trách nhiệm giữa giao diện, xử lý nghiệp vụ và các thành phần dùng chung.
 
-Người dùng thao tác qua các trang giao diện trong `frontend`; các trang gọi hoặc require xử lý nghiệp vụ tương ứng trong `backend`; lớp `core` cung cấp kết nối cơ sở dữ liệu, hàm dùng chung, xác thực và kiểm soát vai trò. Dữ liệu được lưu trữ trong MySQL.
+Quy trình xử lý tổng quát:
+
+1. Người dùng thao tác trên trình duyệt.
+2. Các trang trong thư mục `frontend/` tiếp nhận thao tác và hiển thị giao diện.
+3. Frontend gọi hoặc nạp các xử lý PHP tương ứng thông qua cơ chế xử lý phía máy chủ.
+4. Các thành phần trong `backend/` thực hiện nghiệp vụ, xác thực và kiểm tra quyền.
+5. Các thành phần dùng chung trong `backend/core/` cung cấp kết nối PDO, Auth, Session và các hàm tiện ích.
+6. Dữ liệu được truy vấn hoặc cập nhật trong cơ sở dữ liệu MySQL `book_shop`.
+7. Kết quả được trả về giao diện để hiển thị cho người dùng.
+
+**Sơ đồ kiến trúc hệ thống:**
+
+```mermaid
+flowchart TD
+    A[Người dùng] --> B[Trình duyệt]
+    B --> C[Frontend<br/>HTML, CSS, JavaScript, PHP]
+    C --> D[Backend<br/>Xử lý nghiệp vụ và phân quyền]
+    D --> E[Core<br/>PDO, Auth, Session, Functions]
+    E --> F[(MySQL Database<br/>book_shop)]
+    F --> E
+    E --> D
+    D --> C
+    C --> B
+```
+
+### 5.2. Mô tả các thành phần
 
 | Thành phần | Vai trò |
-|:---|:---|
-| `frontend/` | Các trang giao diện theo khu vực: admin, người mua, người bán, nhân viên, tài khoản, xác thực và trang công khai. |
-| `backend/` | Xử lý nghiệp vụ, truy vấn dữ liệu và thao tác theo từng vai trò. |
-| `backend/core/` | Khởi tạo ứng dụng, kết nối PDO, hàm dùng chung, xác thực, hỗ trợ và giao việc. |
-| `backend/database/book_shop.sql` | Lược đồ và dữ liệu khởi tạo cơ sở dữ liệu. |
-| `tests/` | Bộ kiểm thử PHP gồm Unit Test, Integration Test và kiểm tra HTTP. |
+|---|---|
+| `frontend/` | Chứa các trang giao diện website theo từng khu vực người dùng. |
+| `backend/` | Chứa các xử lý nghiệp vụ, xác thực và thao tác dữ liệu. |
+| `backend/core/` | Chứa các thành phần dùng chung như kết nối database, Auth, Session và Functions. |
+| `backend/database/` | Chứa tệp SQL phục vụ khởi tạo cơ sở dữ liệu. |
+| `tests/` | Chứa các bộ kiểm thử tự động của hệ thống. |
+| `vendor/` | Chứa các thư viện được cài đặt thông qua Composer. |
 
-## 5.2. Thiết kế dữ liệu
+### 5.3. Sơ đồ Use Case tổng quan
 
-Cơ sở dữ liệu `book_shop` được khởi tạo từ tệp:
+Sơ đồ thể hiện các nhóm chức năng chính theo từng tác nhân.
 
-`backend/database/book_shop.sql`
+```mermaid
+flowchart TD
+    Guest[Khách truy cập]
+    Buyer[Người mua]
+    Seller[Người bán]
+    Staff[Nhân viên]
+    Admin[Quản trị viên]
 
-Các nhóm dữ liệu chính được nhận diện từ nghiệp vụ và bộ kiểm thử gồm:
+    Public[Trang chủ, tìm kiếm, xem sách]
+    Account[Đăng ký, đăng nhập]
+    Shopping[Giỏ hàng, yêu thích, đặt hàng]
+    AfterSale[Theo dõi đơn, đánh giá, trả hàng]
+    Library[Thư viện, thông báo, hỗ trợ]
+    Shop[Quản lý cửa hàng và sản phẩm]
+    Inventory[Quản lý phiên bản và tồn kho]
+    SellerOrder[Quản lý đơn hàng và báo cáo]
+    Task[Quản lý công việc được giao]
+    Support[Xử lý yêu cầu hỗ trợ]
+    UserAdmin[Quản lý người dùng và nhân viên]
+    Moderation[Kiểm duyệt shop, sản phẩm]
+    SystemAdmin[Quản lý cấu hình, tài chính, khiếu nại, thống kê]
 
-| Nhóm dữ liệu | Các bảng/đối tượng tiêu biểu |
-|:---|:---|
-| Tài khoản và phân quyền | `nguoi_dung` |
-| Cửa hàng và sản phẩm | `shop`, `san_pham`, `phien_ban`, `danh_muc`, `banner` |
-| Mua bán | `gio_hang`, `yeu_thich`, `dat_hang`, `don_hang`, `don_hang_ct`, `ma_giam_gia` |
-| Sau bán | `danh_gia`, `tra_hang`, `thu_vien`, `thong_bao` |
-| Vận hành nội bộ | `giao_viec`, `ho_tro`, `lich_su_xu_ly`, `cau_hinh` |
-| Tài chính | Các bảng ví, giao dịch và rút tiền được định nghĩa trong tệp SQL của dự án. |
+    Guest --> Public
+    Guest --> Account
 
-**Lưu ý:** Danh sách trên mô tả các nhóm dữ liệu tiêu biểu, không thay thế lược đồ cơ sở dữ liệu chi tiết. Khi cập nhật thiết kế cần đối chiếu trực tiếp với tệp SQL hiện hành.
+    Buyer --> Shopping
+    Buyer --> AfterSale
+    Buyer --> Library
 
-## 5.3. Luồng nghiệp vụ tiêu biểu
+    Seller --> Shop
+    Seller --> Inventory
+    Seller --> SellerOrder
 
-| Luồng nghiệp vụ | Các bước khái quát |
-|:---|:---|
-| Mua sách | Tìm kiếm → Xem chi tiết → Thêm giỏ → Cập nhật giỏ → Đặt hàng → Theo dõi đơn → Nhận hàng/Đánh giá. |
-| Bán sách | Đăng ký/có shop → Tạo sản phẩm và phiên bản → Chờ kiểm duyệt nếu áp dụng → Quản lý tồn kho → Xử lý đơn → Theo dõi doanh thu. |
-| Hỗ trợ | Người dùng gửi yêu cầu → Nhân viên tiếp nhận → Trao đổi/xử lý → Cập nhật kết quả và đóng yêu cầu. |
-| Quản trị | Quản trị viên đăng nhập → Quản lý người dùng/shop/sản phẩm/danh mục → Phân công nhân viên → Giám sát báo cáo. |
+    Staff --> Task
+    Staff --> Support
 
-# 6. GIẢ ĐỊNH VÀ GIỚI HẠN
+    Admin --> UserAdmin
+    Admin --> Moderation
+    Admin --> SystemAdmin
+```
 
-- Cấu hình database mặc định trong mã nguồn sử dụng `localhost`, database `book_shop`, user `root`; mật khẩu cần điều chỉnh nếu môi trường thực tế khác.
-- Tích hợp Google OAuth yêu cầu cấu hình riêng tại `backend/core/google_config.local.php`; không đưa `client_secret` vào kho mã nguồn công khai.
-- Các cổng thanh toán, email hoặc dịch vụ bên ngoài chỉ hoạt động khi có cấu hình và tài khoản hợp lệ.
-- Sơ đồ dữ liệu chi tiết cần đối chiếu trực tiếp với tệp SQL `backend/database/book_shop.sql` khi cập nhật phiên bản.
+## 6. THIẾT KẾ CƠ SỞ DỮ LIỆU
 
-# 7. THAM CHIẾU
+### 6.1. Tổng quan
 
-| Nội dung | Đường dẫn |
-|:---|:---|
-| Mã nguồn dự án | [GitHub – BOOK_SHOP](https://github.com/hung-osshung/BOOK_SHOP) |
-| Tệp cơ sở dữ liệu | `backend/database/book_shop.sql` |
-| Tài liệu bộ kiểm thử | `tests/README.md` |
+Hệ thống sử dụng MySQL với tên cơ sở dữ liệu mặc định là `book_shop`.
+
+Tệp SQL khởi tạo:
+
+```text
+backend/database/book_shop.sql
+```
+
+Theo thông tin kiểm tra schema của nhóm, cơ sở dữ liệu có 44 bảng. Danh sách bảng, khóa chính, khóa ngoại và các mối quan hệ phải được đối chiếu trực tiếp từ tệp SQL của phiên bản bàn giao.
+
+### 6.2. Các nhóm dữ liệu chính
+
+| Nhóm dữ liệu | Nội dung |
+|---|---|
+| Tài khoản và phân quyền | Thông tin người dùng, vai trò và trạng thái tài khoản. |
+| Cửa hàng | Thông tin cửa hàng và trạng thái hoạt động. |
+| Sản phẩm | Thông tin sách, danh mục và các phiên bản sản phẩm. |
+| Mua sắm | Giỏ hàng, danh sách yêu thích và dữ liệu đặt hàng. |
+| Đơn hàng | Thông tin đơn hàng, chi tiết đơn hàng và trạng thái xử lý. |
+| Khuyến mãi | Mã giảm giá và chương trình khuyến mãi. |
+| Đánh giá và trả hàng | Đánh giá sản phẩm và yêu cầu trả hàng. |
+| Thư viện điện tử | Dữ liệu phục vụ truy cập sản phẩm điện tử. |
+| Thông báo và hỗ trợ | Thông báo, yêu cầu hỗ trợ và lịch sử xử lý. |
+| Quản trị và tài chính | Giao việc, giao dịch, tài chính và các dữ liệu quản trị liên quan. |
+
+### 6.3. Sơ đồ ERD
+
+ERD phải được xây dựng trực tiếp từ schema SQL thực tế, bao gồm đầy đủ 44 bảng theo phiên bản bàn giao.
+
+**Nguyên tắc xây dựng:**
+
+- Xác định bảng từ các câu lệnh `CREATE TABLE`.
+- Xác định khóa chính từ khai báo `PRIMARY KEY`.
+- Xác định khóa ngoại từ khai báo `FOREIGN KEY`.
+- Thể hiện đúng quan hệ 1-1, 1-n hoặc n-n theo cấu trúc dữ liệu thực tế.
+- Không tự suy diễn quan hệ chỉ dựa vào tên bảng hoặc tên cột.
+- Đối chiếu ERD với file `backend/database/book_shop.sql` trước khi nộp.
+
+**Vị trí chèn hình ERD:** Chèn ảnh ERD được xuất từ schema thực tế tại đây.
+
+## 7. THIẾT KẾ LUỒNG NGHIỆP VỤ
+
+### 7.1. Luồng đặt hàng
+
+```mermaid
+flowchart TD
+    A[Người mua truy cập website] --> B[Tìm kiếm và xem sản phẩm]
+    B --> C[Thêm sản phẩm vào giỏ hàng]
+    C --> D[Cập nhật giỏ hàng]
+    D --> E[Kiểm tra thông tin đơn hàng]
+    E --> F{Thông tin hợp lệ?}
+    F -- Không --> G[Hiển thị thông báo]
+    G --> E
+    F -- Có --> H[Thực hiện đặt hàng]
+    H --> I[Hệ thống xử lý đơn hàng]
+    I --> J[Theo dõi trạng thái đơn hàng]
+    J --> K[Nhận hàng]
+    K --> L[Đánh giá sản phẩm]
+```
+
+### 7.2. Luồng quản lý sản phẩm của người bán
+
+```mermaid
+flowchart TD
+    A[Người bán đăng nhập] --> B[Truy cập quản lý shop]
+    B --> C[Thêm hoặc cập nhật sản phẩm]
+    C --> D[Quản lý phiên bản sản phẩm]
+    D --> E[Quản lý tồn kho]
+    E --> F[Theo dõi trạng thái sản phẩm]
+    F --> G[Tiếp nhận đơn hàng]
+    G --> H[Cập nhật trạng thái xử lý]
+    H --> I[Theo dõi doanh thu và báo cáo]
+```
+
+### 7.3. Luồng xử lý yêu cầu hỗ trợ
+
+```mermaid
+flowchart TD
+    A[Người dùng gửi yêu cầu hỗ trợ] --> B[Hệ thống ghi nhận yêu cầu]
+    B --> C[Nhân viên xem yêu cầu được giao]
+    C --> D[Tiếp nhận xử lý]
+    D --> E[Cập nhật tiến độ và kết quả]
+    E --> F{Đã xử lý xong?}
+    F -- Chưa --> D
+    F -- Rồi --> G[Hoàn tất yêu cầu]
+```
+
+### 7.4. Luồng quản trị hệ thống
+
+Quản trị viên đăng nhập vào hệ thống, thực hiện các chức năng quản lý tài khoản, nhân viên, cửa hàng, sản phẩm, danh mục, banner và cấu hình. Ngoài ra, quản trị viên có thể phân công công việc, theo dõi khiếu nại, tài chính và thống kê.
+
+## 8. THIẾT KẾ SEQUENCE DIAGRAM
+
+### 8.1. Sequence Diagram – Đăng nhập
+
+Sơ đồ thể hiện luồng tổng quát của chức năng đăng nhập. Tên hàm và thành phần cụ thể cần đối chiếu với mã nguồn xác thực của phiên bản bàn giao.
+
+```mermaid
+sequenceDiagram
+    actor User as Người dùng
+    participant Browser as Trình duyệt
+    participant Frontend as Frontend
+    participant Backend as Backend/Auth
+    participant DB as MySQL
+
+    User->>Browser: Nhập email và mật khẩu
+    Browser->>Frontend: Gửi yêu cầu đăng nhập
+    Frontend->>Backend: Chuyển dữ liệu đăng nhập
+    Backend->>DB: Truy vấn tài khoản
+    DB-->>Backend: Trả về thông tin tài khoản
+    Backend->>Backend: Kiểm tra trạng thái và mật khẩu
+
+    alt Thông tin hợp lệ
+        Backend->>Backend: Khởi tạo session
+        Backend-->>Frontend: Trả kết quả đăng nhập thành công
+        Frontend-->>Browser: Điều hướng theo vai trò
+        Browser-->>User: Hiển thị trang tương ứng
+    else Thông tin không hợp lệ
+        Backend-->>Frontend: Trả thông báo lỗi
+        Frontend-->>Browser: Hiển thị thông báo
+        Browser-->>User: Đăng nhập không thành công
+    end
+```
+
+### 8.2. Sequence Diagram – Đặt hàng và thanh toán
+
+Sơ đồ dưới đây mô tả luồng đặt hàng tổng quát. Phương thức thanh toán cụ thể phải căn cứ vào chức năng thực sự có trong source. Không mặc định hệ thống có cổng thanh toán trực tuyến nếu chưa triển khai và kiểm thử.
+
+```mermaid
+sequenceDiagram
+    actor Buyer as Người mua
+    participant Browser as Trình duyệt
+    participant Frontend as Frontend
+    participant Backend as Backend
+    participant DB as MySQL
+
+    Buyer->>Browser: Xác nhận giỏ hàng
+    Browser->>Frontend: Gửi yêu cầu đặt hàng
+    Frontend->>Backend: Chuyển thông tin đơn hàng
+    Backend->>Backend: Kiểm tra dữ liệu và điều kiện nghiệp vụ
+    Backend->>DB: Kiểm tra sản phẩm và tồn kho
+    DB-->>Backend: Trả thông tin sản phẩm
+
+    alt Dữ liệu hợp lệ
+        Backend->>DB: Thực hiện xử lý tạo đơn
+        Backend->>DB: Cập nhật dữ liệu liên quan
+        DB-->>Backend: Kết quả xử lý
+        Backend-->>Frontend: Trả kết quả đặt hàng
+        Frontend-->>Browser: Hiển thị thông tin đơn
+        Browser-->>Buyer: Thông báo kết quả
+    else Dữ liệu không hợp lệ
+        Backend-->>Frontend: Trả thông báo lỗi
+        Frontend-->>Browser: Hiển thị thông báo
+        Browser-->>Buyer: Yêu cầu kiểm tra lại
+    end
+```
+
+## 9. GIẢ ĐỊNH VÀ GIỚI HẠN
+
+- Môi trường phát triển sử dụng XAMPP trên Windows.
+- Database mặc định có tên `book_shop`.
+- Thông tin kết nối database phải phù hợp với cấu hình thực tế của từng máy.
+- Google OAuth cần cấu hình riêng và không được mặc định hoạt động khi chưa có Client ID, Client Secret và Redirect URI hợp lệ.
+- Email và các dịch vụ bên ngoài phụ thuộc cấu hình tương ứng.
+- Các chức năng thanh toán chỉ được mô tả theo phương thức thực sự có trong source.
+- ERD phải được đối chiếu với SQL thực tế, không suy diễn quan hệ.
+- Các yêu cầu phi chức năng cần được kiểm chứng bằng test hoặc bằng chứng thực tế trước khi kết luận đạt.
+
+## 10. TÀI LIỆU THAM CHIẾU
+
+- Repository: https://github.com/hung-osshung/BOOK_SHOP
+- Database schema: `backend/database/book_shop.sql`
+- Test documentation: `tests/README.md`
+- Test runner: `tests/run_tests.php`
+- Source code: các thư mục `frontend/`, `backend/` và `backend/core/`.
 
 ---
-
-**KẾT THÚC TÀI LIỆU REQUIREMENT & DESIGN**
-
