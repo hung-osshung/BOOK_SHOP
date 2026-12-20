@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th12 18, 2026 lúc 10:06 AM
--- Phiên bản máy phục vụ: 10.4.32-MariaDB
--- Phiên bản PHP: 8.2.12
+-- Thời gian đã tạo: Th12 20, 2026 lúc 05:58 PM
+-- Phiên bản máy phục vụ: 10.11.16-MariaDB
+-- Phiên bản PHP: 8.5.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -558,7 +558,9 @@ INSERT INTO `nguoi_dung` (`id`, `ho_ten`, `email`, `so_dien_thoai`, `mat_khau`, 
 (1, 'Quản trị viên', 'admin@sansach.vn', '0900000001', '$2y$10$W6LVLlBQpjAoZIFks8pbQeuQKHjTzHAkkf9xxh2H0XAVJHZcO.BuC', NULL, NULL, NULL, NULL, 'admin', 'hoat_dong', '2026-12-16 14:56:43'),
 (2, 'Người bán mẫu', 'shop@sansach.vn', '0900000002', '$2y$10$W6LVLlBQpjAoZIFks8pbQeuQKHjTzHAkkf9xxh2H0XAVJHZcO.BuC', NULL, NULL, NULL, NULL, 'nguoi_ban', 'hoat_dong', '2026-12-16 14:56:43'),
 (3, 'Người mua mẫu', 'mua@sansach.vn', '0900000003', '$2y$10$W6LVLlBQpjAoZIFks8pbQeuQKHjTzHAkkf9xxh2H0XAVJHZcO.BuC', NULL, NULL, NULL, NULL, 'nguoi_mua', 'hoat_dong', '2026-12-16 14:56:43'),
-(4, 'Nhân viên mẫu', 'nhanvien@sansach.vn', '0900000004', '$2y$10$W6LVLlBQpjAoZIFks8pbQeuQKHjTzHAkkf9xxh2H0XAVJHZcO.BuC', NULL, NULL, NULL, NULL, 'nhan_vien', 'hoat_dong', '2026-12-18 15:33:22');
+(4, 'Nhân viên mẫu', 'nhanvien@sansach.vn', '0900000004', '$2y$10$W6LVLlBQpjAoZIFks8pbQeuQKHjTzHAkkf9xxh2H0XAVJHZcO.BuC', NULL, NULL, NULL, NULL, 'nhan_vien', 'hoat_dong', '2026-12-18 15:33:22'),
+(5, 'Giao Huỳnh', 'trinhthiyennhi2020.dn@gmail.com', NULL, NULL, '117653900056902174415', NULL, NULL, NULL, 'nguoi_mua', 'hoat_dong', '2026-12-20 15:32:45'),
+(6, 'Thi be Nguyen', 'nguyenthibedn22@gmail.com', NULL, NULL, '113157542169282705182', NULL, NULL, NULL, 'nguoi_mua', 'hoat_dong', '2026-12-20 23:27:38');
 
 -- --------------------------------------------------------
 
@@ -588,7 +590,27 @@ CREATE TABLE `phien_ban` (
 INSERT INTO `phien_ban` (`id`, `san_pham_id`, `dinh_dang`, `tinh_trang`, `gia`, `gia_khuyen_mai`, `km_tu`, `km_den`, `ton_kho`, `nguong_canh_bao`, `can_nang_gram`, `hien_thi`) VALUES
 (1, 1, 'ban_in', 'moi', 85000, NULL, NULL, NULL, 50, 5, 400, 1),
 (2, 1, 'ban_in', 'cu', 45000, NULL, NULL, NULL, 4, 5, 400, 1),
-(3, 2, 'dien_tu', 'moi', 20000, NULL, NULL, NULL, NULL, 5, NULL, 1);
+(3, 2, 'dien_tu', 'moi', 20000, NULL, NULL, NULL, NULL, 5, NULL, 1),
+(4, 3, 'ban_in', 'moi', 125000, 99000, NULL, NULL, 30, 5, 450, 1),
+(5, 4, 'ban_in', 'moi', 145000, 120000, NULL, NULL, 25, 5, 500, 1),
+(6, 5, 'ban_in', 'moi', 135000, NULL, NULL, NULL, 20, 5, 480, 1),
+(7, 6, 'ban_in', 'moi', 115000, 95000, NULL, NULL, 35, 5, 400, 1),
+(8, 7, 'ban_in', 'moi', 155000, 130000, NULL, NULL, 20, 5, 550, 1),
+(9, 8, 'ban_in', 'moi', 120000, NULL, NULL, NULL, 18, 5, 420, 1),
+(10, 9, 'ban_in', 'moi', 140000, 119000, NULL, NULL, 22, 5, 460, 1),
+(11, 10, 'ban_in', 'moi', 150000, NULL, NULL, NULL, 15, 5, 500, 1),
+(12, 11, 'ban_in', 'moi', 165000, 145000, NULL, NULL, 25, 5, 520, 1),
+(13, 12, 'ban_in', 'moi', 130000, NULL, NULL, NULL, 20, 5, 430, 1),
+(14, 13, 'ban_in', 'moi', 85000, 69000, NULL, NULL, 40, 5, 300, 1),
+(15, 14, 'ban_in', 'moi', 98000, 79000, NULL, NULL, 35, 5, 320, 1),
+(16, 15, 'ban_in', 'moi', 79000, NULL, NULL, NULL, 30, 5, 280, 1),
+(17, 16, 'ban_in', 'moi', 85000, 72000, NULL, NULL, 30, 5, 300, 1),
+(18, 17, 'ban_in', 'moi', 110000, NULL, NULL, NULL, 25, 5, 350, 1),
+(19, 18, 'ban_in', 'moi', 125000, 99000, NULL, NULL, 18, 5, 400, 1),
+(20, 19, 'ban_in', 'moi', 180000, 155000, NULL, NULL, 20, 5, 600, 1),
+(21, 20, 'ban_in', 'moi', 135000, NULL, NULL, NULL, 20, 5, 480, 1),
+(22, 21, 'ban_in', 'moi', 190000, 165000, NULL, NULL, 25, 5, 550, 1),
+(23, 22, 'ban_in', 'moi', 75000, NULL, NULL, NULL, 30, 5, 250, 1);
 
 -- --------------------------------------------------------
 
@@ -633,7 +655,27 @@ CREATE TABLE `san_pham` (
 
 INSERT INTO `san_pham` (`id`, `shop_id`, `danh_muc_id`, `mon_hoc_id`, `ten`, `tac_gia`, `nha_xuat_ban`, `nam_xuat_ban`, `isbn`, `mo_ta`, `trang_thai`, `ly_do_tu_choi`, `nguoi_duyet_id`, `diem_tb`, `luot_ban`, `ngay_tao`) VALUES
 (1, 1, 2, 1, 'Giáo trình Cơ sở dữ liệu', 'Nhiều tác giả', NULL, NULL, NULL, NULL, 'dang_ban', NULL, NULL, 5.0, 1, '2026-12-16 14:56:43'),
-(2, 1, 3, 1, 'Đề cương ôn tập Cơ sở dữ liệu (PDF)', 'Nhà sách Sinh Viên', NULL, NULL, NULL, NULL, 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-16 14:56:43');
+(2, 1, 3, 1, 'Đề cương ôn tập Cơ sở dữ liệu (PDF)', 'Nhà sách Sinh Viên', NULL, NULL, NULL, NULL, 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-16 14:56:43'),
+(3, 1, 2, NULL, 'Lap trinh PHP va MySQL', 'Nguyen Van A', 'NXB Thong Tin', 2024, NULL, 'Giao trinh PHP va MySQL', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(4, 1, 2, 1, 'Co so du lieu nang cao', 'Tran Van B', 'NXB Giao Duc', 2024, NULL, 'Tai lieu co so du lieu nang cao', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(5, 1, 2, NULL, 'Giao trinh Java co ban', 'Le Van C', 'NXB Khoa Hoc', 2023, NULL, 'Lap trinh Java', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(6, 1, 2, NULL, 'Lap trinh Python', 'Pham Van D', 'NXB Tre', 2025, NULL, 'Lap trinh Python co ban', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(7, 1, 2, NULL, 'Cau truc du lieu va giai thuat', 'Nguyen Van E', 'NXB Giao Duc', 2024, NULL, 'Giao trinh cau truc du lieu', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(8, 1, 2, NULL, 'Mang may tinh can ban', 'Tran Thi F', 'NXB Bach Khoa', 2023, NULL, 'Kien thuc mang may tinh', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(9, 1, 2, NULL, 'He dieu hanh', 'Le Van G', 'NXB Giao Duc', 2024, NULL, 'Giao trinh he dieu hanh', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(10, 1, 2, NULL, 'Phan tich va thiet ke he thong', 'Pham Thi H', 'NXB Thong Tin', 2025, NULL, 'Phan tich thiet ke he thong', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(11, 1, 2, NULL, 'Nhap mon tri tue nhan tao', 'Nguyen Van I', 'NXB Khoa Hoc', 2025, NULL, 'Tri tue nhan tao', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(12, 1, 2, NULL, 'An toan thong tin', 'Tran Van K', 'NXB Bach Khoa', 2024, NULL, 'An toan thong tin co ban', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(13, 1, 1, NULL, 'Ky nang giao tiep', 'Nguyen Thi L', 'NXB Tre', 2023, NULL, 'Ky nang giao tiep', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(14, 1, 1, NULL, 'Dac nhan tam', 'Dale Carnegie', 'NXB Tong Hop', 2022, NULL, 'Sach ky nang giao tiep', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(15, 1, 1, NULL, 'Nha gia kim', 'Paulo Coelho', 'NXB Van Hoc', 2023, NULL, 'Tieu thuyet truyen cam hung', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(16, 1, 1, NULL, 'Tuoi tre dang gia bao nhieu', 'Rosie Nguyen', 'NXB Hoi Nha Van', 2023, NULL, 'Sach danh cho nguoi tre', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(17, 1, 1, NULL, 'Toi thay hoa vang tren co xanh', 'Nguyen Nhat Anh', 'NXB Tre', 2022, NULL, 'Tieu thuyet tuoi tho', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(18, 1, 1, NULL, 'Khoi nghiep tinh gon', 'Eric Ries', 'NXB Tre', 2023, NULL, 'Sach khoi nghiep', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(19, 1, 1, NULL, 'Tu duy nhanh va cham', 'Daniel Kahneman', 'NXB The Gioi', 2022, NULL, 'Sach ve tu duy', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(20, 1, 2, NULL, 'Kinh te hoc vi mo', 'Nguyen Van M', 'NXB Dai Hoc', 2024, NULL, 'Giao trinh kinh te vi mo', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(21, 1, 1, NULL, 'English Grammar in Use', 'Raymond Murphy', 'Cambridge', 2023, NULL, 'Sach hoc ngu phap tieng Anh', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30'),
+(22, 1, 1, NULL, 'Toan hoc vui cho tre em', 'Tran Thi N', 'NXB Kim Dong', 2024, NULL, 'Sach toan hoc cho tre em', 'dang_ban', NULL, NULL, 0.0, 0, '2026-12-20 23:41:30');
 
 -- --------------------------------------------------------
 
@@ -646,6 +688,32 @@ CREATE TABLE `san_pham_anh` (
   `san_pham_id` int(10) UNSIGNED NOT NULL,
   `duong_dan` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `san_pham_anh`
+--
+
+INSERT INTO `san_pham_anh` (`id`, `san_pham_id`, `duong_dan`) VALUES
+(1, 3, 'https://placehold.co/400x600?text=Lap+trinh+PHP+va+MySQL'),
+(2, 4, 'https://placehold.co/400x600?text=Co+so+du+lieu+nang+cao'),
+(3, 5, 'https://placehold.co/400x600?text=Giao+trinh+Java+co+ban'),
+(4, 6, 'https://placehold.co/400x600?text=Lap+trinh+Python'),
+(5, 7, 'https://placehold.co/400x600?text=Cau+truc+du+lieu+va+giai+thuat'),
+(6, 8, 'https://placehold.co/400x600?text=Mang+may+tinh+can+ban'),
+(7, 9, 'https://placehold.co/400x600?text=He+dieu+hanh'),
+(8, 10, 'https://placehold.co/400x600?text=Phan+tich+va+thiet+ke+he+thong'),
+(9, 11, 'https://placehold.co/400x600?text=Nhap+mon+tri+tue+nhan+tao'),
+(10, 12, 'https://placehold.co/400x600?text=An+toan+thong+tin'),
+(11, 13, 'https://placehold.co/400x600?text=Ky+nang+giao+tiep'),
+(12, 14, 'https://placehold.co/400x600?text=Dac+nhan+tam'),
+(13, 15, 'https://placehold.co/400x600?text=Nha+gia+kim'),
+(14, 16, 'https://placehold.co/400x600?text=Tuoi+tre+dang+gia+bao+nhieu'),
+(15, 17, 'https://placehold.co/400x600?text=Toi+thay+hoa+vang+tren+co+xanh'),
+(16, 18, 'https://placehold.co/400x600?text=Khoi+nghiep+tinh+gon'),
+(17, 19, 'https://placehold.co/400x600?text=Tu+duy+nhanh+va+cham'),
+(18, 20, 'https://placehold.co/400x600?text=Kinh+te+hoc+vi+mo'),
+(19, 21, 'https://placehold.co/400x600?text=English+Grammar+in+Use'),
+(20, 22, 'https://placehold.co/400x600?text=Toan+hoc+vui+cho+tre+em');
 
 -- --------------------------------------------------------
 
@@ -808,6 +876,52 @@ CREATE TABLE `tin_nhan` (
 -- --------------------------------------------------------
 
 --
+-- Cấu trúc bảng cho bảng `tmp_sach_mau`
+--
+
+CREATE TABLE `tmp_sach_mau` (
+  `ten` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `tac_gia` varchar(150) DEFAULT NULL,
+  `nha_xuat_ban` varchar(150) DEFAULT NULL,
+  `nam_xuat_ban` smallint(6) DEFAULT NULL,
+  `danh_muc_id` int(10) UNSIGNED DEFAULT NULL,
+  `mon_hoc_id` int(10) UNSIGNED DEFAULT NULL,
+  `mo_ta` text DEFAULT NULL,
+  `gia` decimal(12,0) DEFAULT NULL,
+  `gia_khuyen_mai` decimal(12,0) DEFAULT NULL,
+  `ton_kho` int(10) UNSIGNED DEFAULT NULL,
+  `can_nang_gram` int(10) UNSIGNED DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `tmp_sach_mau`
+--
+
+INSERT INTO `tmp_sach_mau` (`ten`, `tac_gia`, `nha_xuat_ban`, `nam_xuat_ban`, `danh_muc_id`, `mon_hoc_id`, `mo_ta`, `gia`, `gia_khuyen_mai`, `ton_kho`, `can_nang_gram`) VALUES
+('Lap trinh PHP va MySQL', 'Nguyen Van A', 'NXB Thong Tin', 2024, 2, NULL, 'Giao trinh PHP va MySQL', 125000, 99000, 30, 450),
+('Co so du lieu nang cao', 'Tran Van B', 'NXB Giao Duc', 2024, 2, 1, 'Tai lieu co so du lieu nang cao', 145000, 120000, 25, 500),
+('Giao trinh Java co ban', 'Le Van C', 'NXB Khoa Hoc', 2023, 2, NULL, 'Lap trinh Java', 135000, NULL, 20, 480),
+('Lap trinh Python', 'Pham Van D', 'NXB Tre', 2025, 2, NULL, 'Lap trinh Python co ban', 115000, 95000, 35, 400),
+('Cau truc du lieu va giai thuat', 'Nguyen Van E', 'NXB Giao Duc', 2024, 2, NULL, 'Giao trinh cau truc du lieu', 155000, 130000, 20, 550),
+('Mang may tinh can ban', 'Tran Thi F', 'NXB Bach Khoa', 2023, 2, NULL, 'Kien thuc mang may tinh', 120000, NULL, 18, 420),
+('He dieu hanh', 'Le Van G', 'NXB Giao Duc', 2024, 2, NULL, 'Giao trinh he dieu hanh', 140000, 119000, 22, 460),
+('Phan tich va thiet ke he thong', 'Pham Thi H', 'NXB Thong Tin', 2025, 2, NULL, 'Phan tich thiet ke he thong', 150000, NULL, 15, 500),
+('Nhap mon tri tue nhan tao', 'Nguyen Van I', 'NXB Khoa Hoc', 2025, 2, NULL, 'Tri tue nhan tao', 165000, 145000, 25, 520),
+('An toan thong tin', 'Tran Van K', 'NXB Bach Khoa', 2024, 2, NULL, 'An toan thong tin co ban', 130000, NULL, 20, 430),
+('Ky nang giao tiep', 'Nguyen Thi L', 'NXB Tre', 2023, 1, NULL, 'Ky nang giao tiep', 85000, 69000, 40, 300),
+('Dac nhan tam', 'Dale Carnegie', 'NXB Tong Hop', 2022, 1, NULL, 'Sach ky nang giao tiep', 98000, 79000, 35, 320),
+('Nha gia kim', 'Paulo Coelho', 'NXB Van Hoc', 2023, 1, NULL, 'Tieu thuyet truyen cam hung', 79000, NULL, 30, 280),
+('Tuoi tre dang gia bao nhieu', 'Rosie Nguyen', 'NXB Hoi Nha Van', 2023, 1, NULL, 'Sach danh cho nguoi tre', 85000, 72000, 30, 300),
+('Toi thay hoa vang tren co xanh', 'Nguyen Nhat Anh', 'NXB Tre', 2022, 1, NULL, 'Tieu thuyet tuoi tho', 110000, NULL, 25, 350),
+('Khoi nghiep tinh gon', 'Eric Ries', 'NXB Tre', 2023, 1, NULL, 'Sach khoi nghiep', 125000, 99000, 18, 400),
+('Tu duy nhanh va cham', 'Daniel Kahneman', 'NXB The Gioi', 2022, 1, NULL, 'Sach ve tu duy', 180000, 155000, 20, 600),
+('Kinh te hoc vi mo', 'Nguyen Van M', 'NXB Dai Hoc', 2024, 2, NULL, 'Giao trinh kinh te vi mo', 135000, NULL, 20, 480),
+('English Grammar in Use', 'Raymond Murphy', 'Cambridge', 2023, 1, NULL, 'Sach hoc ngu phap tieng Anh', 190000, 165000, 25, 550),
+('Toan hoc vui cho tre em', 'Tran Thi N', 'NXB Kim Dong', 2024, 1, NULL, 'Sach toan hoc cho tre em', 75000, NULL, 30, 250);
+
+-- --------------------------------------------------------
+
+--
 -- Cấu trúc bảng cho bảng `tra_hang`
 --
 
@@ -903,6 +1017,13 @@ CREATE TABLE `yeu_thich` (
   `nguoi_dung_id` int(10) UNSIGNED NOT NULL,
   `san_pham_id` int(10) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `yeu_thich`
+--
+
+INSERT INTO `yeu_thich` (`nguoi_dung_id`, `san_pham_id`) VALUES
+(3, 1);
 
 --
 -- Chỉ mục cho các bảng đã đổ
@@ -1388,25 +1509,25 @@ ALTER TABLE `nganh`
 -- AUTO_INCREMENT cho bảng `nguoi_dung`
 --
 ALTER TABLE `nguoi_dung`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT cho bảng `phien_ban`
 --
 ALTER TABLE `phien_ban`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT cho bảng `san_pham`
 --
 ALTER TABLE `san_pham`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- AUTO_INCREMENT cho bảng `san_pham_anh`
 --
 ALTER TABLE `san_pham_anh`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT cho bảng `shop`
@@ -1457,18 +1578,18 @@ ALTER TABLE `yeu_cau_rut_tien`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- Các ràng buộc cho các bảng đã đổ
+-- Ràng buộc đối với các bảng kết xuất
 --
 
 --
--- Các ràng buộc cho bảng `bao_cao`
+-- Ràng buộc cho bảng `bao_cao`
 --
 ALTER TABLE `bao_cao`
   ADD CONSTRAINT `bao_cao_ibfk_1` FOREIGN KEY (`nguoi_bao_cao_id`) REFERENCES `nguoi_dung` (`id`),
   ADD CONSTRAINT `bao_cao_ibfk_2` FOREIGN KEY (`admin_id`) REFERENCES `nguoi_dung` (`id`);
 
 --
--- Các ràng buộc cho bảng `danh_gia`
+-- Ràng buộc cho bảng `danh_gia`
 --
 ALTER TABLE `danh_gia`
   ADD CONSTRAINT `danh_gia_ibfk_1` FOREIGN KEY (`don_hang_ct_id`) REFERENCES `don_hang_ct` (`id`),
@@ -1476,26 +1597,26 @@ ALTER TABLE `danh_gia`
   ADD CONSTRAINT `danh_gia_ibfk_3` FOREIGN KEY (`san_pham_id`) REFERENCES `san_pham` (`id`);
 
 --
--- Các ràng buộc cho bảng `danh_muc`
+-- Ràng buộc cho bảng `danh_muc`
 --
 ALTER TABLE `danh_muc`
   ADD CONSTRAINT `danh_muc_ibfk_1` FOREIGN KEY (`cha_id`) REFERENCES `danh_muc` (`id`);
 
 --
--- Các ràng buộc cho bảng `dat_hang`
+-- Ràng buộc cho bảng `dat_hang`
 --
 ALTER TABLE `dat_hang`
   ADD CONSTRAINT `dat_hang_ibfk_1` FOREIGN KEY (`nguoi_mua_id`) REFERENCES `nguoi_dung` (`id`),
   ADD CONSTRAINT `dat_hang_ibfk_2` FOREIGN KEY (`ma_giam_gia_id`) REFERENCES `ma_giam_gia` (`id`);
 
 --
--- Các ràng buộc cho bảng `dia_chi`
+-- Ràng buộc cho bảng `dia_chi`
 --
 ALTER TABLE `dia_chi`
   ADD CONSTRAINT `dia_chi_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE;
 
 --
--- Các ràng buộc cho bảng `don_hang`
+-- Ràng buộc cho bảng `don_hang`
 --
 ALTER TABLE `don_hang`
   ADD CONSTRAINT `don_hang_ibfk_1` FOREIGN KEY (`dat_hang_id`) REFERENCES `dat_hang` (`id`),
@@ -1503,20 +1624,20 @@ ALTER TABLE `don_hang`
   ADD CONSTRAINT `don_hang_ibfk_3` FOREIGN KEY (`ma_giam_gia_id`) REFERENCES `ma_giam_gia` (`id`);
 
 --
--- Các ràng buộc cho bảng `don_hang_ct`
+-- Ràng buộc cho bảng `don_hang_ct`
 --
 ALTER TABLE `don_hang_ct`
   ADD CONSTRAINT `don_hang_ct_ibfk_1` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `don_hang_ct_ibfk_2` FOREIGN KEY (`phien_ban_id`) REFERENCES `phien_ban` (`id`);
 
 --
--- Các ràng buộc cho bảng `giao_dich_thanh_toan`
+-- Ràng buộc cho bảng `giao_dich_thanh_toan`
 --
 ALTER TABLE `giao_dich_thanh_toan`
   ADD CONSTRAINT `giao_dich_thanh_toan_ibfk_1` FOREIGN KEY (`dat_hang_id`) REFERENCES `dat_hang` (`id`);
 
 --
--- Các ràng buộc cho bảng `giao_dich_vi`
+-- Ràng buộc cho bảng `giao_dich_vi`
 --
 ALTER TABLE `giao_dich_vi`
   ADD CONSTRAINT `giao_dich_vi_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`),
@@ -1524,28 +1645,28 @@ ALTER TABLE `giao_dich_vi`
   ADD CONSTRAINT `giao_dich_vi_ibfk_3` FOREIGN KEY (`rut_tien_id`) REFERENCES `yeu_cau_rut_tien` (`id`);
 
 --
--- Các ràng buộc cho bảng `giao_viec`
+-- Ràng buộc cho bảng `giao_viec`
 --
 ALTER TABLE `giao_viec`
   ADD CONSTRAINT `giao_viec_ibfk_1` FOREIGN KEY (`nhan_vien_id`) REFERENCES `nguoi_dung` (`id`),
   ADD CONSTRAINT `giao_viec_ibfk_2` FOREIGN KEY (`nguoi_giao_id`) REFERENCES `nguoi_dung` (`id`);
 
 --
--- Các ràng buộc cho bảng `gio_hang`
+-- Ràng buộc cho bảng `gio_hang`
 --
 ALTER TABLE `gio_hang`
   ADD CONSTRAINT `gio_hang_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `gio_hang_ibfk_2` FOREIGN KEY (`phien_ban_id`) REFERENCES `phien_ban` (`id`) ON DELETE CASCADE;
 
 --
--- Các ràng buộc cho bảng `hoi_thoai`
+-- Ràng buộc cho bảng `hoi_thoai`
 --
 ALTER TABLE `hoi_thoai`
   ADD CONSTRAINT `hoi_thoai_ibfk_1` FOREIGN KEY (`nguoi_mua_id`) REFERENCES `nguoi_dung` (`id`),
   ADD CONSTRAINT `hoi_thoai_ibfk_2` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`);
 
 --
--- Các ràng buộc cho bảng `ho_tro`
+-- Ràng buộc cho bảng `ho_tro`
 --
 ALTER TABLE `ho_tro`
   ADD CONSTRAINT `ho_tro_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`),
@@ -1553,62 +1674,62 @@ ALTER TABLE `ho_tro`
   ADD CONSTRAINT `ho_tro_ibfk_3` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`) ON DELETE SET NULL;
 
 --
--- Các ràng buộc cho bảng `ho_tro_tin_nhan`
+-- Ràng buộc cho bảng `ho_tro_tin_nhan`
 --
 ALTER TABLE `ho_tro_tin_nhan`
   ADD CONSTRAINT `ho_tro_tin_nhan_ibfk_1` FOREIGN KEY (`ho_tro_id`) REFERENCES `ho_tro` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `ho_tro_tin_nhan_ibfk_2` FOREIGN KEY (`nguoi_gui_id`) REFERENCES `nguoi_dung` (`id`);
 
 --
--- Các ràng buộc cho bảng `lich_su_don_hang`
+-- Ràng buộc cho bảng `lich_su_don_hang`
 --
 ALTER TABLE `lich_su_don_hang`
   ADD CONSTRAINT `lich_su_don_hang_ibfk_1` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`) ON DELETE CASCADE;
 
 --
--- Các ràng buộc cho bảng `lich_su_ton_kho`
+-- Ràng buộc cho bảng `lich_su_ton_kho`
 --
 ALTER TABLE `lich_su_ton_kho`
   ADD CONSTRAINT `lich_su_ton_kho_ibfk_1` FOREIGN KEY (`phien_ban_id`) REFERENCES `phien_ban` (`id`) ON DELETE CASCADE;
 
 --
--- Các ràng buộc cho bảng `lich_su_xu_ly`
+-- Ràng buộc cho bảng `lich_su_xu_ly`
 --
 ALTER TABLE `lich_su_xu_ly`
   ADD CONSTRAINT `lich_su_xu_ly_ibfk_1` FOREIGN KEY (`admin_id`) REFERENCES `nguoi_dung` (`id`);
 
 --
--- Các ràng buộc cho bảng `ma_giam_gia`
+-- Ràng buộc cho bảng `ma_giam_gia`
 --
 ALTER TABLE `ma_giam_gia`
   ADD CONSTRAINT `ma_giam_gia_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`) ON DELETE CASCADE;
 
 --
--- Các ràng buộc cho bảng `mon_hoc`
+-- Ràng buộc cho bảng `mon_hoc`
 --
 ALTER TABLE `mon_hoc`
   ADD CONSTRAINT `mon_hoc_ibfk_1` FOREIGN KEY (`nganh_id`) REFERENCES `nganh` (`id`);
 
 --
--- Các ràng buộc cho bảng `nganh`
+-- Ràng buộc cho bảng `nganh`
 --
 ALTER TABLE `nganh`
   ADD CONSTRAINT `nganh_ibfk_1` FOREIGN KEY (`truong_id`) REFERENCES `truong` (`id`);
 
 --
--- Các ràng buộc cho bảng `phien_ban`
+-- Ràng buộc cho bảng `phien_ban`
 --
 ALTER TABLE `phien_ban`
   ADD CONSTRAINT `phien_ban_ibfk_1` FOREIGN KEY (`san_pham_id`) REFERENCES `san_pham` (`id`) ON DELETE CASCADE;
 
 --
--- Các ràng buộc cho bảng `phien_dang_nhap`
+-- Ràng buộc cho bảng `phien_dang_nhap`
 --
 ALTER TABLE `phien_dang_nhap`
   ADD CONSTRAINT `phien_dang_nhap_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE;
 
 --
--- Các ràng buộc cho bảng `san_pham`
+-- Ràng buộc cho bảng `san_pham`
 --
 ALTER TABLE `san_pham`
   ADD CONSTRAINT `san_pham_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`),
@@ -1617,51 +1738,51 @@ ALTER TABLE `san_pham`
   ADD CONSTRAINT `san_pham_ibfk_4` FOREIGN KEY (`nguoi_duyet_id`) REFERENCES `nguoi_dung` (`id`);
 
 --
--- Các ràng buộc cho bảng `san_pham_anh`
+-- Ràng buộc cho bảng `san_pham_anh`
 --
 ALTER TABLE `san_pham_anh`
   ADD CONSTRAINT `san_pham_anh_ibfk_1` FOREIGN KEY (`san_pham_id`) REFERENCES `san_pham` (`id`) ON DELETE CASCADE;
 
 --
--- Các ràng buộc cho bảng `shop`
+-- Ràng buộc cho bảng `shop`
 --
 ALTER TABLE `shop`
   ADD CONSTRAINT `shop_ibfk_1` FOREIGN KEY (`chu_shop_id`) REFERENCES `nguoi_dung` (`id`);
 
 --
--- Các ràng buộc cho bảng `shop_van_chuyen`
+-- Ràng buộc cho bảng `shop_van_chuyen`
 --
 ALTER TABLE `shop_van_chuyen`
   ADD CONSTRAINT `shop_van_chuyen_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `shop_van_chuyen_ibfk_2` FOREIGN KEY (`don_vi_id`) REFERENCES `don_vi_van_chuyen` (`id`);
 
 --
--- Các ràng buộc cho bảng `tai_khoan_ngan_hang`
+-- Ràng buộc cho bảng `tai_khoan_ngan_hang`
 --
 ALTER TABLE `tai_khoan_ngan_hang`
   ADD CONSTRAINT `tai_khoan_ngan_hang_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`);
 
 --
--- Các ràng buộc cho bảng `tai_lieu_file`
+-- Ràng buộc cho bảng `tai_lieu_file`
 --
 ALTER TABLE `tai_lieu_file`
   ADD CONSTRAINT `tai_lieu_file_ibfk_1` FOREIGN KEY (`phien_ban_id`) REFERENCES `phien_ban` (`id`) ON DELETE CASCADE;
 
 --
--- Các ràng buộc cho bảng `theo_doi_shop`
+-- Ràng buộc cho bảng `theo_doi_shop`
 --
 ALTER TABLE `theo_doi_shop`
   ADD CONSTRAINT `theo_doi_shop_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `theo_doi_shop_ibfk_2` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`) ON DELETE CASCADE;
 
 --
--- Các ràng buộc cho bảng `thong_bao`
+-- Ràng buộc cho bảng `thong_bao`
 --
 ALTER TABLE `thong_bao`
   ADD CONSTRAINT `thong_bao_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE;
 
 --
--- Các ràng buộc cho bảng `thu_vien`
+-- Ràng buộc cho bảng `thu_vien`
 --
 ALTER TABLE `thu_vien`
   ADD CONSTRAINT `thu_vien_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`),
@@ -1669,7 +1790,7 @@ ALTER TABLE `thu_vien`
   ADD CONSTRAINT `thu_vien_ibfk_3` FOREIGN KEY (`don_hang_ct_id`) REFERENCES `don_hang_ct` (`id`);
 
 --
--- Các ràng buộc cho bảng `tin_nhan`
+-- Ràng buộc cho bảng `tin_nhan`
 --
 ALTER TABLE `tin_nhan`
   ADD CONSTRAINT `tin_nhan_ibfk_1` FOREIGN KEY (`hoi_thoai_id`) REFERENCES `hoi_thoai` (`id`) ON DELETE CASCADE,
@@ -1678,27 +1799,27 @@ ALTER TABLE `tin_nhan`
   ADD CONSTRAINT `tin_nhan_ibfk_4` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`);
 
 --
--- Các ràng buộc cho bảng `tra_hang`
+-- Ràng buộc cho bảng `tra_hang`
 --
 ALTER TABLE `tra_hang`
   ADD CONSTRAINT `tra_hang_ibfk_1` FOREIGN KEY (`don_hang_ct_id`) REFERENCES `don_hang_ct` (`id`),
   ADD CONSTRAINT `tra_hang_ibfk_2` FOREIGN KEY (`admin_id`) REFERENCES `nguoi_dung` (`id`);
 
 --
--- Các ràng buộc cho bảng `van_don`
+-- Ràng buộc cho bảng `van_don`
 --
 ALTER TABLE `van_don`
   ADD CONSTRAINT `van_don_ibfk_1` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`),
   ADD CONSTRAINT `van_don_ibfk_2` FOREIGN KEY (`don_vi_id`) REFERENCES `don_vi_van_chuyen` (`id`);
 
 --
--- Các ràng buộc cho bảng `vi_shop`
+-- Ràng buộc cho bảng `vi_shop`
 --
 ALTER TABLE `vi_shop`
   ADD CONSTRAINT `vi_shop_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`);
 
 --
--- Các ràng buộc cho bảng `yeu_cau_rut_tien`
+-- Ràng buộc cho bảng `yeu_cau_rut_tien`
 --
 ALTER TABLE `yeu_cau_rut_tien`
   ADD CONSTRAINT `yeu_cau_rut_tien_ibfk_1` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`id`),
@@ -1706,7 +1827,7 @@ ALTER TABLE `yeu_cau_rut_tien`
   ADD CONSTRAINT `yeu_cau_rut_tien_ibfk_3` FOREIGN KEY (`admin_id`) REFERENCES `nguoi_dung` (`id`);
 
 --
--- Các ràng buộc cho bảng `yeu_thich`
+-- Ràng buộc cho bảng `yeu_thich`
 --
 ALTER TABLE `yeu_thich`
   ADD CONSTRAINT `yeu_thich_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`) ON DELETE CASCADE,

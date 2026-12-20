@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 $me = nguoi_dung();
 
 $headerPageTitle = $pageTitle ?? 'BOOK SHOP — Hiệu sách, giáo trình & tài liệu';
@@ -100,10 +100,6 @@ $loginUrl  = BASE . '/auth/dang_nhap.php?return=' . urlencode($_SERVER['REQUEST_
                 <?php if ($me): ?>
 
                     <?php if ($me['vai_tro'] === 'nguoi_ban'): ?>
-                        <a class="btn-role <?= $isShopArea ? 'active' : '' ?>" href="<?= BASE ?>/nguoi_ban/tong_quan.php">Kênh Shop</a>
-                    <?php endif; ?>
-
-                    <?php if ($me['vai_tro'] === 'admin'): ?>
                         <a class="btn-role <?= $isShopArea ? 'active' : '' ?>" href="<?= BASE ?>/nguoi_ban/tong_quan.php">Kênh Shop</a>
                     <?php endif; ?>
 
@@ -422,3 +418,5 @@ if ($msgErr = flash_get('error')) {
 <script>window.BASE = "<?= BASE ?>"; window.ROOT = "<?= ROOT ?>";</script>
 <script src="<?= BASE ?>/assets/js/goi_y.js" defer></script>
 <script src="<?= BASE ?>/assets/js/shelf.js" defer></script>
+
+
