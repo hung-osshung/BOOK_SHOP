@@ -1,7 +1,13 @@
-<?php
-// Tạo OAuth Client (Web) tại Google Cloud Console rồi điền vào đây.
+﻿<?php
+
+$localConfig = __DIR__ . '/google_config.local.php';
+
+if (is_file($localConfig)) {
+    return require $localConfig;
+}
+
 return [
-    'client_id'     => '',
+    'client_id' => '',
     'client_secret' => '',
-    'redirect_uri'  => 'http://localhost/BOOK_SHOP/frontend/auth/google.php',
+    'redirect_uri' => 'http://localhost/BOOK_SHOP/backend/auth/google.php'
 ];

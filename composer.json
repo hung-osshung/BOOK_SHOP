@@ -1,0 +1,9 @@
+{
+    "name": "book-shop/web-app",
+    "description": "He thong thuong mai dien tu BOOK SHOP",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "google/apiclient": "^2.20"
+    }
+}

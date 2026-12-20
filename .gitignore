@@ -1,0 +1,11 @@
+﻿/vendor/
+.env
+.env.*
+!.env.example
+
+/backend/core/google_config.local.php
+
+# File sao luu tam thoi
+*.backup
+*.backup_logout
+*.before-seller-layout
