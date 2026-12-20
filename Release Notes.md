@@ -4,7 +4,7 @@
 **Học phần:** Xây dựng mô-đun thương mại điện tử  
 **Lớp:** 24CNTT2 – Thứ 5, tiết 10–11–12  
 **Thành viên:** Huỳnh Thị Giao Giao, Nguyễn Khánh Hưng, Nguyễn Nhật Ánh Hồng, Nguyễn Hoàng Phương
- 
+
 **Phiên bản:** 1.0 – Final Course Project  
 
 ---
@@ -505,12 +505,6 @@ Các vấn đề dưới đây cần được nhóm xác nhận sau lần chạy
 | Google OAuth | Cần cấu hình thông tin OAuth riêng trên từng môi trường. |
 | Email | Phụ thuộc cấu hình email thực tế; kiểm tra cấu trúc cấu hình không chứng minh email đã gửi thành công. |
 | Thanh toán | Chỉ nghiệm thu theo phương thức thực sự được triển khai và kiểm thử trong source. |
-
-**Lỗi còn tồn tại tại thời điểm phát hành:**
-
-....................................................................................
-
-....................................................................................
 
 Nếu không ghi nhận lỗi trong phạm vi đã kiểm tra, có thể ghi:
 
