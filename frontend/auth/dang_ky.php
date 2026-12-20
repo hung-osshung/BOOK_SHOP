@@ -71,19 +71,29 @@ require __DIR__ . '/../layout/header.php';
 
                 <div class="form-group">
                     <label for="mat_khau">Mật khẩu <span class="req">*</span></label>
-                    <input type="password" id="mat_khau" name="mat_khau" required
-                           placeholder="Ít nhất 8 ký tự, có hoa, thường, số..."
-                           class="<?= isset($loi['mat_khau']) ? 'is-invalid' : '' ?>"
-                           oninput="checkPasswordStrength(this.value)">
+                    <div style="position:relative;display:flex;align-items:center">
+                        <input type="password" id="mat_khau" name="mat_khau" required
+                               placeholder="Ít nhất 8 ký tự, có hoa, thường, số..."
+                               class="<?= isset($loi['mat_khau']) ? 'is-invalid' : '' ?>"
+                               style="width:100%;padding-right:42px"
+                               oninput="checkPasswordStrength(this.value)">
+                        <button type="button" onclick="togglePassword('mat_khau', this)" aria-label="Hiện/ẩn mật khẩu"
+                                style="position:absolute;right:10px;background:none;border:0;cursor:pointer;font-size:16px;padding:4px;color:#555">👁</button>
+                    </div>
                     <div class="password-strength" id="pw-strength"></div>
                     <?php if (isset($loi['mat_khau'])): ?><div class="field-error"><?= e($loi['mat_khau']) ?></div><?php endif; ?>
                 </div>
 
                 <div class="form-group">
                     <label for="xac_nhan_mat_khau">Xác nhận mật khẩu <span class="req">*</span></label>
-                    <input type="password" id="xac_nhan_mat_khau" name="xac_nhan_mat_khau" required
-                           placeholder="Nhập lại mật khẩu"
-                           class="<?= isset($loi['xac_nhan_mat_khau']) ? 'is-invalid' : '' ?>">
+                    <div style="position:relative;display:flex;align-items:center">
+                        <input type="password" id="xac_nhan_mat_khau" name="xac_nhan_mat_khau" required
+                               placeholder="Nhập lại mật khẩu"
+                               class="<?= isset($loi['xac_nhan_mat_khau']) ? 'is-invalid' : '' ?>"
+                               style="width:100%;padding-right:42px">
+                        <button type="button" onclick="togglePassword('xac_nhan_mat_khau', this)" aria-label="Hiện/ẩn mật khẩu"
+                                style="position:absolute;right:10px;background:none;border:0;cursor:pointer;font-size:16px;padding:4px;color:#555">👁</button>
+                    </div>
                     <?php if (isset($loi['xac_nhan_mat_khau'])): ?><div class="field-error"><?= e($loi['xac_nhan_mat_khau']) ?></div><?php endif; ?>
                 </div>
 
@@ -106,6 +116,13 @@ require __DIR__ . '/../layout/header.php';
 </div>
 
 <script>
+function togglePassword(id, btn) {
+    const input = document.getElementById(id);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.textContent = show ? '🙈' : '👁';
+}
+
 function checkPasswordStrength(pw) {
     const el = document.getElementById('pw-strength');
     if (!pw) { el.innerHTML = ''; return; }

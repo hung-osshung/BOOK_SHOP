@@ -45,11 +45,10 @@ if (la_post()) {
 
         if (!$loi) {
             $ma_otp = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-            $het_han = date('Y-m-d H:i:s', time() + 600);
 
             q('DELETE FROM ma_xac_thuc WHERE email = ? AND loai = ?', [$email, 'dang_ky']);
-            q('INSERT INTO ma_xac_thuc (email, ma, loai, het_han) VALUES (?, ?, ?, ?)',
-                [$email, password_hash($ma_otp, PASSWORD_DEFAULT), 'dang_ky', $het_han]);
+            q('INSERT INTO ma_xac_thuc (email, ma, loai, het_han) VALUES (?, ?, ?, DATE_ADD(NOW(), INTERVAL 10 MINUTE))',
+                [$email, password_hash($ma_otp, PASSWORD_DEFAULT), 'dang_ky']);
 
             $_SESSION['dk_temp'] = [
                 'ho_ten' => $ho_ten,
