@@ -527,30 +527,7 @@ Chỉ sử dụng nội dung này khi đã có kết quả kiểm tra thực t�
 | `composer.json` | Khai báo các thư viện phụ thuộc. |
 | `composer.lock` | Khóa phiên bản thư viện. |
 
-## 10. THÔNG TIN PHÁT HÀNH
-
-| Thuộc tính | Nội dung |
-|---|---|
-| Phiên bản | 1.0 – Final Course Project |
-| Ngày phát hành | ................................................ |
-| Repository | https://github.com/hung-osshung/BOOK_SHOP |
-| Commit Git bàn giao | ................................................ |
-| Người phụ trách phát hành | Huỳnh Thị Giao Giao |
-| Trạng thái | Chờ xác nhận kết quả kiểm thử cuối cùng |
-
-## 11. LƯU Ý KHI BÀN GIAO
-
-- Bàn giao đầy đủ mã nguồn.
-- Bàn giao file SQL `backend/database/book_shop.sql`.
-- Bàn giao `composer.json` và `composer.lock`.
-- Có thể cài lại thư viện bằng `composer install`.
-- Không công khai file chứa Client Secret, mật khẩu hoặc API key.
-- Không đưa dữ liệu cá nhân hoặc dữ liệu thử nghiệm nhạy cảm lên repository công khai.
-- Cung cấp tài khoản demo theo từng vai trò qua kênh riêng nếu giảng viên yêu cầu.
-- Đính kèm kết quả kiểm thử thực tế.
-- Đảm bảo commit bàn giao là phiên bản source cuối cùng đã kiểm tra.
-
-## 12. XÁC NHẬN CỦA NHÓM
+## 10. XÁC NHẬN CỦA NHÓM
 
 Các thành viên xác nhận thông tin phân công và tỷ lệ đóng góp trong tài liệu phản ánh đúng quá trình thực hiện dự án.
 
