@@ -8,7 +8,7 @@
 | Tên sản phẩm | BOOK SHOP – Website thương mại điện tử sách |
 | Phiên bản | 1.0 – Final Course Project |
 | Lớp | 24CNTT2 – Thứ 5, tiết 10–11–12 |
-| Nhóm | Giao – Hưng – Hồng – Phương |
+| Nhóm | Huỳnh Thị Giao Giao – Nguyễn Khánh Hưng – Nguyễn Nhật Ánh Hồng – Nguyễn Hoàng Phương |
 | Mã nguồn | https://github.com/hung-osshung/BOOK_SHOP |
 | Môi trường phát triển | Windows, XAMPP, PHP 8.5.12, Composer 2.11.2, MySQL |
 
@@ -26,10 +26,10 @@ Nhóm gồm 04 thành viên. Bảng phân công dưới đây thể hiện phạ
 
 | Thành viên | Vai trò | Nhiệm vụ chính | Tỷ lệ đóng góp* |
 |:---|:---|:---|---:|
-| Huỳnh Thị Giao Giao | Trưởng nhóm – Admin & tích hợp | Điều phối nhóm; tích hợp khu vực quản trị; phụ trách các chức năng quản lý người dùng, shop, banner, báo cáo, khiếu nại và tài chính theo phân công; tổng hợp và hoàn thiện hồ sơ bàn giao. | 30% |
-| Hưng | Cơ sở dữ liệu – phối hợp Admin | Thiết kế và chuẩn bị cơ sở dữ liệu, SQL; phối hợp tích hợp trang quản trị, trang tổng quan và thống kê; hỗ trợ kiểm tra dữ liệu và kết nối chức năng. | 25% |
-| Hồng | Người mua | Phát triển khu vực người mua và các nghiệp vụ liên quan như giỏ hàng, yêu thích, đặt hàng, thanh toán, theo dõi đơn hàng, đánh giá và các chức năng sau mua theo phạm vi source code. | 25% |
-| Phương | Người bán | Phát triển khu vực người bán gồm quản lý shop, sản phẩm, phiên bản, tồn kho, đơn hàng, khuyến mãi, vận chuyển, báo cáo và các chức năng liên quan. | 20% |
+| Huỳnh Thị Giao Giao | Trưởng nhóm – Admin & tích hợp | Điều phối nhóm; tích hợp khu vực quản trị; phụ trách các chức năng quản lý người dùng, shop, banner, báo cáo, khiếu nại và tài chính theo phân công; tổng hợp và hoàn thiện hồ sơ bàn giao. | 34% |
+| Nguyễn Khánh Hưng | Cơ sở dữ liệu – phối hợp Admin | Thiết kế và chuẩn bị cơ sở dữ liệu, SQL; phối hợp tích hợp trang quản trị, trang tổng quan và thống kê; hỗ trợ kiểm tra dữ liệu và kết nối chức năng. | 27% |
+| Nguyễn Nhật Ánh Hồng | Người mua | Phát triển khu vực người mua và các nghiệp vụ liên quan như giỏ hàng, yêu thích, đặt hàng, thanh toán, theo dõi đơn hàng, đánh giá và các chức năng sau mua theo phạm vi source code. | 22% |
+| Nguyễn Hoàng Phương | Người bán | Phát triển khu vực người bán gồm quản lý shop, sản phẩm, phiên bản, tồn kho, đơn hàng, khuyến mãi, vận chuyển, báo cáo và các chức năng liên quan. | 17% |
 | **Tổng cộng** | | | **100%** |
 
 **Lưu ý về tỷ lệ đóng góp:** Các tỷ lệ 30% – 25% – 25% – 20% hiện là tỷ lệ đề xuất để nhóm thảo luận, chưa phải số liệu đã được xác nhận. Trước khi nộp, nhóm cần thống nhất tỷ lệ dựa trên khối lượng công việc thực tế, mức độ hoàn thành, thời gian tham gia và đóng góp trong quá trình tích hợp, kiểm thử. Tổng tỷ lệ sau khi thống nhất phải bằng 100%.

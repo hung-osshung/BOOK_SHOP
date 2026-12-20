@@ -5,10 +5,7 @@
 **Học phần:** Xây dựng mô-đun thương mại điện tử
 **Lớp:** 24CNTT2 - T5 (tiết 10-11-12)
 **Nhóm thực hiện:** 
-Huỳnh Thị Giao Giao
-Nguyễn Khánh Hưng
-Nguyễn Hoàng Phương 
-Nguyễn Nhật Ánh Hồng
+Huỳnh Thị Giao Giao - Nguyễn Khánh Hưng - Nguyễn Hoàng Phương  - Nguyễn Nhật Ánh Hồng
 
 
 # THÔNG TIN TÀI LIỆU
