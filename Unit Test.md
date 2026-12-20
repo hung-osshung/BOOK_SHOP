@@ -1,211 +1,424 @@
-# BÁO CÁO KIỂM THỬ UNIT TEST
-## DỰ ÁN BOOK_SHOP – WEBSITE THƯƠNG MẠI ĐIỆN TỬ NHÀ SÁCH
+# BÁO CÁO KIỂM THỬ PHẦN MỀM
+# UNIT TEST – BOOK SHOP
 
-**Môn học:** Công nghệ phần mềm  
-**Công nghệ:** PHP, MySQL, HTML, CSS, JavaScript  
-**Môi trường kiểm thử:** PHP CLI 8.5.12  
-**Công cụ:** Bộ kiểm thử PHP tự xây dựng
+**Học phần:** Xây dựng mô-đun thương mại điện tử  
+**Lớp:** 24CNTT2 – Thứ 5, tiết 10–11–12  
+**Nhóm:** G  
+**Tên sản phẩm:** BOOK SHOP – Website thương mại điện tử sách  
+**Phiên bản:** 1.0 – Final Course Project  
+**Ngày kiểm thử:** ........................................  
+**Người thực hiện:** ........................................
 
 ---
 
-## 1. MỤC TIÊU KIỂM THỬ
+## 1. GIỚI THIỆU
 
-Kiểm thử Unit Test nhằm xác minh tính chính xác của các hàm xử lý, quy tắc nghiệp vụ và các thành phần backend trong hệ thống BOOK_SHOP.
+### 1.1. Mục đích kiểm thử
 
-Các mục tiêu chính:
+Tài liệu này trình bày kế hoạch, phương pháp và kết quả kiểm thử phần mềm đối với hệ thống BOOK SHOP.
 
-- Kiểm tra chức năng xác thực và phân quyền người dùng.
-- Kiểm tra các hàm xử lý dữ liệu, định dạng tiền tệ và bảo mật.
-- Kiểm tra các quy tắc tính toán khuyến mãi và trạng thái đơn hàng.
-- Kiểm tra chức năng giao việc và hỗ trợ khách hàng.
-- Kiểm tra cấu hình email và Google OAuth.
-- Kiểm tra khả năng truy cập các trang công khai và trang yêu cầu đăng nhập.
+Mục tiêu kiểm thử:
 
-## 2. MÔI TRƯỜNG KIỂM THỬ
+- Kiểm tra tính chính xác của các hàm và chức năng riêng lẻ.
+- Kiểm tra khả năng xử lý dữ liệu đầu vào hợp lệ và không hợp lệ.
+- Phát hiện lỗi trong quá trình xử lý nghiệp vụ.
+- Kiểm tra khả năng kết nối và tương tác giữa các thành phần.
+- Kiểm tra các chức năng quan trọng trước khi bàn giao sản phẩm.
+- Ghi nhận các lỗi, trường hợp kiểm thử bị bỏ qua và điều kiện môi trường cần thiết.
 
-| Thành phần | Thông tin |
-|:---|:---|
-| Hệ điều hành | Windows |
+### 1.2. Phạm vi kiểm thử
+
+Các khu vực được xem xét:
+
+| STT | Khu vực | Nội dung kiểm thử |
+|---:|---|---|
+| 1 | Tài khoản | Đăng ký, đăng nhập, xác thực và phân quyền. |
+| 2 | Người mua | Giỏ hàng, yêu thích, đặt hàng và theo dõi đơn hàng. |
+| 3 | Người bán | Quản lý cửa hàng, sản phẩm và tồn kho. |
+| 4 | Nhân viên | Công việc được giao và yêu cầu hỗ trợ. |
+| 5 | Quản trị viên | Quản lý tài khoản, cửa hàng, sản phẩm và cấu hình. |
+| 6 | Cơ sở dữ liệu | Kết nối, truy vấn và thao tác dữ liệu. |
+| 7 | Giao diện | Hiển thị dữ liệu và xử lý các thành phần giao diện. |
+| 8 | Tích hợp | Kiểm tra sự phối hợp giữa các thành phần và HTTP endpoint. |
+
+### 1.3. Công cụ và môi trường kiểm thử
+
+| Thành phần | Công cụ/Môi trường |
+|---|---|
 | Ngôn ngữ lập trình | PHP |
-| Phiên bản PHP | 8.5.12 |
 | Cơ sở dữ liệu | MySQL |
-| Công cụ chạy test | PHP CLI |
-| Bộ kiểm thử | `tests/` |
-| Lệnh thực thi | `php tests/run_tests.php` |
+| Công cụ máy chủ | XAMPP |
+| Công cụ kiểm thử | PHP CLI |
+| Bộ chạy kiểm thử | `tests/run_tests.php` |
+| Unit Test database | SQLite in-memory đối với các test có sử dụng |
+| Integration Test database | MySQL database riêng `book_shop_test` |
+| HTTP Integration Test | Apache và trình duyệt/HTTP request |
 
-Các Unit Test được thực thi bằng PHP CLI. Các Integration Test cần database kiểm thử riêng có tên `book_shop_test`.
+---
 
-## 3. KẾT QUẢ KIỂM THỬ TỔNG QUAN
+## 2. PHƯƠNG PHÁP KIỂM THỬ
+
+### 2.1. Unit Test
+
+Unit Test là phương pháp kiểm thử các đơn vị nhỏ trong chương trình như hàm, phương thức hoặc thành phần xử lý độc lập.
+
+Mục tiêu:
+
+- Kiểm tra kết quả trả về của hàm.
+- Kiểm tra dữ liệu đầu vào.
+- Kiểm tra các trường hợp ngoại lệ.
+- Kiểm tra xử lý dữ liệu rỗng hoặc không hợp lệ.
+- Đảm bảo chức năng nhỏ hoạt động đúng theo mong đợi.
+
+Ví dụ: kiểm tra hàm tạo URL ảnh bìa có trả về đường dẫn hợp lệ hoặc ảnh SVG dự phòng khi dữ liệu không hợp lệ hay không.
+
+### 2.2. Integration Test
+
+Integration Test kiểm tra khả năng phối hợp giữa nhiều thành phần trong hệ thống.
+
+Các nội dung có thể kiểm tra:
+
+- Kết nối PHP với MySQL.
+- Truy vấn và cập nhật dữ liệu.
+- Sự phối hợp giữa các module.
+- Quá trình xử lý nghiệp vụ có liên quan đến nhiều thành phần.
+- Tính nhất quán dữ liệu khi thực hiện các thao tác liên tiếp.
+
+### 2.3. HTTP Integration Test
+
+HTTP Integration Test kiểm tra chức năng thông qua các yêu cầu HTTP thực tế đến website.
+
+Nội dung kiểm tra:
+
+- Truy cập các trang công khai.
+- Kiểm tra quyền truy cập theo vai trò.
+- Kiểm tra phản hồi của các endpoint.
+- Kiểm tra chuyển hướng và trạng thái phản hồi.
+- Kiểm tra các trang yêu cầu đăng nhập.
+
+**Lưu ý:** HTTP Integration Test là kiểm thử tích hợp qua HTTP, không nên gộp chung và báo cáo như Unit Test thuần túy.
+
+---
+
+## 3. CẤU TRÚC BỘ KIỂM THỬ
+
+Các tệp kiểm thử được đặt trong thư mục:
+
+```text
+BOOK_SHOP/
+└── tests/
+    ├── README.md
+    ├── run_tests.php
+    └── ...
+```
+
+Trong đó:
+
+| Tệp/Thư mục | Vai trò |
+|---|---|
+| `tests/README.md` | Hướng dẫn sử dụng bộ kiểm thử. |
+| `tests/run_tests.php` | Điểm chạy chính của bộ kiểm thử. |
+| Các file test | Chứa những trường hợp kiểm thử theo từng chức năng. |
+| `tests/bootstrap.php` | Khởi tạo môi trường kiểm thử nếu được sử dụng trong bộ test. |
+
+Danh sách file kiểm thử cụ thể cần đối chiếu với thư mục `tests/` tại commit bàn giao.
+
+---
+
+## 4. CÁC TRƯỜNG HỢP KIỂM THỬ
+
+Các trường hợp dưới đây mô tả những nhóm chức năng cần kiểm tra. Kết quả PASS/FAIL chỉ được xác nhận sau khi thực thi test tương ứng.
+
+### 4.1. Kiểm thử tài khoản và xác thực
+
+| Mã | Nội dung kiểm thử | Kết quả mong đợi |
+|---|---|---|
+| TC-AUTH-01 | Kiểm tra đăng nhập với thông tin hợp lệ. | Đăng nhập thành công và tạo phiên làm việc. |
+| TC-AUTH-02 | Kiểm tra đăng nhập với mật khẩu không đúng. | Không cho đăng nhập và hiển thị thông báo phù hợp. |
+| TC-AUTH-03 | Kiểm tra truy cập chức năng khi chưa đăng nhập. | Chặn truy cập hoặc chuyển đến trang đăng nhập. |
+| TC-AUTH-04 | Kiểm tra quyền truy cập theo vai trò. | Chỉ người có quyền mới được sử dụng chức năng tương ứng. |
+| TC-AUTH-05 | Kiểm tra đăng xuất. | Hủy phiên đăng nhập và không tiếp tục sử dụng phiên cũ. |
+
+### 4.2. Kiểm thử chức năng người mua
+
+| Mã | Nội dung kiểm thử | Kết quả mong đợi |
+|---|---|---|
+| TC-BUY-01 | Thêm sản phẩm vào giỏ hàng. | Sản phẩm được thêm đúng vào giỏ hàng. |
+| TC-BUY-02 | Cập nhật số lượng sản phẩm. | Số lượng được cập nhật theo dữ liệu hợp lệ. |
+| TC-BUY-03 | Xóa sản phẩm khỏi giỏ hàng. | Sản phẩm được loại khỏi giỏ hàng. |
+| TC-BUY-04 | Thêm sản phẩm vào danh sách yêu thích. | Sản phẩm được lưu vào danh sách yêu thích. |
+| TC-BUY-05 | Xem lịch sử đơn hàng. | Hiển thị các đơn hàng thuộc tài khoản hiện tại. |
+| TC-BUY-06 | Kiểm tra trạng thái đơn hàng. | Trạng thái được hiển thị đúng theo dữ liệu. |
+| TC-BUY-07 | Gửi đánh giá sản phẩm. | Đánh giá được xử lý theo điều kiện nghiệp vụ. |
+
+### 4.3. Kiểm thử chức năng người bán
+
+| Mã | Nội dung kiểm thử | Kết quả mong đợi |
+|---|---|---|
+| TC-SELL-01 | Thêm sản phẩm mới. | Sản phẩm được lưu nếu dữ liệu hợp lệ. |
+| TC-SELL-02 | Cập nhật thông tin sản phẩm. | Thông tin được cập nhật chính xác. |
+| TC-SELL-03 | Kiểm tra dữ liệu sản phẩm không hợp lệ. | Hệ thống từ chối dữ liệu không hợp lệ. |
+| TC-SELL-04 | Cập nhật tồn kho. | Số lượng tồn kho được cập nhật đúng. |
+| TC-SELL-05 | Xem danh sách đơn hàng của cửa hàng. | Chỉ hiển thị đơn hàng thuộc phạm vi cửa hàng được phép quản lý. |
+| TC-SELL-06 | Cập nhật trạng thái đơn hàng. | Trạng thái được cập nhật theo quy tắc nghiệp vụ. |
+
+### 4.4. Kiểm thử chức năng quản trị
+
+| Mã | Nội dung kiểm thử | Kết quả mong đợi |
+|---|---|---|
+| TC-ADMIN-01 | Truy cập trang quản trị bằng tài khoản admin. | Truy cập thành công khi tài khoản hợp lệ. |
+| TC-ADMIN-02 | Truy cập trang quản trị bằng tài khoản không có quyền. | Hệ thống từ chối truy cập. |
+| TC-ADMIN-03 | Quản lý tài khoản người dùng. | Thao tác được xử lý theo quyền quản trị. |
+| TC-ADMIN-04 | Kiểm duyệt sản phẩm. | Trạng thái sản phẩm được cập nhật chính xác. |
+| TC-ADMIN-05 | Cập nhật cấu hình hệ thống. | Cấu hình được lưu và áp dụng theo thiết kế. |
+
+### 4.5. Kiểm thử xử lý dữ liệu và giao diện
+
+| Mã | Nội dung kiểm thử | Kết quả mong đợi |
+|---|---|---|
+| TC-DATA-01 | Kiểm tra dữ liệu đầu vào rỗng. | Hệ thống xử lý phù hợp, không phát sinh lỗi ngoài dự kiến. |
+| TC-DATA-02 | Kiểm tra dữ liệu không đúng định dạng. | Hệ thống từ chối hoặc thông báo lỗi phù hợp. |
+| TC-DATA-03 | Kiểm tra dữ liệu tiếng Việt. | Nội dung được xử lý và hiển thị đúng mã hóa. |
+| TC-UI-01 | Kiểm tra URL ảnh bìa hợp lệ. | Trả về URL phù hợp. |
+| TC-UI-02 | Kiểm tra URL ảnh bìa không hợp lệ. | Có phương án ảnh SVG dự phòng an toàn. |
+| TC-UI-03 | Kiểm tra hiển thị thẻ sản phẩm. | Thông tin sản phẩm được hiển thị đúng. |
+
+**Lưu ý:** Bảng trên là danh sách trường hợp kiểm thử theo yêu cầu chức năng, không khẳng định tất cả đều đã được tự động hóa trong `tests/run_tests.php`.
+
+---
+
+## 5. QUY TRÌNH THỰC HIỆN KIỂM THỬ
+
+### 5.1. Chuẩn bị môi trường
+
+1. Cài đặt XAMPP.
+2. Khởi động Apache và MySQL nếu cần kiểm thử tích hợp.
+3. Kiểm tra phiên bản PHP:
+
+```powershell
+php -v
+```
+
+4. Kiểm tra các extension:
+
+```powershell
+php -m
+```
+
+5. Mở PowerShell tại thư mục gốc dự án:
+
+```powershell
+cd "D:\app code\xampp\htdocs\BOOK_SHOP"
+```
+
+6. Kiểm tra các thư viện Composer:
+
+```powershell
+composer install
+```
+
+### 5.2. Chạy bộ kiểm thử
+
+Chạy lệnh:
+
+```powershell
+php tests/run_tests.php
+```
+
+Hoặc sử dụng PHP của XAMPP:
+
+```powershell
+C:\xampp\php\php.exe tests/run_tests.php
+```
+
+### 5.3. Lưu kết quả kiểm thử
+
+Để lưu kết quả chạy vào file:
+
+```powershell
+php tests/run_tests.php 2>&1 | Tee-Object -FilePath .\tests\test-result.txt
+```
+
+Nếu sử dụng PHP XAMPP:
+
+```powershell
+C:\xampp\php\php.exe tests/run_tests.php 2>&1 | Tee-Object -FilePath .\tests\test-result.txt
+```
+
+Sau khi chạy, lưu lại:
+
+- Tổng số test.
+- Số lượng PASS.
+- Số lượng FAIL.
+- Số lượng SKIP.
+- Tổng assertions.
+- Thời gian thực thi.
+- Phiên bản PHP.
+- Các extension đang bật.
+
+### 5.4. Điều kiện chạy các nhóm kiểm thử
+
+| Nhóm kiểm thử | Điều kiện |
+|---|---|
+| Unit Test thông thường | PHP CLI và các thư viện cần thiết. |
+| Unit Test sử dụng SQLite | Cần extension `pdo_sqlite`. |
+| Test xử lý chuỗi đa byte | Cần extension `mbstring`. |
+| Integration Test với MySQL | Cần MySQL và database riêng `book_shop_test`. |
+| HTTP Integration Test | Cần Apache hoạt động và website truy cập được. |
+
+**Cảnh báo:** Không sử dụng database `book_shop` chứa dữ liệu website chính để chạy các test có thao tác ghi, sửa hoặc xóa dữ liệu. Phải xác minh cấu hình database kiểm thử trước khi chạy.
+
+---
+
+## 6. KẾT QUẢ KIỂM THỬ
+
+### 6.1. Kết quả tổng hợp
+
+Nhóm thực hiện chạy bộ kiểm thử bằng PHP CLI tại thư mục gốc dự án BOOK SHOP thông qua lệnh:
+
+```powershell
+php tests/run_tests.php
+```
+
+Kết quả ghi nhận:
 
 | Chỉ tiêu | Kết quả |
-|:---|---:|
+|---|---:|
 | Tổng số test | 71 |
-| PASS | 51 |
+| PASS | 49 |
 | FAIL | 0 |
-| SKIP | 20 |
-| Tổng assertions | 273 |
-| Thời gian thực thi | Khoảng 10,5 giây |
+| SKIP | 22 |
+| Tổng assertions | 263 |
+| Thời gian chạy | 93,027.7 ms (~93 giây) |
 
-**Nhận xét:** 51 bài kiểm thử được thực thi đều đạt yêu cầu, không có bài kiểm thử thất bại. Có 20 bài kiểm thử tích hợp được bỏ qua do chưa tạo cơ sở dữ liệu `book_shop_test`.
+**Tỷ lệ test PASS trên tổng số test:** 69,01%.
 
-## 4. DANH SÁCH CÁC NHÓM KIỂM THỬ
+**Tỷ lệ test PASS trên số test thực sự được thực thi:** 100%.
 
-### 4.1. AuthTest – Kiểm thử xác thực và phân quyền
+Lưu ý: 22 trường hợp SKIP chưa được thực thi nên không được tính là PASS.
 
-**Nội dung:**
+### 6.2. Kết quả theo nhóm kiểm thử
 
-- Kiểm tra người dùng chưa đăng nhập.
-- Kiểm tra tài khoản không tồn tại.
-- Kiểm tra tài khoản bị khóa.
-- Kiểm tra người dùng đang hoạt động.
-- Kiểm tra quyền truy cập theo vai trò.
-- Kiểm tra mã hóa và xác minh mật khẩu.
-- Kiểm tra dữ liệu đăng ký.
-- Kiểm tra URL chuyển hướng sau đăng nhập.
+| Nhóm kiểm thử | Tổng số | PASS | FAIL | SKIP |
+|---|---:|---:|---:|---:|
+| AuthTest | 10 | 10 | 0 | 0 |
+| BusinessLogicTest | 7 | 7 | 0 | 0 |
+| FunctionsTest | 17 | 17 | 0 | 0 |
+| GiaoViecTest | 4 | 4 | 0 | 0 |
+| HoTroTest | 7 | 7 | 0 | 0 |
+| IntegrationAdminAndStaffTest | 8 | 0 | 0 | 8 |
+| IntegrationBuyerTest | 7 | 0 | 0 | 7 |
+| IntegrationHttpAccessTest | 2 | 0 | 0 | 2 |
+| IntegrationSellerTest | 5 | 0 | 0 | 5 |
+| MailTest | 4 | 4 | 0 | 0 |
+| **Tổng cộng** | **71** | **49** | **0** | **22** |
 
-**Kết quả:** PASS.
+### 6.3. Kết quả kiểm thử chi tiết
 
-### 4.2. BusinessLogicTest – Kiểm thử nghiệp vụ
+**Các nhóm kiểm thử đã thực thi thành công:**
 
-**Nội dung:**
+- AuthTest: 10/10 test PASS.
+- BusinessLogicTest: 7/7 test PASS.
+- FunctionsTest: 17/17 test PASS.
+- GiaoViecTest: 4/4 test PASS.
+- HoTroTest: 7/7 test PASS.
+- MailTest: 4/4 test PASS.
 
-- Kiểm tra chuyển đổi ngày giờ khuyến mãi.
-- Kiểm tra các trường hợp ngày giờ không hợp lệ.
-- Kiểm tra tính toán phần trăm.
-- Kiểm tra ngày hợp lệ.
-- Kiểm tra quy trình trạng thái đơn hàng.
-- Kiểm tra công thức tính giảm giá.
-- Kiểm tra thẻ mở PHP của các file backend.
+Các nội dung được kiểm tra bao gồm:
 
-**Kết quả:** PASS.
+- Xác thực người dùng và kiểm tra vai trò.
+- Kiểm tra trạng thái tài khoản.
+- Kiểm tra hành vi hash và xác minh mật khẩu.
+- Kiểm tra quy tắc đăng ký.
+- Kiểm tra chuẩn hóa URL chuyển hướng.
+- Kiểm tra tính toán khuyến mãi và phần trăm.
+- Kiểm tra định dạng ngày tháng.
+- Kiểm tra xử lý chuỗi, tiền tệ và phân trang.
+- Kiểm tra CSRF token và flash message.
+- Kiểm tra xử lý URL ảnh bìa dự phòng.
+- Kiểm tra xử lý giao việc và thời hạn.
+- Kiểm tra tiếp nhận, xử lý và phân công yêu cầu hỗ trợ.
+- Kiểm tra sự tồn tại của các hàm email và cấu trúc cấu hình email, Google OAuth.
 
-### 4.3. FunctionsTest – Kiểm thử các hàm dùng chung
+**Kết quả:** Tất cả 49 test đã được thực thi đều PASS, không ghi nhận test FAIL.
 
-**Nội dung:**
+### 6.4. Các trường hợp kiểm thử bị SKIP
 
-- Kiểm tra escape HTML và phòng chống XSS.
-- Kiểm tra định dạng tiền Việt Nam.
-- Kiểm tra các hàm xử lý dữ liệu.
-- Kiểm tra CSRF Token.
-- Kiểm tra Flash Message.
-- Kiểm tra chống Open Redirect.
-- Kiểm tra đường dẫn ảnh bìa dự phòng.
-- Kiểm tra phân trang.
-- Kiểm tra độ mạnh mật khẩu.
-- Kiểm tra hiển thị đánh giá sao.
-- Kiểm tra danh sách sản phẩm.
-- Kiểm tra truy vấn lọc sản phẩm.
-- Kiểm tra tạo thông báo.
+Có 22 test bị SKIP do điều kiện môi trường chưa đáp ứng.
 
-**Kết quả:** PASS.
+| Nhóm | Số lượng SKIP | Nguyên nhân |
+|---|---:|---|
+| IntegrationAdminAndStaffTest | 8 | Chưa có database MySQL `book_shop_test`. |
+| IntegrationBuyerTest | 7 | Chưa có database MySQL `book_shop_test`. |
+| IntegrationSellerTest | 5 | Chưa có database MySQL `book_shop_test`. |
+| IntegrationHttpAccessTest | 2 | Apache chưa chạy tại `http://localhost/BOOK_SHOP`. |
+| **Tổng cộng** | **22** | |
 
-### 4.4. GiaoViecTest – Kiểm thử chức năng giao việc
+Các test Integration Test cần database riêng `book_shop_test` để kiểm tra thao tác dữ liệu và nghiệp vụ giữa các thành phần.
 
-**Nội dung:**
+Hai test HTTP Integration cần Apache đang hoạt động và website có thể truy cập tại địa chỉ:
 
-- Kiểm tra các hằng số trạng thái.
-- Kiểm tra phát hiện công việc quá hạn.
-- Kiểm tra công việc đã đóng hoặc đã hủy.
-- Kiểm tra công việc chưa đến hạn.
+```text
+http://localhost/BOOK_SHOP
+```
 
-**Kết quả:** PASS.
+Việc bị SKIP không đồng nghĩa chức năng bị lỗi. Tuy nhiên, các chức năng tương ứng chưa được xác nhận bằng lần chạy này.
 
-### 4.5. HoTroTest – Kiểm thử chức năng hỗ trợ
+### 6.5. Đánh giá kết quả
 
-**Nội dung:**
+Kết quả kiểm thử ghi nhận:
 
-- Kiểm tra các hằng số hỗ trợ.
-- Kiểm tra ghi lịch sử xử lý yêu cầu.
-- Kiểm tra nhận yêu cầu hỗ trợ.
-- Kiểm tra chống nhận trùng yêu cầu.
-- Kiểm tra không nhận yêu cầu đã đóng.
-- Kiểm tra danh sách yêu cầu theo nhân viên phụ trách.
+- 49 test được thực thi và đều PASS.
+- Không có test FAIL.
+- Các chức năng xử lý xác thực, nghiệp vụ, hàm tiện ích, giao việc, hỗ trợ và kiểm tra cấu hình đã vượt qua các trường hợp kiểm thử hiện có.
+- 22 test tích hợp chưa được thực thi do thiếu database kiểm thử và Apache chưa chạy.
 
-**Kết quả:** PASS.
+Như vậy, bộ kiểm thử hiện tại không ghi nhận lỗi trong các test đã thực thi. Tuy nhiên, cần bổ sung môi trường Integration Test để đánh giá đầy đủ hơn khả năng phối hợp giữa các module, thao tác cơ sở dữ liệu và truy cập website qua HTTP.
 
-### 4.6. IntegrationHttpAccessTest – Kiểm thử truy cập HTTP
+### 6.6. Kết luận kiểm thử
 
-**Nội dung:**
+Qua lần chạy bộ kiểm thử trên môi trường PHP CLI của nhóm, hệ thống BOOK SHOP đạt kết quả 49 PASS, 0 FAIL và 22 SKIP trên tổng số 71 test.
 
-- Kiểm tra các trang công khai trả về HTTP 200.
-- Kiểm tra khách chưa đăng nhập không thể truy cập các trang được bảo vệ.
+Kết quả cho thấy các trường hợp kiểm thử đã thực thi đều đạt yêu cầu mong đợi. Những trường hợp bị SKIP chủ yếu do chưa khởi tạo database `book_shop_test` và chưa khởi động Apache.
 
-**Kết quả:** PASS.
+Nhóm cần tiếp tục thực hiện kiểm thử tích hợp trong môi trường đầy đủ trước khi đưa ra kết luận nghiệm thu toàn bộ hệ thống.
 
-### 4.7. MailTest – Kiểm thử cấu hình email và OAuth
+## 7. ĐÁNH GIÁ CHUNG
 
-**Nội dung:**
+### 7.1. Những nội dung đã được kiểm tra
 
-- Kiểm tra các hàm gửi email.
-- Kiểm tra trạng thái cấu hình email.
-- Kiểm tra các khóa cấu hình email.
-- Kiểm tra các khóa cấu hình Google OAuth.
+- Bộ kiểm thử có điểm chạy tập trung tại `tests/run_tests.php`.
+- Có các nhóm kiểm thử cần môi trường PHP, SQLite, MySQL và Apache.
+- Đã ghi nhận các điều kiện extension ảnh hưởng đến quá trình kiểm thử.
+- Đã xác định các lỗi môi trường cần xử lý trước khi chạy kiểm thử đầy đủ.
 
-**Kết quả:** PASS.
+### 7.2. Những nội dung cần tiếp tục xác nhận
 
-### 4.8. Các nhóm Integration Test chưa thực thi
+- Chạy lại toàn bộ bộ test trên môi trường XAMPP của nhóm.
+- Kiểm tra các test FAIL sau khi bật đầy đủ extension.
+- Tạo database kiểm thử riêng nếu cần chạy Integration Test.
+- Xác nhận các HTTP Integration Test thực sự được thực thi.
+- Lưu lại log kiểm thử cuối cùng.
+- Đối chiếu kết quả kiểm thử với phiên bản source bàn giao.
 
-| Nhóm kiểm thử | Số bài | Trạng thái |
-|:---|---:|:---|
-| `IntegrationAdminAndStaffTest` | 8 | SKIP |
-| `IntegrationBuyerTest` | 7 | SKIP |
-| `IntegrationSellerTest` | 5 | SKIP |
-| **Tổng** | **20** | **SKIP** |
+### 7.3. Kết luận
 
-**Nguyên nhân:** Chưa tạo database MySQL riêng `book_shop_test`.
+Kiểm thử là bước quan trọng nhằm đánh giá tính đúng đắn và độ ổn định của hệ thống BOOK SHOP trước khi bàn giao.
 
-## 5. MỘT SỐ TEST CASE TIÊU BIỂU
+Bộ kiểm thử được tổ chức để kiểm tra các thành phần xử lý riêng lẻ và khả năng phối hợp giữa các thành phần. Tuy nhiên, kết quả kiểm thử phụ thuộc vào môi trường PHP, các extension, database và máy chủ web.
 
-| Mã | Chức năng | Kết quả mong đợi | Thực tế |
-|:---|:---|:---|:---|
-| AUTH-01 | Người dùng chưa đăng nhập | Trả về null | PASS |
-| AUTH-02 | Tài khoản không tồn tại | Trả về null | PASS |
-| AUTH-03 | Tài khoản bị khóa | Không xác thực thành công | PASS |
-| AUTH-04 | Kiểm tra phân quyền | Chỉ cho phép vai trò hợp lệ | PASS |
-| FUNC-01 | Escape HTML | Dữ liệu nguy hiểm được mã hóa | PASS |
-| FUNC-02 | Chống Open Redirect | Loại bỏ URL chuyển hướng không an toàn | PASS |
-| FUNC-03 | Định dạng tiền | Hiển thị đúng định dạng VND | PASS |
-| BIZ-01 | Tính giảm giá | Tính đúng số tiền giảm | PASS |
-| BIZ-02 | Kiểm tra file PHP | Các file backend có thẻ mở PHP | PASS |
-| HTTP-01 | Truy cập trang công khai | Trả về HTTP 200 | PASS |
-| HTTP-02 | Truy cập trang cần đăng nhập | Khách bị chuyển hướng hoặc từ chối | PASS |
-| MAIL-01 | Kiểm tra cấu hình Google OAuth | Có đủ các khóa cấu hình cần thiết | PASS |
+Nhóm cần hoàn thành lần chạy kiểm thử cuối cùng trên môi trường bàn giao, ghi nhận đầy đủ PASS, FAIL và SKIP, đồng thời lưu log để làm căn cứ đánh giá chất lượng sản phẩm.
 
-## 6. LỖI PHÁT HIỆN VÀ CÁCH XỬ LÝ
+---
 
-Trong lần kiểm thử đầu tiên, bài kiểm thử:
+## 8. TÀI LIỆU THAM CHIẾU
 
-`test_all_backend_php_files_exist_and_open_with_php_tag`
+- Repository: https://github.com/hung-osshung/BOOK_SHOP
+- Hướng dẫn kiểm thử: `tests/README.md`
+- Test runner: `tests/run_tests.php`
+- Cấu hình database: `backend/core/db.php`
+- Cấu hình môi trường test: `tests/bootstrap.php` nếu có.
+- PHP Manual: https://www.php.net/manual/en/
+- PHPUnit Documentation: https://docs.phpunit.de/ (tham khảo phương pháp kiểm thử).
 
-bị FAIL tại file:
-
-`backend/core/google_config.php`
-
-**Nguyên nhân:**
-
-File được lưu dưới định dạng UTF-8 BOM, khiến ba byte BOM xuất hiện trước thẻ mở PHP `<?php`. Do đó, bộ kiểm thử không nhận diện được thẻ mở PHP ở đầu file.
-
-**Cách xử lý:**
-
-- Chuyển file về định dạng UTF-8 không BOM.
-- Giữ nguyên nội dung cấu hình Google OAuth.
-- Không thay đổi file cấu hình riêng `google_config.local.php`.
-- Chạy lại toàn bộ bộ kiểm thử.
-
-**Kết quả sau xử lý:** 51 PASS, 0 FAIL, 20 SKIP.
-
-## 7. HẠN CHẾ KIỂM THỬ
-
-- Có 20 bài Integration Test chưa được thực thi do chưa tạo database `book_shop_test`.
-- Các luồng nghiệp vụ cần thao tác trực tiếp với MySQL chưa được xác nhận thông qua lần chạy này.
-- Cần tiếp tục kiểm thử tích hợp trên cơ sở dữ liệu riêng để đánh giá đầy đủ hơn.
-
-## 8. KẾT LUẬN
-
-Bộ kiểm thử Unit Test của hệ thống BOOK_SHOP đã thực hiện thành công 51 bài kiểm thử với 273 lượt kiểm tra (assertions), không có bài kiểm thử thất bại.
-
-Các chức năng xác thực, phân quyền, xử lý dữ liệu, quy tắc nghiệp vụ, giao việc, hỗ trợ, cấu hình email và kiểm tra truy cập HTTP đều đạt kết quả PASS trong lần chạy được ghi nhận.
-
-Đối với 20 bài Integration Test đang ở trạng thái SKIP, nhóm cần bổ sung môi trường cơ sở dữ liệu kiểm thử riêng để tiếp tục đánh giá các luồng nghiệp vụ có tương tác với MySQL.
-
-**ĐÁNH GIÁ CHUNG:** Bộ Unit Test đạt kết quả tốt trong phạm vi các bài kiểm thử đã thực thi.
+---
