@@ -2,7 +2,8 @@
 # BOOK SHOP – WEBSITE THƯƠNG MẠI ĐIỆN TỬ SÁCH
 
 **Học phần:** Xây dựng mô-đun thương mại điện tử  
-**Lớp:** 24CNTT2 – Thứ 5, tiết 10–11–12  
+**Lớp:** 24CNTT2 – Thứ 5, tiết 10–11–12   
+**Nhóm** 4
 **Thành viên:** Huỳnh Thị Giao Giao, Nguyễn Khánh Hưng, Nguyễn Nhật Ánh Hồng, Nguyễn Hoàng Phương  
 **Phiên bản tài liệu:** 1.0 – Final Course Project  
 **Năm thực hiện:** 2026
