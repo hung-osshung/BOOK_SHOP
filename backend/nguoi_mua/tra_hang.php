@@ -4,7 +4,7 @@
 // chưa có yêu cầu trả đang xử lý. Có thể đính kèm 1 ảnh minh chứng.
 require_once __DIR__ . '/../core/app.php';
 
-$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
+$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien', 'admin']);
 $nguoiDungId = (int) $u['id'];
 
 $loi = null;

@@ -4,7 +4,7 @@
 // ?hoi_thoai=ID : xem một cuộc trò chuyện
 require_once __DIR__ . '/../core/app.php';
 
-$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
+$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien', 'admin']);
 
 // ---- Mở / tạo hội thoại với shop ----
 $shopId = (int) g('shop');

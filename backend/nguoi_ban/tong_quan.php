@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../core/app.php';
 
 // Chỉ người bán mới được truy cập
-$u = yeu_cau_vai_tro(['nguoi_ban']);
+$u = yeu_cau_nguoi_ban();
 
 // Lấy thông tin Shop của người đang đăng nhập
 $shop = q(

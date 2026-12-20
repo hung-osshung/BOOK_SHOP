@@ -96,6 +96,9 @@ require __DIR__ . '/../layout/header.php';
                 </div>
 
                 <button type="submit" class="btn btn-primary btn-block">Tiếp tục → Gửi mã OTP</button>
+                <p style="margin:12px 0 0">
+                    <a href="<?= BASE ?>/auth/google.php" class="btn btn-outline btn-block">Đăng ký bằng Google</a>
+                </p>
                 <p class="auth-footer">Đã có tài khoản? <a href="<?= BASE ?>/auth/dang_nhap.php">Đăng nhập</a></p>
             </form>
         <?php endif; ?>

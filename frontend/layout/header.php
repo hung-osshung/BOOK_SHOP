@@ -103,6 +103,10 @@ $loginUrl  = BASE . '/auth/dang_nhap.php?return=' . urlencode($_SERVER['REQUEST_
                         <a class="btn-role <?= $isShopArea ? 'active' : '' ?>" href="<?= BASE ?>/nguoi_ban/tong_quan.php">Kênh Shop</a>
                     <?php endif; ?>
 
+                    <?php if ($me['vai_tro'] === 'admin'): ?>
+                        <a class="btn-role <?= $isShopArea ? 'active' : '' ?>" href="<?= BASE ?>/nguoi_ban/tong_quan.php">Kênh Shop</a>
+                    <?php endif; ?>
+
                     <?php if ($me['vai_tro'] === 'nhan_vien'): ?>
                         <a class="btn-role" href="<?= BASE ?>/nhan_vien/index.php">Nhân viên</a>
                     <?php endif; ?>

@@ -2,7 +2,7 @@
 // BACKEND - Danh sách đơn hàng của người mua + lọc + phân trang + hành động (đã nhận / hủy).
 require_once __DIR__ . '/don_hang_hanh_dong.php';
 
-$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
+$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien', 'admin']);
 
 // Hành động POST: nhan_hang | huy  (xử lý xong tự chuyển hướng)
 don_xu_ly_post($u['id'], '/nguoi_mua/don_hang.php');

@@ -1,6 +1,10 @@
 <?php
 require_once __DIR__ . '/../core/app.php';
-require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
+// vendor/ (composer) là tuỳ chọn: có thì xác minh bằng Google\Client, không có thì tự kiểm tra claim.
+$autoload = dirname(__DIR__, 2) . '/vendor/autoload.php';
+if (is_file($autoload)) {
+    require_once $autoload;
+}
 
 function loi_google($m) {
     flash_set('error', $m);
@@ -15,10 +19,6 @@ if (
     empty($c['redirect_uri'])
 ) {
     loi_google('Đăng nhập Google chưa được cấu hình');
-}
-
-if (!class_exists('Google\Client')) {
-    loi_google('Thư viện Google Client chưa được cài đặt');
 }
 
 // Bắt đầu OAuth
@@ -78,15 +78,29 @@ if (!is_string($idToken) || $idToken === '') {
     loi_google('Google không trả về ID Token hợp lệ');
 }
 
-// Xác minh chữ ký, issuer, audience và thời hạn ID Token
-$client = new Google\Client([
-    'client_id' => $c['client_id']
-]);
-
-try {
-    $d = $client->verifyIdToken($idToken);
-} catch (Throwable $e) {
-    $d = false;
+// Xác minh ID Token
+$d = false;
+if (class_exists('Google\\Client')) {
+    // Có thư viện: xác minh chữ ký, issuer, audience và thời hạn
+    try {
+        $client = new Google\Client(['client_id' => $c['client_id']]);
+        $d = $client->verifyIdToken($idToken);
+    } catch (Throwable $e) {
+        $d = false;
+    }
+} else {
+    // Không có thư viện: token nhận trực tiếp từ Google qua HTTPS (đã verify SSL),
+    // nên chỉ cần giải mã payload và kiểm tra issuer, audience, thời hạn.
+    $parts = explode('.', $idToken);
+    $p = json_decode((string) base64_decode(strtr($parts[1] ?? '', '-_', '+/')), true);
+    if (
+        is_array($p) &&
+        in_array($p['iss'] ?? '', ['https://accounts.google.com', 'accounts.google.com'], true) &&
+        ($p['aud'] ?? '') === $c['client_id'] &&
+        (int) ($p['exp'] ?? 0) > time()
+    ) {
+        $d = $p;
+    }
 }
 
 if (

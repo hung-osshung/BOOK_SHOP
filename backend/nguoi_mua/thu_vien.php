@@ -4,7 +4,7 @@
 // Quyền tải = đơn đã hoàn thành (hoặc đã thanh toán) VÀ shop cho phép tải (tai_lieu_file.cho_tai_xuong = 1).
 require_once __DIR__ . '/../core/app.php';
 
-$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
+$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien', 'admin']);
 
 $loi = null;
 $dsThuVien = [];

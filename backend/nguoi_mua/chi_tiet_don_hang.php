@@ -2,7 +2,7 @@
 // BACKEND - Chi tiết đơn hàng của người mua (+ lịch sử, đánh giá, hành động).
 require_once __DIR__ . '/don_hang_hanh_dong.php';
 
-$u  = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
+$u  = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien', 'admin']);
 $id = (int) g('id');
 
 // Hành động POST (nhận hàng / hủy) — id lấy từ form

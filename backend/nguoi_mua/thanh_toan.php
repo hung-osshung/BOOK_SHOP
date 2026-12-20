@@ -9,7 +9,7 @@
 require_once __DIR__ . '/don_hang_hanh_dong.php';
 
 // NOTE: Kiểm tra quyền người dùng.
-$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
+$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien', 'admin']);
 
 // NOTE: Biến thông báo lỗi cho frontend.
 $loi = '';

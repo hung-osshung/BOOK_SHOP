@@ -4,7 +4,7 @@
 //   tai_file.php?id=PB  : tải file của phiên bản PB (kiểm tra quyền sở hữu + được phép tải)
 require_once __DIR__ . '/../core/app.php';
 
-$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
+$u = yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien', 'admin']);
 
 $sql = "SELECT tv.phien_ban_id, tv.ngay_mua, sp.ten, sp.tac_gia, tl.file_goc
         FROM thu_vien tv

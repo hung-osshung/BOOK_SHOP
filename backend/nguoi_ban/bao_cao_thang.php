@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../core/app.php';
 
-$u = yeu_cau_vai_tro(['nguoi_ban']);
+$u = yeu_cau_nguoi_ban();
 
 $shop = q(
     "SELECT * FROM shop WHERE chu_shop_id = ? AND trang_thai = 'hoat_dong' LIMIT 1",

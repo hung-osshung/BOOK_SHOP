@@ -5,7 +5,7 @@
 require_once __DIR__ . '/../../backend/core/app.php';
 
 // NOTE: Kiểm tra quyền truy cập.
-yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien']);
+yeu_cau_vai_tro(['nguoi_mua', 'nguoi_ban', 'nhan_vien', 'admin']);
 
 // NOTE: Nạp dữ liệu trả hàng từ backend.
 // NOTE: Hưng cần tạo file này, kiểm tra quyền sở hữu đơn hàng,
