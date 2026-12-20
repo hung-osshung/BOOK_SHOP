@@ -3,8 +3,9 @@
 
 **Học phần:** Xây dựng mô-đun thương mại điện tử  
 **Lớp:** 24CNTT2 – Thứ 5, tiết 10–11–12  
-**Nhóm:** G  
+**Thành viên:** Huỳnh Thị Giao Giao, Nguyễn Khánh Hưng, Nguyễn Nhật Ánh Hồng, Nguyễn Hoàng Phương
 **Phiên bản:** 1.0 – Final Course Project  
+
 
 ---
 
